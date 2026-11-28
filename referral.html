@@ -3,287 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnSave - My Referrals</title>
+<title>My Referrals | EarnSave</title>
 
 <style>
+:root{
+  --bg:#080F24;
+  --panel:#101B35;
+  --panel2:#142344;
+  --blue:#2563EB;
+  --cyan:#38BDF8;
+  --purple:#8B5CF6;
+  --text:#F8FAFC;
+  --muted:#91A3C5;
+  --line:#243657;
+}
 *{box-sizing:border-box}
-
 body{
   margin:0;
-  padding:18px;
+  background:var(--bg);
+  color:var(--text);
   font-family:Arial,sans-serif;
-  background:#f3f5fb;
-  color:#222;
 }
-
-.container{
-  max-width:550px;
-  margin:auto;
+header{
+  padding:22px 18px;
+  background:linear-gradient(135deg,#101B35,#142344);
+  border-bottom:1px solid var(--line);
 }
-
-.header{
-  background:linear-gradient(135deg,#0d6efd,#7545e8);
-  color:white;
-  padding:25px 18px;
-  border-radius:18px;
-  text-align:center;
-  margin-bottom:20px;
+.brand{font-size:25px;font-weight:800}
+.brand span{color:var(--cyan)}
+.subtitle{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:5px;
 }
-
-.header h1{margin:0 0 8px}
-
+.container{max-width:650px;margin:auto;padding:18px}
+h2{font-size:21px;margin:12px 0 5px}
+.muted{color:var(--muted);font-size:13px}
 .card{
-  background:white;
-  padding:20px;
-  border-radius:15px;
-  margin-bottom:18px;
-  box-shadow:0 4px 12px rgba(0,0,0,.07);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin:15px 0;
 }
-
-.card h2{
-  margin-top:0;
-  color:#0d6efd;
-  font-size:19px;
-}
-
-.referral-code{
-  background:#eef4ff;
-  border:2px dashed #0d6efd;
-  padding:15px;
-  text-align:center;
+.hero{background:linear-gradient(135deg,#142344,#1c2860)}
+.label{color:var(--muted);font-size:13px}
+.amount{font-size:30px;font-weight:800;margin-top:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel2);padding:16px;border-radius:13px}
+.stat strong{display:block;font-size:24px;margin-top:9px}
+.linkbox{
+  background:#080F24;
+  border:1px solid var(--line);
   border-radius:10px;
-  font-size:23px;
-  font-weight:bold;
-  color:#0d6efd;
-  margin:15px 0;
-  word-break:break-word;
-}
-
-.referral-link{
-  width:100%;
   padding:12px;
-  border:1px solid #ccc;
-  border-radius:8px;
+  word-break:break-all;
   font-size:13px;
-  margin-bottom:10px;
+  margin:12px 0;
 }
-
 button{
-  width:100%;
-  border:0;
-  padding:13px;
-  border-radius:9px;
-  background:#0d6efd;
-  color:white;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:8px;
+  border:0;border-radius:10px;padding:12px 16px;
+  color:white;background:var(--blue);
+  font-weight:bold;cursor:pointer;margin:3px;
 }
-
-button:disabled{
-  opacity:.6;
-}
-
-.back-button{background:#555}
-
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.stat{
-  background:#f0fff4;
-  border:1px solid #b7ebc6;
-  border-radius:12px;
-  padding:17px 8px;
-  text-align:center;
-}
-
-.stat-number{
-  font-size:25px;
-  font-weight:bold;
-  color:#198754;
-  overflow-wrap:anywhere;
-}
-
-.stat-label{
+button.secondary{background:var(--purple)}
+.member{
+  padding:13px 0;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:10px;
   font-size:13px;
-  color:#555;
-  margin-top:7px;
 }
-
-.message{
-  text-align:center;
-  margin:15px 0;
-  font-weight:bold;
-  line-height:1.5;
+.badge{color:var(--cyan);font-size:11px}
+.status{text-align:center;color:var(--muted);padding:15px;font-size:13px}
+.error{color:#F87171}
+nav{
+  position:sticky;bottom:0;background:#101B35;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:14px 5px;
 }
-
-.success{color:green}
-.error{color:red}
-.loading{color:#0d6efd}
-
-.info{
-  line-height:1.6;
-  color:#666;
-  font-size:14px;
-}
-
-.referral-item{
-  border:1px solid #e4e8f0;
-  border-radius:12px;
-  padding:15px;
-  margin-top:12px;
-  background:#fff;
-}
-
-.member-name{
-  font-size:17px;
-  font-weight:bold;
-  color:#222;
-  margin-bottom:9px;
-}
-
-.member-detail{
-  font-size:14px;
-  color:#555;
-  margin:6px 0;
-}
-
-.badge{
-  display:inline-block;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  background:#e8f5e9;
-  color:#198754;
-}
-
-.badge.inactive{
-  background:#fff3cd;
-  color:#856404;
-}
-
-.empty{
-  text-align:center;
-  padding:25px 10px;
-  color:#777;
-  line-height:1.6;
-}
-
-.small{
-  font-size:12px;
-  color:#888;
-  margin-top:10px;
-}
-
+nav a{color:var(--muted);text-decoration:none;font-size:12px}
+nav a.active{color:var(--cyan)}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+  <div class="brand">Earn<span>Save</span></div>
+  <div class="subtitle">YOUR EARNINGS DASHBOARD</div>
+</header>
 
-<div class="header">
-  <h1>EarnSave Referrals 💜</h1>
-  <p>Invite friends and grow your rewards</p>
+<main class="container">
+
+<h2>My Referrals</h2>
+<div class="muted">Invite friends and earn affiliate bonuses when they activate a plan.</div>
+
+<div class="card hero">
+  <div class="label">Total Affiliate Earnings</div>
+  <div class="amount" id="bonus">₦0.00</div>
+  <div class="muted">Your credited referral bonus</div>
 </div>
 
-<div id="message" class="message loading">
-  Checking login...
-</div>
-
-<div class="card">
-  <h2>Your Referral Code</h2>
-
-  <div id="referralCode" class="referral-code">
-    Loading...
+<div class="stats">
+  <div class="stat">
+    <div class="label">Total Referrals</div>
+    <strong id="total">0</strong>
   </div>
-
-  <button id="copyCodeButton">Copy Referral Code</button>
-</div>
-
-<div class="card">
-  <h2>Your Referral Link</h2>
-
-  <input
-    type="text"
-    id="referralLink"
-    class="referral-link"
-    readonly
-    value="Loading..."
-  >
-
-  <button id="copyLinkButton">Copy Referral Link</button>
-
-  <p class="info">
-    Share your referral link with friends. When they register
-    through your link and activate an eligible plan, they will
-    appear in your referral list.
-  </p>
-</div>
-
-<div class="card">
-  <h2>Referral Statistics</h2>
-
-  <div class="stats">
-
-    <div class="stat">
-      <div id="referralCount" class="stat-number">0</div>
-      <div class="stat-label">Total Referrals</div>
-    </div>
-
-    <div class="stat">
-      <div id="referralEarnings" class="stat-number">₦0</div>
-      <div class="stat-label">Referral Earnings</div>
-    </div>
-
+  <div class="stat">
+    <div class="label">Activated Referrals</div>
+    <strong id="activated">0</strong>
   </div>
 </div>
 
 <div class="card">
-  <h2>My Registered Referrals 👥</h2>
-
-  <div id="referralsList">
-    <div class="empty">Loading your referrals...</div>
-  </div>
-
-  <button id="refreshButton">Refresh Referrals</button>
-
-  <p class="small">
-    Only referrals recorded by EarnSave will appear here.
-  </p>
+  <h3>My Referral Link</h3>
+  <div class="muted">Share your link with friends.</div>
+  <div class="linkbox" id="refLink">Loading...</div>
+  <button onclick="copyLink()">Copy Referral Link</button>
+  <button class="secondary" onclick="shareLink()">Share</button>
 </div>
 
 <div class="card">
-  <h2>How It Works</h2>
-
-  <p class="info">
-    1. Copy your referral link.<br>
-    2. Share it with your friends.<br>
-    3. They register using your link.<br>
-    4. When they activate an eligible plan, their details
-    appear in your referral list.<br>
-    5. Your eligible referral bonus is credited automatically.
-  </p>
+  <h3>My Referral Code</h3>
+  <div class="linkbox" id="refCode">Loading...</div>
 </div>
 
-<button class="back-button"
-onclick="location.href='dashboard.html'">
-Back to Dashboard
-</button>
-
+<div class="card">
+  <h3>People I Invited</h3>
+  <div id="members" class="status">Loading referrals...</div>
 </div>
+
+<div id="message" class="status">Connecting to EarnSave...</div>
+
+</main>
+
+<nav>
+  <a href="dashboard.html">Home</a>
+  <a href="tasks.html">Hustle</a>
+  <a href="referral.html" class="active">Team</a>
+  <a href="profile.html">Profile</a>
+</nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
   apiKey: "AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
   authDomain: "earnsave-e7a88.firebaseapp.com",
@@ -294,316 +159,204 @@ const firebaseConfig = {
   measurementId: "G-3C742ZNKHB"
 };
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
+firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const API_URL =
-"https://earnsave-payment-verifier.onrender.com";
-
-const messageBox = document.getElementById("message");
-const codeBox = document.getElementById("referralCode");
-const linkBox = document.getElementById("referralLink");
-const countBox = document.getElementById("referralCount");
-const earningsBox = document.getElementById("referralEarnings");
-const referralsList = document.getElementById("referralsList");
+const API_URL = "https://earnsave-payment-verifier.onrender.com";
 
 let currentUser = null;
-let referralCode = "";
 let referralLink = "";
 
-function showMessage(text,type){
-  messageBox.textContent = text;
-  messageBox.className = "message " + type;
-}
-
-function formatMoney(amount){
-  return "₦" + Number(amount || 0).toLocaleString("en-NG");
-}
-
-function createElement(tag, className, text){
-  const element = document.createElement(tag);
-
-  if(className){
-    element.className = className;
-  }
-
-  if(text !== undefined){
-    element.textContent = text;
-  }
-
-  return element;
-}
-
-async function loadBasicInformation(user){
-
-  const userDoc = await db.collection("users")
-    .doc(user.uid)
-    .get();
-
-  if(!userDoc.exists){
-    throw new Error("Your user profile was not found.");
-  }
-
-  const data = userDoc.data();
-
-  referralCode =
-    data.referralCode ||
-    ("ES" + user.uid.substring(0,8).toUpperCase());
-
-  codeBox.textContent = referralCode;
-
-  const basePath =
-    window.location.origin +
-    window.location.pathname.substring(
-      0,
-      window.location.pathname.lastIndexOf("/") + 1
-    );
-
-  referralLink =
-    basePath +
-    "register.html?ref=" +
-    encodeURIComponent(referralCode) +
-    "&refuid=" +
-    encodeURIComponent(user.uid);
-
-  linkBox.value = referralLink;
-
-  earningsBox.textContent =
-    formatMoney(data.referralEarnings || 0);
-
-  const statsDoc = await db.collection("referralStats")
-    .doc(user.uid)
-    .get();
-
-  const stats = statsDoc.exists ? statsDoc.data() : {};
-
-  countBox.textContent =
-    Number(stats.totalReferrals || 0).toLocaleString("en-NG");
-}
-
-async function loadReferralMembers(user){
-
-  referralsList.replaceChildren(
-    createElement("div","empty","Loading registered referrals...")
-  );
-
-  const token = await user.getIdToken();
-
-  const response = await fetch(
-    API_URL + "/my-referrals",
-    {
-      method:"GET",
-      headers:{
-        "Authorization":"Bearer " + token
-      }
-    }
-  );
-
-  const result = await response.json();
-
-  if(!response.ok || !result.success){
-    throw new Error(
-      result.message || "Unable to load referrals."
-    );
-  }
-
-  referralsList.replaceChildren();
-
-  const referrals = Array.isArray(result.referrals)
-    ? result.referrals
-    : [];
-
-  if(referrals.length === 0){
-
-    referralsList.appendChild(
-      createElement(
-        "div",
-        "empty",
-        "No activated referrals found yet. Share your referral link to invite friends!"
-      )
-    );
-
-    return;
-  }
-
-  referrals.forEach(member => {
-
-    const item = createElement("div","referral-item");
-
-    const name = createElement(
-      "div",
-      "member-name",
-      member.name || "EarnSave Member"
-    );
-
-    const plan = createElement(
-      "div",
-      "member-detail",
-      "📦 Plan: " + (member.plan || "No plan")
-    );
-
-    const rawStatus = String(
-      member.status || "Not activated"
-    );
-
-    const isActivated =
-      rawStatus === "active" || rawStatus === "demo";
-
-    const status = createElement(
-      "span",
-      isActivated ? "badge" : "badge inactive",
-      isActivated
-        ? (rawStatus === "demo" ? "Demo Activated" : "Activated")
-        : "Not Activated"
-    );
-
-    item.appendChild(name);
-    item.appendChild(plan);
-    item.appendChild(
-      createElement("div","member-detail","Status:")
-    );
-    item.appendChild(status);
-
-    if(member.joinedAt){
-
-      const date = new Date(member.joinedAt);
-
-      if(!isNaN(date.getTime())){
-        item.appendChild(
-          createElement(
-            "div",
-            "small",
-            "Recorded: " + date.toLocaleDateString()
-          )
-        );
-      }
-    }
-
-    referralsList.appendChild(item);
+function naira(value){
+  return "₦" + Number(value || 0).toLocaleString("en-NG",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
   });
 }
 
-async function loadEverything(){
+function showMessage(message,error=false){
+  const el=document.getElementById("message");
+  el.textContent=message;
+  el.className=error?"status error":"status";
+}
 
-  if(!currentUser) return;
+function isActivated(member){
+  const status=String(
+    member.status || member.planStatus || member.accountStatus || ""
+  ).toLowerCase();
+
+  return ["active","activated","demo"].includes(status) ||
+    member.planActive===true ||
+    member.isActivated===true;
+}
+
+async function loadReferralMembers(){
+  const token=await currentUser.getIdToken();
+
+  const response=await fetch(API_URL+"/my-referrals",{
+    method:"GET",
+    headers:{
+      "Authorization":"Bearer "+token
+    }
+  });
+
+  if(!response.ok){
+    throw new Error("Referral server returned HTTP "+response.status);
+  }
+
+  const result=await response.json();
+
+  if(result.success===false){
+    throw new Error(result.message || "Unable to load referrals.");
+  }
+
+  const members=result.referrals || result.members || result.data || [];
+  const list=Array.isArray(members)?members:[];
+
+  document.getElementById("total").textContent=
+    result.totalReferrals ?? list.length;
+
+  document.getElementById("activated").textContent=
+    result.activatedReferrals ?? list.filter(isActivated).length;
+
+  const box=document.getElementById("members");
+  box.innerHTML="";
+
+  if(!list.length){
+    box.textContent="No referrals found yet. Share your link to invite friends.";
+    box.className="status";
+    return;
+  }
+
+  list.forEach(member=>{
+    const row=document.createElement("div");
+    row.className="member";
+
+    const name=document.createElement("span");
+    name.textContent=member.name ||
+      member.fullName ||
+      member.displayName ||
+      member.username ||
+      member.email ||
+      "EarnSave Member";
+
+    const status=document.createElement("span");
+    status.className="badge";
+    status.textContent=isActivated(member)?"ACTIVATED":"REGISTERED";
+
+    row.appendChild(name);
+    row.appendChild(status);
+    box.appendChild(row);
+  });
+}
+
+async function loadReferralPage(user){
+  currentUser=user;
 
   try{
+    const userSnap=await db.collection("users").doc(user.uid).get();
 
-    showMessage("Loading referral information...","loading");
+    if(!userSnap.exists){
+      showMessage("Your EarnSave profile could not be found.",true);
+      return;
+    }
 
-    await loadBasicInformation(currentUser);
+    const data=userSnap.data();
 
-    await loadReferralMembers(currentUser);
+    document.getElementById("bonus").textContent=
+      naira(data.referralEarnings || 0);
 
-    showMessage(
-      "Your referral information loaded successfully!",
-      "success"
-    );
+    const code=data.referralCode || "";
+
+    document.getElementById("refCode").textContent=
+      code || "Referral code unavailable";
+
+    const basePath=window.location.href.split("?")[0]
+      .replace(/[^/]*$/,"");
+
+    referralLink=basePath+
+      "register.html?ref="+encodeURIComponent(code)+
+      "&refuid="+encodeURIComponent(user.uid);
+
+    document.getElementById("refLink").textContent=referralLink;
+
+    const statsSnap=await db.collection("referralStats")
+      .doc(user.uid).get();
+
+    if(statsSnap.exists){
+      const stats=statsSnap.data();
+      document.getElementById("total").textContent=
+        stats.totalReferrals || 0;
+    }
+
+    await loadReferralMembers();
+
+    showMessage("Referral information loaded successfully.");
 
   }catch(error){
+    console.error("Referral error:",error);
 
-    console.error("Referral loading error:",error);
+    if(error.message==="Failed to fetch" ||
+       error.name==="TypeError"){
+      showMessage(
+        "Cannot connect to referral server. Check backend availability and CORS settings.",
+        true
+      );
+    }else{
+      showMessage(error.message || "Unable to load referrals.",true);
+    }
+  }
+}
 
-    showMessage(error.message,"error");
+async function copyLink(){
+  if(!referralLink){
+    alert("Your referral link is not ready.");
+    return;
+  }
 
-    referralsList.replaceChildren(
-      createElement(
-        "div",
-        "empty",
-        "Unable to load your referral members. Please try again."
-      )
-    );
+  try{
+    await navigator.clipboard.writeText(referralLink);
+    alert("Referral link copied!");
+  }catch(error){
+    const input=document.createElement("textarea");
+    input.value=referralLink;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    alert("Referral link copied!");
+  }
+}
+
+function shareLink(){
+  if(!referralLink){
+    alert("Your referral link is not ready.");
+    return;
+  }
+
+  const text="Join me on EarnSave! Register using my referral link: "+referralLink;
+
+  if(navigator.share){
+    navigator.share({
+      title:"Join EarnSave",
+      text:text,
+      url:referralLink
+    }).catch(()=>{});
+  }else{
+    copyLink();
   }
 }
 
 auth.onAuthStateChanged(user=>{
-
-  if(user){
-
-    currentUser = user;
-    loadEverything();
-
-  }else{
-
-    showMessage("Please login first.","error");
-
-    setTimeout(()=>{
-      location.href = "login.html";
-    },2000);
+  if(!user){
+    window.location.href="login.html";
+    return;
   }
 
+  loadReferralPage(user);
 });
-
-async function copyText(text){
-
-  try{
-
-    if(navigator.clipboard && window.isSecureContext){
-
-      await navigator.clipboard.writeText(text);
-
-    }else{
-
-      const input = document.createElement("textarea");
-
-      input.value = text;
-      document.body.appendChild(input);
-      input.select();
-
-      document.execCommand("copy");
-
-      input.remove();
-    }
-
-    alert("Copied successfully!");
-
-  }catch(error){
-
-    alert("Copy failed. Please copy it manually.");
-  }
-}
-
-document.getElementById("copyCodeButton")
-.addEventListener("click",()=>{
-
-  if(referralCode){
-    copyText(referralCode);
-  }else{
-    alert("Referral code is not ready.");
-  }
-
-});
-
-document.getElementById("copyLinkButton")
-.addEventListener("click",()=>{
-
-  if(referralLink){
-    copyText(referralLink);
-  }else{
-    alert("Referral link is not ready.");
-  }
-
-});
-
-document.getElementById("refreshButton")
-.addEventListener("click",async()=>{
-
-  const button = document.getElementById("refreshButton");
-
-  button.disabled = true;
-  button.textContent = "Refreshing...";
-
-  await loadEverything();
-
-  button.disabled = false;
-  button.textContent = "Refresh Referrals";
-
-});
-
 </script>
 
 </body>
