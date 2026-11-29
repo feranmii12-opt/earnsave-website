@@ -20,9 +20,7 @@
   --purple:#8865F7;
   --warning:#F4BD54;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
-
 body{
   font-family:Arial,sans-serif;
   background:var(--bg);
@@ -30,7 +28,6 @@ body{
   min-height:100vh;
   padding-bottom:95px;
 }
-
 body.light{
   --bg:#F2F6FC;
   --panel:#FFFFFF;
@@ -39,410 +36,148 @@ body.light{
   --muted:#71819A;
   --border:#DCE5F1;
 }
-
 button,input{font:inherit}
-
 .header{
-  max-width:720px;
-  margin:auto;
-  padding:22px 17px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+  max-width:720px;margin:auto;padding:22px 17px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-
-.profile{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-}
-
+.profile{display:flex;align-items:center;gap:12px;min-width:0}
 .avatar{
-  width:49px;
-  height:49px;
-  flex-shrink:0;
-  border-radius:16px;
+  width:49px;height:49px;flex-shrink:0;border-radius:16px;
   background:linear-gradient(135deg,var(--blue),var(--cyan));
-  display:grid;
-  place-items:center;
-  color:white;
-  font-weight:bold;
-  overflow:hidden;
+  display:grid;place-items:center;color:white;font-weight:bold;overflow:hidden;
 }
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.greeting small{
-  display:block;
-  color:var(--muted);
-  margin-bottom:5px;
-  font-size:12px;
-}
-
-.greeting h2{
-  font-size:19px;
-  overflow-wrap:anywhere;
-}
-
+.avatar img{width:100%;height:100%;object-fit:cover}
+.greeting small{display:block;color:var(--muted);margin-bottom:5px;font-size:12px}
+.greeting h2{font-size:19px;overflow-wrap:anywhere}
 .header-actions{display:flex;gap:8px}
-
 .round-btn{
-  width:43px;
-  height:43px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--panel);
-  color:var(--text);
-  cursor:pointer;
-  font-size:19px;
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:14px;background:var(--panel);color:var(--text);
+  cursor:pointer;font-size:19px;
 }
-
-.container{
-  max-width:720px;
-  margin:auto;
-  padding:0 16px 25px;
-}
-
+.container{max-width:720px;margin:auto;padding:0 16px 25px}
 .balance-card{
-  padding:23px;
-  border-radius:23px;
+  padding:23px;border-radius:23px;
   background:linear-gradient(120deg,#1747A5,#176EDB,#16AFC5);
-  color:white;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:20px;
+  color:white;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:20px;
   box-shadow:0 12px 30px rgba(20,105,220,.16);
 }
-
-.balance-title{
-  font-size:13px;
-  opacity:.9;
-  margin-bottom:9px;
-}
-
-.balance-amount{
-  font-size:30px;
-  font-weight:800;
-  overflow-wrap:anywhere;
-}
-
+.balance-title{font-size:13px;opacity:.9;margin-bottom:9px}
+.balance-amount{font-size:30px;font-weight:800;overflow-wrap:anywhere}
 .today-box{
-  background:rgba(255,255,255,.16);
-  padding:13px 16px;
-  border-radius:16px;
-  text-align:center;
-  flex-shrink:0;
+  background:rgba(255,255,255,.16);padding:13px 16px;
+  border-radius:16px;text-align:center;flex-shrink:0;
 }
-
 .today-box small{font-size:11px}
 .today-box h3{font-size:23px;margin-top:5px}
-
 .plan-strip{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:16px;
-  border-radius:18px;
-  margin-bottom:24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:16px;border-radius:18px;margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-
-.plan-strip small{
-  display:block;
-  color:var(--muted);
-  margin-bottom:5px;
-  font-size:12px;
-}
-
+.plan-strip small{display:block;color:var(--muted);margin-bottom:5px;font-size:12px}
 .plan-strip strong{font-size:16px}
-
 .plan-badge{
-  background:rgba(40,215,229,.12);
-  color:var(--cyan);
-  padding:9px 12px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  white-space:nowrap;
+  background:rgba(40,215,229,.12);color:var(--cyan);
+  padding:9px 12px;border-radius:20px;font-size:11px;
+  font-weight:bold;white-space:nowrap;
 }
-
-.section{
-  margin-top:27px;
-}
-
+.section{margin-top:27px}
 .section-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:15px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:15px;
 }
-
-.section-heading h2{
-  font-size:20px;
-}
-
-.section-heading span{
-  color:var(--muted);
-  font-size:12px;
-}
-
+.section-heading h2{font-size:20px}
+.section-heading span{color:var(--muted);font-size:12px}
 .earning-summary{
   background:linear-gradient(135deg,#112B55,#10203C);
-  border:1px solid #24436E;
-  border-radius:19px;
-  padding:17px;
-  margin-bottom:15px;
+  border:1px solid #24436E;border-radius:19px;
+  padding:17px;margin-bottom:15px;
 }
-
-body.light .earning-summary{
-  background:#E6F0FF;
-  border-color:#C7D9F5;
-}
-
-.earning-summary small{
-  color:var(--muted);
-  font-size:12px;
-}
-
+body.light .earning-summary{background:#E6F0FF;border-color:#C7D9F5}
+.earning-summary small{color:var(--muted);font-size:12px}
 .earning-summary strong{
-  display:block;
-  font-size:25px;
-  margin-top:7px;
-  color:var(--cyan);
+  display:block;font-size:25px;margin-top:7px;color:var(--cyan);
 }
-
 .task-search{
-  width:100%;
-  padding:15px;
-  border-radius:13px;
-  background:var(--panel);
-  color:var(--text);
-  border:1px solid var(--border);
-  outline:none;
-  margin-bottom:14px;
-  font-size:14px;
+  width:100%;padding:15px;border-radius:13px;
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--border);outline:none;
+  margin-bottom:14px;font-size:14px;
 }
-
 .task-search:focus{border-color:var(--cyan)}
-
 .task-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
-
 .task-card{
-  min-width:0;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:15px;
+  min-width:0;background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:15px;
 }
-
 .task-icon{
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  border-radius:13px;
-  background:rgba(52,120,246,.15);
-  font-size:21px;
-  margin-bottom:13px;
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:13px;background:rgba(52,120,246,.15);
+  font-size:21px;margin-bottom:13px;
 }
-
-.task-card h3{
-  font-size:15px;
-  margin-bottom:8px;
-  overflow-wrap:anywhere;
-}
-
+.task-card h3{font-size:15px;margin-bottom:8px;overflow-wrap:anywhere}
 .task-description{
-  font-size:12px;
-  line-height:1.6;
-  color:var(--muted);
-  margin-bottom:13px;
-  overflow-wrap:anywhere;
+  font-size:12px;line-height:1.6;color:var(--muted);
+  margin-bottom:13px;overflow-wrap:anywhere;
 }
-
-.reward-box{
-  background:var(--panel2);
-  border-radius:11px;
-  padding:11px;
-  margin-bottom:12px;
-}
-
-.reward-box small{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:5px;
-}
-
-.reward-box strong{
-  color:var(--cyan);
-  font-size:18px;
-}
-
+.reward-box{background:var(--panel2);border-radius:11px;padding:11px;margin-bottom:12px}
+.reward-box small{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.reward-box strong{color:var(--cyan);font-size:18px}
 .action-btn{
-  width:100%;
-  display:block;
-  text-align:center;
-  text-decoration:none;
-  border:0;
-  border-radius:11px;
-  padding:12px 8px;
+  width:100%;display:block;text-align:center;text-decoration:none;
+  border:0;border-radius:11px;padding:12px 8px;
   background:linear-gradient(100deg,#2867E8,#21BBD2);
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
+  color:white;font-size:12px;font-weight:bold;cursor:pointer;
 }
-
 .sponsored-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:17px;
-  margin-bottom:12px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:17px;margin-bottom:12px;
 }
-
-.sponsored-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:12px;
-}
-
+.sponsored-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sponsored-icon{
-  width:47px;
-  height:47px;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:rgba(136,101,247,.16);
-  font-size:23px;
+  width:47px;height:47px;display:grid;place-items:center;
+  border-radius:14px;background:rgba(136,101,247,.16);font-size:23px;
 }
-
 .sponsored-top h3{font-size:15px}
-.sponsored-top small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-
-.sponsored-card p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:13px;
-}
-
+.sponsored-top small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.sponsored-card p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:13px}
 .sponsored-reward{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px;
-  background:var(--panel2);
-  border-radius:12px;
-  margin-bottom:13px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px;background:var(--panel2);
+  border-radius:12px;margin-bottom:13px;
 }
-
-.sponsored-reward small{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.sponsored-reward strong{
-  color:var(--cyan);
-  font-size:18px;
-}
-
+.sponsored-reward small{color:var(--muted);font-size:11px}
+.sponsored-reward strong{color:var(--cyan);font-size:18px}
 .message-box{
-  grid-column:1/-1;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  text-align:center;
-  padding:25px 15px;
-  color:var(--muted);
-  line-height:1.7;
-  font-size:13px;
+  grid-column:1/-1;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+  text-align:center;padding:25px 15px;color:var(--muted);
+  line-height:1.7;font-size:13px;
 }
-
-.message-box strong{
-  display:block;
-  color:var(--text);
-  margin-bottom:6px;
-  font-size:15px;
-}
-
+.message-box strong{display:block;color:var(--text);margin-bottom:6px;font-size:15px}
 .notice{
-  padding:14px;
-  border-radius:14px;
-  background:rgba(244,189,84,.10);
-  border:1px solid rgba(244,189,84,.25);
-  color:var(--warning);
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:15px;
+  padding:14px;border-radius:14px;background:rgba(244,189,84,.10);
+  border:1px solid rgba(244,189,84,.25);color:var(--warning);
+  font-size:12px;line-height:1.6;margin-bottom:15px;
 }
-
-.locked{
-  opacity:.75;
-}
-
-footer{
-  text-align:center;
-  padding:25px 10px;
-  color:var(--muted);
-  font-size:11px;
-}
-
+footer{text-align:center;padding:25px 10px;color:var(--muted);font-size:11px}
 .bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:20;
-  display:flex;
-  justify-content:space-around;
-  background:var(--panel);
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  display:flex;justify-content:space-around;background:var(--panel);
   border-top:1px solid var(--border);
   padding:11px 4px calc(11px + env(safe-area-inset-bottom));
 }
-
 .bottom-nav a{
-  color:var(--muted);
-  text-decoration:none;
-  text-align:center;
-  font-size:10px;
-  min-width:55px;
+  color:var(--muted);text-decoration:none;text-align:center;
+  font-size:10px;min-width:55px;
 }
-
-.bottom-nav a span{
-  display:block;
-  font-size:20px;
-  margin-bottom:4px;
-}
-
-.bottom-nav a.current{
-  color:var(--cyan);
-  font-weight:bold;
-}
-
+.bottom-nav a span{display:block;font-size:20px;margin-bottom:4px}
+.bottom-nav a.current{color:var(--cyan);font-weight:bold}
 @media(max-width:370px){
   .task-grid{gap:8px}
   .task-card{padding:11px}
@@ -462,7 +197,6 @@ footer{
       <h2 id="userName">EarnSave User</h2>
     </div>
   </div>
-
   <div class="header-actions">
     <button class="round-btn" id="themeBtn" type="button">☾</button>
     <button class="round-btn" type="button"
@@ -505,17 +239,14 @@ footer{
       <h2>Daily Earning Breakdown</h2>
       <span>Your plan</span>
     </div>
-
     <div class="earning-summary">
       <small>Regular Tasks — Daily earning target</small>
       <strong id="regularDaily">₦0</strong>
     </div>
-
     <div class="earning-summary">
       <small>Sponsored Post — Daily reward</small>
       <strong id="sponsoredDaily">₦0</strong>
     </div>
-
     <div class="earning-summary">
       <small>Combined daily earning target</small>
       <strong id="totalDaily">₦0</strong>
@@ -527,14 +258,8 @@ footer{
       <h2>Regular Tasks</h2>
       <span id="regularCount">Loading...</span>
     </div>
-
-    <input
-      type="search"
-      id="searchInput"
-      class="task-search"
-      placeholder="🔎 Search regular tasks..."
-    >
-
+    <input type="search" id="searchInput" class="task-search"
+      placeholder="🔎 Search regular tasks...">
     <div class="task-grid" id="taskGrid">
       <div class="message-box">
         <strong>Loading regular tasks...</strong>
@@ -548,13 +273,11 @@ footer{
       <h2>Sponsored Posts</h2>
       <span id="sponsoredCount">Loading...</span>
     </div>
-
     <div class="notice">
       One sponsored post per user per day. Copying text and downloading
       a picture begins the completion process. Rewards require server-side
       verification before real-money credit.
     </div>
-
     <div id="sponsoredGrid" class="task-grid">
       <div class="message-box">
         <strong>Loading sponsored posts...</strong>
@@ -571,21 +294,11 @@ footer{
 </footer>
 
 <nav class="bottom-nav">
-  <a href="dashboard.html">
-    <span>⌂</span>Home
-  </a>
-  <a href="tasks.html" class="current">
-    <span>☷</span>Hustle
-  </a>
-  <a href="team.html">
-    <span>♧</span>Team
-  </a>
-  <a href="sponsored.html">
-    <span>✦</span>Sponsored
-  </a>
-  <a href="profile.html">
-    <span>◉</span>Profile
-  </a>
+  <a href="dashboard.html"><span>⌂</span>Home</a>
+  <a href="tasks.html" class="current"><span>☷</span>Hustle</a>
+  <a href="team.html"><span>♧</span>Team</a>
+  <a href="sponsored.html"><span>✦</span>Sponsored</a>
+  <a href="profile.html"><span>◉</span>Profile</a>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -593,6 +306,8 @@ footer{
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
+
 const firebaseConfig = {
   apiKey: "AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
   authDomain: "earnsave-e7a88.firebaseapp.com",
@@ -616,44 +331,34 @@ let allTasks = [];
 let allSponsored = [];
 let currentUserData = null;
 let isActive = false;
+let profileLoaded = false;
 
 const plans = {
-  spark: {
-    name:"Spark",
-    activation:1000,
-    regular:200,
-    sponsored:40
-  },
-  base: {
-    name:"Base",
-    activation:3000,
-    regular:300,
-    sponsored:80
-  },
-  voltage: {
-    name:"Voltage",
-    activation:5000,
-    regular:400,
-    sponsored:85
-  },
-  titan: {
-    name:"Titan",
-    activation:8500,
-    regular:900,
-    sponsored:170
-  },
-  supreme: {
-    name:"Supreme",
-    activation:14500,
-    regular:1000,
-    sponsored:580
-  }
+  spark: {name:"Spark", activation:1000, regular:200, sponsored:40},
+  base: {name:"Base", activation:3000, regular:300, sponsored:80},
+  voltage: {name:"Voltage", activation:5000, regular:400, sponsored:85},
+  titan: {name:"Titan", activation:8500, regular:900, sponsored:170},
+  supreme: {name:"Supreme", activation:14500, regular:1000, sponsored:580}
 };
 
 function money(value) {
   const amount = Number(value);
   if (!Number.isFinite(amount)) return "₦0";
   return "₦" + amount.toLocaleString("en-NG");
+}
+
+function withTimeout(promise, milliseconds, label) {
+  let timer;
+
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(label + " timed out. Check your internet connection."));
+    }, milliseconds);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => {
+    clearTimeout(timer);
+  });
 }
 
 function greeting() {
@@ -668,22 +373,29 @@ greeting();
 const themeBtn = $("themeBtn");
 
 try {
-  if (localStorage.getItem("earnsaveTheme") === "dark") {
+  const savedTheme = localStorage.getItem("earnsaveTheme");
+
+  if (savedTheme === "dark") {
     document.body.classList.remove("light");
     themeBtn.textContent = "☀";
-  } else if (localStorage.getItem("earnsaveTheme") === "light") {
+  } else if (savedTheme === "light") {
     document.body.classList.add("light");
     themeBtn.textContent = "☾";
   }
-} catch(e) {}
+} catch(error) {
+  console.warn("Theme preference unavailable:", error);
+}
 
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("light");
   const light = document.body.classList.contains("light");
   themeBtn.textContent = light ? "☾" : "☀";
+
   try {
     localStorage.setItem("earnsaveTheme", light ? "light" : "dark");
-  } catch(e) {}
+  } catch(error) {
+    console.warn("Could not save theme:", error);
+  }
 });
 
 function showMessage(container, title, message) {
@@ -709,6 +421,7 @@ function getPlan(data) {
 
 function loadProfile(user, data) {
   currentUserData = data;
+  profileLoaded = true;
 
   const name =
     data.firstName ||
@@ -722,7 +435,7 @@ function loadProfile(user, data) {
     .filter(Boolean)
     .map(part => part.charAt(0))
     .join("")
-    .substring(0,2)
+    .substring(0, 2)
     .toUpperCase();
 
   const avatar = $("avatar");
@@ -731,17 +444,19 @@ function loadProfile(user, data) {
     const img = document.createElement("img");
     img.src = data.photoURL;
     img.alt = "Profile picture";
+    img.onerror = () => {
+      avatar.textContent = initials || "ES";
+    };
     avatar.replaceChildren(img);
   } else {
     avatar.textContent = initials || "ES";
   }
 
   $("balance").textContent = money(data.balance || 0);
-  $("todayCount").textContent =
-    Number(data.tasksCompletedToday || 0);
+  $("todayCount").textContent = Number(data.tasksCompletedToday || 0);
 
   const plan = getPlan(data);
-  const status = String(data.activationStatus || "").toLowerCase();
+  const status = String(data.activationStatus || "").toLowerCase().trim();
 
   isActive = status === "active";
 
@@ -757,8 +472,7 @@ function loadProfile(user, data) {
   if (plan) {
     $("regularDaily").textContent = money(plan.regular);
     $("sponsoredDaily").textContent = money(plan.sponsored);
-    $("totalDaily").textContent =
-      money(plan.regular + plan.sponsored);
+    $("totalDaily").textContent = money(plan.regular + plan.sponsored);
   } else {
     $("regularDaily").textContent = "₦0";
     $("sponsoredDaily").textContent = "₦0";
@@ -808,9 +522,7 @@ function renderTasks() {
 
   const filtered = allTasks.filter(task => {
     const title = String(task.title || "").toLowerCase();
-    const description =
-      String(task.description || "").toLowerCase();
-
+    const description = String(task.description || "").toLowerCase();
     return title.includes(term) || description.includes(term);
   });
 
@@ -840,14 +552,12 @@ function renderTasks() {
     return;
   }
 
-  filtered.forEach(task => {
-    grid.appendChild(createTaskCard(task));
-  });
+  filtered.forEach(task => grid.appendChild(createTaskCard(task)));
 }
 
 $("searchInput").addEventListener("input", renderTasks);
 
-/* Sponsored post cards */
+/* Sponsored post card */
 function createSponsoredCard(post) {
   const card = document.createElement("article");
   card.className = "sponsored-card";
@@ -860,6 +570,7 @@ function createSponsoredCard(post) {
   icon.textContent = "✦";
 
   const titleWrap = document.createElement("div");
+
   const title = document.createElement("h3");
   title.textContent = post.title || "Sponsored Post";
 
@@ -919,40 +630,195 @@ function renderSponsored() {
     return;
   }
 
-  allSponsored.forEach(post => {
-    grid.appendChild(createSponsoredCard(post));
-  });
+  allSponsored.forEach(post => grid.appendChild(createSponsoredCard(post)));
 }
 
 /* Load regular tasks */
 async function loadTasks() {
+  $("regularCount").textContent = "Loading...";
+
   try {
-    const snapshot = await db.collection("tasks")
-      .where("status", "==", "active")
-      .get();
+    const snapshot = await withTimeout(
+      db.collection("tasks")
+        .where("status", "==", "active")
+        .get(),
+      15000,
+      "Regular task loading"
+    );
 
     allTasks = snapshot.docs.map(doc => ({
-      id:doc.id,
+      id: doc.id,
       ...doc.data()
     }));
 
     renderTasks();
+
   } catch(error) {
     console.error("Regular task loading error:", error);
+
     showMessage(
       $("taskGrid"),
       "Unable to load tasks",
-      "Check your internet connection or Firestore permissions."
+      error.code === "permission-denied"
+        ? "Firestore rules are preventing access to tasks."
+        : "Task loading failed. Check your internet connection and try again."
     );
+
     $("regularCount").textContent = "Load failed";
   }
 }
 
 /* Load sponsored posts */
 async function loadSponsored() {
-  try {
-    const snapshot = await db.collection("sponsoredPosts")
-      .where("status", "==", "active")
-      .get();
+  $("sponsoredCount").textContent = "Loading...";
 
-    allSponsored =
+  try {
+    const snapshot = await withTimeout(
+      db.collection("sponsoredPosts")
+        .where("status", "==", "active")
+        .get(),
+      15000,
+      "Sponsored post loading"
+    );
+
+    allSponsored = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderSponsored();
+
+  } catch(error) {
+    console.error("Sponsored post loading error:", error);
+
+    showMessage(
+      $("sponsoredGrid"),
+      "Unable to load sponsored posts",
+      error.code === "permission-denied"
+        ? "Firestore rules are preventing access to sponsored posts."
+        : "Sponsored post loading failed. Please check your connection."
+    );
+
+    $("sponsoredCount").textContent = "Load failed";
+  }
+}
+
+/* Account loading */
+async function loadAccount(user) {
+  $("planName").textContent = "Loading account...";
+  $("planStatus").textContent = "LOADING";
+
+  try {
+    const userDoc = await withTimeout(
+      db.collection("users").doc(user.uid).get(),
+      15000,
+      "Account information loading"
+    );
+
+    if (!userDoc.exists) {
+      $("planName").textContent = "Account not found";
+      $("planStatus").textContent = "ERROR";
+
+      showMessage(
+        $("taskGrid"),
+        "Account information not found",
+        "Your user profile document could not be found. Please contact support."
+      );
+
+      showMessage(
+        $("sponsoredGrid"),
+        "Account information not found",
+        "Your user profile document could not be found. Please contact support."
+      );
+
+      return;
+    }
+
+    loadProfile(user, userDoc.data());
+
+    await Promise.allSettled([
+      loadTasks(),
+      loadSponsored()
+    ]);
+
+  } catch(error) {
+    console.error("Account loading error:", error);
+
+    $("planName").textContent = "Unable to load plan";
+    $("planStatus").textContent = "ERROR";
+
+    showMessage(
+      $("taskGrid"),
+      "Unable to load account",
+      error.code === "permission-denied"
+        ? "Firestore rules are preventing access to your account."
+        : "Account loading timed out or failed. Check your connection and refresh."
+    );
+
+    showMessage(
+      $("sponsoredGrid"),
+      "Account loading failed",
+      "Please refresh the page and try again."
+    );
+  }
+}
+
+/* Authentication */
+let authResolved = false;
+
+const authTimeout = setTimeout(() => {
+  if (!authResolved) {
+    $("planName").textContent = "Authentication timed out";
+    $("planStatus").textContent = "ERROR";
+
+    showMessage(
+      $("taskGrid"),
+      "Unable to verify login",
+      "Firebase authentication is taking too long. Check your internet connection and refresh."
+    );
+  }
+}, 15000);
+
+auth.onAuthStateChanged(
+  async user => {
+    authResolved = true;
+    clearTimeout(authTimeout);
+
+    if (!user) {
+      location.replace("login.html");
+      return;
+    }
+
+    await loadAccount(user);
+  },
+  error => {
+    authResolved = true;
+    clearTimeout(authTimeout);
+
+    console.error("Authentication error:", error);
+
+    $("planName").textContent = "Login verification failed";
+    $("planStatus").textContent = "ERROR";
+
+    showMessage(
+      $("taskGrid"),
+      "Authentication error",
+      "Unable to verify your login. Please sign in again."
+    );
+  }
+);
+
+/* Logout helper */
+window.logoutEarnSave = async function() {
+  try {
+    await auth.signOut();
+    location.href = "login.html";
+  } catch(error) {
+    console.error("Logout error:", error);
+    alert("Unable to log out. Please try again.");
+  }
+};
+</script>
+
+</body>
+</html>
