@@ -1,547 +1,960 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EarnSave Sponsored Posts</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsored Posts | EarnSave</title>
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080f24;color:#f5f7ff;
- font-family:Arial,sans-serif;padding-bottom:85px
-}
-header{
- background:#101b35;padding:17px;
- border-bottom:1px solid #26385e
-}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:21px;font-weight:800}
-.brand span{color:#22c8ff}
-.profile{display:flex;align-items:center;gap:10px;font-size:13px}
-.avatar{
- width:38px;height:38px;border-radius:50%;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#315bea,#13c9ed);
- font-weight:bold
-}
-.container{max-width:650px;margin:auto;padding:16px}
-.welcome{margin:15px 0}
-.welcome h2{font-size:21px;margin:0 0 6px}
-.small{font-size:11px;color:#9baacb}
-.hero{
- padding:20px;border-radius:18px;margin-bottom:17px;
- background:linear-gradient(135deg,#152b65,#244fd0,#087fae)
-}
-.hero h2{margin:0 0 8px}
-.hero p{font-size:13px;line-height:1.6;margin:0;color:#e0ebff}
-.card{
- background:#101b35;border:1px solid #26385e;
- border-radius:17px;padding:16px;margin-bottom:17px
-}
-.section-title{font-size:13px;font-weight:bold;margin-bottom:13px}
-.plan-row{display:flex;justify-content:space-between;align-items:center}
-.plan-name{font-size:20px;font-weight:bold}
-.badge{
- background:#193b69;color:#55d9ff;
- padding:7px 11px;border-radius:20px;font-size:11px
-}
-.reward{
- background:#102b39;color:#57e6bc;padding:13px;
- border-radius:11px;margin-top:13px;font-weight:bold
-}
-.demo{
- background:#342b16;color:#ffd77c;border:1px solid #826321;
- padding:12px;border-radius:12px;margin-bottom:16px;
- font-size:12px;line-height:1.6
-}
-.post{padding:0;overflow:hidden}
-.post-image{
- width:100%;max-height:350px;object-fit:contain;
- background:#080f24;display:block
-}
-.post-content{padding:16px}
-.post h3{margin:0 0 12px;font-size:18px}
-.instructions{font-size:12px;color:#a9b8d8;line-height:1.7}
-.caption{
- width:100%;min-height:120px;resize:vertical;
- padding:13px;border-radius:11px;
- background:#09142b;color:white;
- border:1px solid #26385e;font:13px Arial;line-height:1.6
-}
-button{
- border:0;border-radius:11px;padding:13px;
- font-weight:bold;font-size:13px;cursor:pointer
-}
-button:disabled{opacity:.5;cursor:wait}
-.primary{
- width:100%;color:white;
- background:linear-gradient(100deg,#1769ff,#08bde9);
- margin-top:10px
-}
-.download{width:100%;background:#1b2d53;color:white;margin-top:10px}
-.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.facebook{background:#1769dc;color:white}
-.tiktok{background:#242b3c;color:white}
-.whatsapp{background:#118d58;color:white}
-.copylink{background:#26385e;color:white}
-.reward-box{border-top:1px solid #26385e;margin-top:18px;padding-top:15px}
-.reward-amount{font-size:22px;color:#55d9ff;font-weight:bold;margin:8px 0}
-.note{font-size:11px;color:#8595b8;line-height:1.6;margin-top:12px}
-.status{
- text-align:center;padding:25px 15px;
- background:#101b35;color:#9baacb;border-radius:14px;
- line-height:1.6
-}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:#0d1830;border-top:1px solid #26385e;
- padding:10px 3px calc(10px + env(safe-area-inset-bottom));
- z-index:10
-}
-.bottom-nav a{
- color:#8595b8;text-decoration:none;text-align:center;
- font-size:10px;min-width:50px
-}
-.bottom-nav a.active{color:#24d0ff}
-.nav-icon{display:block;font-size:19px;margin-bottom:4px}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;
- z-index:30;align-items:center;justify-content:center;padding:20px
-}
-.modal-box{
- background:#14213e;border:1px solid #315bea;
- border-radius:16px;padding:22px;width:100%;max-width:340px;
- text-align:center
-}
-.modal-box p{font-size:13px;color:#bdcbed;line-height:1.6}
-.modal-actions{display:flex;gap:10px}
-.modal-actions button{flex:1}
-.cancel{background:#293754;color:white}
-#downloadStatus{font-size:12px;color:#55d9ff;margin-top:12px}
-</style>
+  <style>
+    :root {
+      --bg: #080F24;
+      --panel: #101B35;
+      --panel2: #142344;
+      --blue: #2563EB;
+      --cyan: #38BDF8;
+      --purple: #8B5CF6;
+      --gold: #FBBF24;
+      --text: #F8FAFC;
+      --muted: #91A3C5;
+      --line: #243657;
+      --green: #22C55E;
+      --red: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 20px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      padding: 18px 14px 100px;
+    }
+
+    .welcome {
+      background: linear-gradient(135deg, #142344, #17265a);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .welcome h2 {
+      margin: 0 0 8px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .plan {
+      display: inline-block;
+      background: rgba(56, 189, 248, .12);
+      color: var(--cyan);
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 24px 0 14px;
+    }
+
+    .status {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .post {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .post-image {
+      width: 100%;
+      display: block;
+      max-height: 380px;
+      object-fit: contain;
+      background: #050A18;
+    }
+
+    .post-content {
+      padding: 16px;
+    }
+
+    .post-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0 0 10px;
+    }
+
+    .reward {
+      color: var(--gold);
+      font-size: 17px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .caption {
+      background: var(--panel2);
+      padding: 13px;
+      border-radius: 10px;
+      color: #DCE8FF;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .download {
+      background: var(--blue);
+      color: white;
+    }
+
+    .copy {
+      background: var(--purple);
+      color: white;
+    }
+
+    .claim {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      color: white;
+      padding: 15px;
+      font-size: 15px;
+    }
+
+    .share {
+      width: 100%;
+      margin-top: 9px;
+      background: var(--panel2);
+      color: var(--cyan);
+      border: 1px solid var(--line);
+    }
+
+    .empty {
+      text-align: center;
+      background: var(--panel);
+      padding: 30px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 30px;
+      color: var(--cyan);
+    }
+
+    .error {
+      color: #FCA5A5;
+    }
+
+    .success {
+      color: #86EFAC;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--cyan);
+      margin-top: 25px;
+      padding: 12px;
+    }
+
+    .bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 13px 5px;
+      z-index: 20;
+    }
+
+    .bottom a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bottom a.active {
+      color: var(--cyan);
+      font-weight: bold;
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
- <div class="top">
-  <div class="brand">EARN<span>SAVE</span></div>
-  <div class="profile">
-   <div>
-    <div id="userName">Welcome</div>
-    <div class="small">Sponsored dashboard</div>
-   </div>
-   <div class="avatar" id="avatar">E</div>
-  </div>
- </div>
+  <div class="brand">Earn<span>Save</span></div>
+  <div class="subtitle">YOUR EARNINGS DASHBOARD</div>
 </header>
 
 <main class="container">
 
- <div class="welcome">
-  <h2>Sponsored Posts</h2>
-  <div class="small">Discover sponsored opportunities on EarnSave.</div>
- </div>
+  <section class="welcome">
+    <h2>Sponsored Posts</h2>
+    <p>
+      Download the sponsor image, copy the caption and claim
+      your reward. Each sponsored post can only be claimed once
+      per account.
+    </p>
+    <div class="plan" id="planBadge">Checking your plan...</div>
+  </section>
 
- <div class="hero">
-  <h2>EarnSave Sponsored</h2>
-  <p>View sponsor posts, copy captions and share them on your social media platforms.</p>
- </div>
-
- <div id="demoBanner" class="demo" hidden>
-  DEMO MODE: You are viewing sample sponsored posts.
-  These rewards are not real earnings and cannot be withdrawn.
- </div>
-
- <section class="card">
-  <div class="section-title">YOUR ACTIVATION PLAN</div>
-  <div class="plan-row">
-   <div class="plan-name" id="planName">Loading...</div>
-   <div class="badge" id="planBadge">CHECKING</div>
+  <div class="status" id="message">
+    Connecting to EarnSave...
   </div>
-  <div class="reward">
-   Sponsored post reward:
-   <span id="planReward">Loading...</span>
-  </div>
- </section>
 
- <div id="posts">
-  <div class="status">Connecting to EarnSave...</div>
- </div>
+  <h3 class="section-title">Available Sponsored Posts</h3>
+
+  <div id="posts">
+    <div class="loader">Loading sponsored posts...</div>
+  </div>
+
+  <a href="dashboard.html" class="back">← Back to Dashboard</a>
 
 </main>
 
-<nav class="bottom-nav">
- <a href="dashboard.html"><span class="nav-icon">⌂</span>Home</a>
- <a href="tasks.html"><span class="nav-icon">⚡</span>Hustle</a>
- <a href="team.html"><span class="nav-icon">♧</span>Team</a>
- <a href="sponsored.html" class="active"><span class="nav-icon">◈</span>Sponsored</a>
- <a href="profile.html"><span class="nav-icon">♙</span>Profile</a>
+<nav class="bottom">
+  <a href="dashboard.html">Home</a>
+  <a href="tasks.html">Hustle</a>
+  <a href="referral.html">Team</a>
+  <a href="profile.html">Profile</a>
 </nav>
 
-<div class="modal" id="downloadModal">
- <div class="modal-box">
-  <h3>Download sponsor picture?</h3>
-  <p>Do you want to save this sponsored picture to your phone?</p>
-  <div class="modal-actions">
-   <button class="cancel" id="cancelDownload">Cancel</button>
-   <button class="primary" id="confirmDownload">Download</button>
-  </div>
-  <div id="downloadStatus"></div>
- </div>
-</div>
-
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
+
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
+
 const firebaseConfig = {
- apiKey:"AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
- authDomain:"earnsave-e7a88.firebaseapp.com",
- projectId:"earnsave-e7a88",
- storageBucket:"earnsave-e7a88.firebasestorage.app",
- messagingSenderId:"2806298963",
- appId:"1:2806298963:web:f5f6fe584d51c7280be4aa",
- measurementId:"G-3C742ZNKHB"
+  apiKey: "AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
+  authDomain: "earnsave-e7a88.firebaseapp.com",
+  projectId: "earnsave-e7a88",
+  storageBucket: "earnsave-e7a88.firebasestorage.app",
+  messagingSenderId: "2806298963",
+  appId: "1:2806298963:web:f5f6fe584d51c7280be4aa",
+  measurementId: "G-3C742ZNKHB"
 };
 
-if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
-const auth=firebase.auth();
-const db=firebase.firestore();
-
-const rewardTable={
- spark:40,base:80,voltage:85,titan:170,supreme:580
-};
-
-let currentPlan="";
-let demoMode=false;
-let selectedImage="";
-
-function rewardForPlan(post){
- const plan=currentPlan.toLowerCase();
- const rewards=post.rewards||{};
-
- for(const key of [currentPlan,currentPlan.toUpperCase(),plan,
-  plan.charAt(0).toUpperCase()+plan.slice(1)]){
-  if(rewards[key]!==undefined) return Number(rewards[key])||0;
- }
-
- for(const field of [plan+"Reward",plan+"Rewards",plan+"Amount"]){
-  if(post[field]!==undefined) return Number(post[field])||0;
- }
-
- return rewardTable[plan]||0;
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
 
-function showStatus(message){
- const box=document.getElementById("posts");
- box.className="status";
- box.textContent=message;
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// ==========================================
+// BACKEND
+// ==========================================
+
+const API_BASE =
+  "https://earnsave-payment-verifier.onrender.com";
+
+// ==========================================
+// PAGE STATE
+// ==========================================
+
+let currentUser = null;
+let userData = null;
+let claimedPostIds = new Set();
+let postActions = {};
+let availablePosts = [];
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+const postsElement = document.getElementById("posts");
+const messageElement = document.getElementById("message");
+const planBadge = document.getElementById("planBadge");
+
+function showMessage(message, type = "") {
+  messageElement.className = "status " + type;
+  messageElement.textContent = message;
 }
 
-function openDownloadModal(image){
- selectedImage=image;
- document.getElementById("downloadStatus").textContent="";
- document.getElementById("downloadModal").style.display="flex";
+function money(amount) {
+  return "₦" + Number(amount || 0).toLocaleString("en-NG");
 }
 
-document.getElementById("cancelDownload").onclick=()=>{
- document.getElementById("downloadModal").style.display="none";
- selectedImage="";
-};
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
 
-document.getElementById("confirmDownload").onclick=async function(){
- if(!selectedImage) return;
+function getImageUrl(post) {
+  return post.imageUrl || post.image || post.pictureUrl || "";
+}
 
- const image=selectedImage;
- const button=this;
- const status=document.getElementById("downloadStatus");
+function getCaption(post) {
+  return post.copyText || post.text || post.description || "";
+}
 
- button.disabled=true;
- button.textContent="Downloading...";
- status.textContent="Preparing your picture. Please wait...";
+function getReward(post) {
+  const plan = String(userData.selectedPlan || "").toLowerCase();
 
- let controller;
- let timer;
+  const defaults = {
+    spark: 40,
+    base: 80,
+    voltage: 85,
+    titan: 170,
+    supreme: 580
+  };
 
- try{
-  controller=new AbortController();
-  timer=setTimeout(()=>controller.abort(),12000);
+  let reward;
 
-  const response=await fetch(image,{
-   mode:"cors",
-   signal:controller.signal,
-   cache:"no-store"
+  if (post.rewards && typeof post.rewards === "object") {
+    reward = post.rewards[userData.selectedPlan];
+    if (reward === undefined) reward = post.rewards[plan];
+  }
+
+  if (reward === undefined) {
+    reward = post["reward" + userData.selectedPlan];
+  }
+
+  if (reward === undefined) {
+    reward = post[plan + "Reward"];
+  }
+
+  if (reward === undefined) {
+    reward = defaults[plan];
+  }
+
+  const number = Number(reward);
+  return Number.isFinite(number) && number > 0 ? number : 0;
+}
+
+async function getToken() {
+  if (!currentUser) {
+    throw new Error("Please log in first.");
+  }
+
+  return currentUser.getIdToken();
+}
+
+async function apiRequest(path, options = {}) {
+  const token = await getToken();
+
+  const response = await fetch(API_BASE + path, {
+    method: options.method || "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: options.body
+      ? JSON.stringify(options.body)
+      : undefined
   });
 
-  clearTimeout(timer);
+  let result;
 
-  if(!response.ok) throw new Error("Image server returned an error.");
+  try {
+    result = await response.json();
+  } catch (error) {
+    throw new Error("The server returned an invalid response.");
+  }
 
-  const blob=await response.blob();
+  if (!response.ok || result.success !== true) {
+    throw new Error(result.message || "Something went wrong.");
+  }
 
-  if(!blob.size) throw new Error("The image file is empty.");
+  return result;
+}
 
-  const extension=(blob.type.split("/")[1]||"jpg").replace("jpeg","jpg");
-  const objectUrl=URL.createObjectURL(blob);
-  const link=document.createElement("a");
+// ==========================================
+// LOAD CLAIMED POSTS
+// ==========================================
 
-  link.href=objectUrl;
-  link.download="EarnSave-Sponsored-Post."+extension;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+async function loadClaimedPosts() {
+  const result = await apiRequest("/my-sponsored-claims");
 
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-
-  status.textContent="Download started. Check your Downloads folder.";
-
-  setTimeout(()=>{
-   document.getElementById("downloadModal").style.display="none";
-  },1800);
-
- }catch(error){
-  console.error("Download error:",error);
-
-  if(timer) clearTimeout(timer);
-
-  status.textContent="Automatic download could not access the image.";
-
-  // Show the original picture and clear manual instructions.
-  const manual=confirm(
-   "Automatic downloading was blocked by the image host. Open the picture so you can save it manually?"
+  claimedPostIds = new Set(
+    Array.isArray(result.claimedPostIds)
+      ? result.claimedPostIds
+      : []
   );
+}
 
-  document.getElementById("downloadModal").style.display="none";
+// ==========================================
+// RECORD DOWNLOAD OR COPY
+// ==========================================
 
-  if(manual){
-   const link = document.createElement("a");
-link.href = image;
-link.setAttribute("download", "EarnSave-Sponsored-Post.png");
-link.target = "_blank";
-document.body.appendChild(link);
-link.click();
-link.remove();
-   alert("When the picture opens, press and hold it, then choose Download image or Save image.");
+async function recordAction(postId, action) {
+  const result = await apiRequest("/record-sponsored-action", {
+    method: "POST",
+    body: {
+      postId,
+      action
+    }
+  });
+
+  if (!postActions[postId]) {
+    postActions[postId] = {};
   }
 
- }finally{
-  button.disabled=false;
-  button.textContent="Download";
-  selectedImage="";
- }
-};
+  postActions[postId][action] = true;
 
-function renderPosts(snapshot){
- const container=document.getElementById("posts");
- container.className="";
- container.innerHTML="";
+  return result;
+}
 
- if(snapshot.empty){
-  showStatus("No active sponsored posts available right now.");
-  return;
- }
+// ==========================================
+// DOWNLOAD IMAGE
+// ==========================================
 
- snapshot.forEach(doc=>{
-  const post=doc.data();
-  const title=String(post.title||"Sponsored Post");
-  const image=String(post.imageUrl||post.image||post.pictureUrl||"");
-  const message=String(post.copyText||post.text||post.description||"");
-  const reward=rewardForPlan(post);
+async function downloadPost(postId) {
+  const post = availablePosts.find(item => item.id === postId);
 
-  const card=document.createElement("section");
-  card.className="card post";
+  if (!post) return;
 
-  if(image){
-   const img=document.createElement("img");
-   img.className="post-image";
-   img.src=image;
-   img.alt=title;
-   img.loading="lazy";
-   img.onerror=()=>img.alt="Sponsored image could not be loaded";
-   card.appendChild(img);
-  }
+  const imageUrl = getImageUrl(post);
 
-  const content=document.createElement("div");
-  content.className="post-content";
-
-  const heading=document.createElement("h3");
-  heading.textContent=title;
-
-  const instructions=document.createElement("p");
-  instructions.className="instructions";
-  instructions.textContent="View the sponsor picture, copy the caption and share it on your social media.";
-
-  const captionTitle=document.createElement("p");
-  captionTitle.className="section-title";
-  captionTitle.textContent="SPONSORED CAPTION";
-
-  const caption=document.createElement("textarea");
-  caption.className="caption";
-  caption.readOnly=true;
-  caption.value=message;
-
-  const copyButton=document.createElement("button");
-  copyButton.className="primary";
-  copyButton.textContent="Copy Caption";
-
-  copyButton.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(message);
-   }catch(error){
-    caption.select();
-    document.execCommand("copy");
-   }
-   copyButton.textContent="Caption Copied!";
-   setTimeout(()=>copyButton.textContent="Copy Caption",2000);
-  };
-
-  const downloadButton=document.createElement("button");
-  downloadButton.className="download";
-  downloadButton.textContent="↓ Download Sponsor Picture";
-  downloadButton.onclick=()=>{
-   if(!image){
-    alert("This post has no picture.");
+  if (!imageUrl) {
+    showMessage("This sponsored post has no image.", "error");
     return;
-   }
-   openDownloadModal(image);
-  };
+  }
 
-  const shareTitle=document.createElement("p");
-  shareTitle.className="section-title";
-  shareTitle.style.marginTop="20px";
-  shareTitle.textContent="SHARE SPONSORED POST";
+  const button = document.getElementById("download-" + postId);
+  button.disabled = true;
+  button.textContent = "Preparing...";
 
-  const shareInfo=document.createElement("p");
-  shareInfo.className="instructions";
-  shareInfo.textContent="Choose a platform. Paste your copied caption and attach your saved picture.";
+  try {
+    // Record the action with the backend.
+    await recordAction(postId, "download");
 
-  const shareGrid=document.createElement("div");
-  shareGrid.className="share-grid";
+    try {
+      const response = await fetch(imageUrl);
+      if (!response.ok) throw new Error("Download failed.");
 
-  const targets=[
-   ["Facebook","https://www.facebook.com/","facebook"],
-   ["TikTok","https://www.tiktok.com/","tiktok"],
-   ["WhatsApp","https://wa.me/","whatsapp"],
-   ["Copy Picture Link",image,"copylink"]
-  ];
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
 
-  targets.forEach(([label,url,cls])=>{
-   const button=document.createElement("button");
-   button.className=cls;
-   button.textContent=label;
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = "EarnSave-Sponsor-" + postId + ".jpg";
 
-   button.onclick=async()=>{
-    if(label==="Copy Picture Link"){
-     try{
-      await navigator.clipboard.writeText(image);
-      alert("Picture link copied.");
-     }catch(error){
-      window.prompt("Copy this image link:",image);
-     }
-     return;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 3000);
+
+    } catch (downloadError) {
+      // Some image hosts block direct downloads.
+      // Open the image so the user can save it manually.
+      window.open(imageUrl, "_blank");
     }
 
-    try{await navigator.clipboard.writeText(message)}catch(error){}
-    window.open(url,"_blank");
-    alert("Caption copied. Paste it into your social media post.");
-   };
+    button.textContent = "Downloaded ✓";
+    showMessage(
+      "Download action recorded. Now copy the caption.",
+      "success"
+    );
 
-   shareGrid.appendChild(button);
-  });
-
-  const rewardBox=document.createElement("div");
-  rewardBox.className="reward-box";
-
-  const rewardLabel=document.createElement("div");
-  rewardLabel.className="small";
-  rewardLabel.textContent="SPONSORED POST REWARD";
-
-  const rewardAmount=document.createElement("div");
-  rewardAmount.className="reward-amount";
-  rewardAmount.textContent="₦"+reward.toLocaleString("en-NG");
-
-  const note=document.createElement("div");
-  note.className="note";
-  note.textContent=demoMode
-   ?"DEMO PREVIEW: This sample reward is not real money and is not added to your balance."
-   :"Displayed reward only. Wallet credits require separate verified reward processing.";
-
-  rewardBox.append(rewardLabel,rewardAmount,note);
-
-  content.append(
-   heading,instructions,captionTitle,caption,
-   copyButton,downloadButton,shareTitle,shareInfo,shareGrid,rewardBox
-  );
-
-  card.appendChild(content);
-  container.appendChild(card);
- });
+  } catch (error) {
+    showMessage(error.message, "error");
+    button.textContent = "Download Image";
+  } finally {
+    button.disabled = false;
+  }
 }
 
-auth.onAuthStateChanged(async user=>{
- if(!user){
-  window.location.href="login.html";
-  return;
- }
+// ==========================================
+// COPY CAPTION
+// ==========================================
 
- try{
-  const userDoc=await db.collection("users").doc(user.uid).get();
+async function copyCaption(postId) {
+  const post = availablePosts.find(item => item.id === postId);
 
-  if(!userDoc.exists){
-   showStatus("Your EarnSave account could not be found.");
-   return;
+  if (!post) return;
+
+  const caption = getCaption(post);
+
+  if (!caption) {
+    showMessage("This sponsored post has no caption.", "error");
+    return;
   }
 
-  const data=userDoc.data();
+  const button = document.getElementById("copy-" + postId);
+  button.disabled = true;
 
-  currentPlan=String(data.selectedPlan||"").trim();
-  const activationStatus=String(data.activationStatus||"").trim().toLowerCase();
+  try {
+    await navigator.clipboard.writeText(caption);
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = caption;
+    document.body.appendChild(textarea);
+    textarea.select();
 
-  const displayName=data.name||user.displayName||"EarnSave User";
+    const copied = document.execCommand("copy");
+    textarea.remove();
 
-  document.getElementById("userName").textContent=displayName;
-  document.getElementById("avatar").textContent=displayName.charAt(0).toUpperCase();
-
-  document.getElementById("planName").textContent=currentPlan||"No Plan";
-
-  const planReward=rewardTable[currentPlan.toLowerCase()]||0;
-  document.getElementById("planReward").textContent=currentPlan
-   ?"₦"+planReward.toLocaleString("en-NG")
-   :"Not available";
-
-  demoMode=activationStatus==="demo";
-
-  const realActive=activationStatus==="active";
-  const demoActive=demoMode&&!!currentPlan;
-
-  if(!realActive&&!demoActive){
-   document.getElementById("planBadge").textContent="NOT ACTIVE";
-   showStatus("Please activate an EarnSave plan to view sponsored posts.");
-   return;
+    if (!copied) {
+      showMessage("Unable to copy caption. Please copy it manually.", "error");
+      button.disabled = false;
+      return;
+    }
   }
 
-  document.getElementById("planBadge").textContent=
-   demoMode?"DEMO PLAN":"ACTIVE PLAN";
+  try {
+    await recordAction(postId, "copy");
 
-  if(demoMode){
-   document.getElementById("demoBanner").hidden=false;
+    button.textContent = "Copied ✓";
+    showMessage(
+      "Caption copied and recorded. You can now claim your reward.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(error.message, "error");
+    button.textContent = "Copy Caption";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// ==========================================
+// CLAIM REWARD
+// ==========================================
+
+async function claimReward(postId) {
+  if (claimedPostIds.has(postId)) {
+    showMessage("You have already claimed this sponsored post.", "error");
+    return;
   }
 
-  const snapshot=await db.collection("sponsoredPosts")
-   .where("status","==","active").get();
+  const button = document.getElementById("claim-" + postId);
 
-  renderPosts(snapshot);
+  if (!button) return;
 
- }catch(error){
-  console.error(error);
-  showStatus("Could not load sponsored posts. Please refresh and try again.");
- }
+  button.disabled = true;
+  button.textContent = "Processing reward...";
+
+  try {
+    const result = await apiRequest("/claim-sponsored-post", {
+      method: "POST",
+      body: { postId }
+    });
+
+    claimedPostIds.add(postId);
+
+    // Update local balance display if the page has one.
+    if (userData) {
+      userData.balance = result.newBalance;
+    }
+
+    // Remove the claimed post immediately for this user.
+    availablePosts = availablePosts.filter(
+      post => post.id !== postId
+    );
+
+    renderPosts();
+
+    showMessage(
+      money(result.creditedAmount) +
+      " has been credited to your Task Wallet!",
+      "success"
+    );
+
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = "Claim Reward";
+    showMessage(error.message, "error");
+  }
+}
+
+// ==========================================
+// SHARE OPTIONS
+// ==========================================
+
+function sharePost(postId, platform) {
+  const post = availablePosts.find(item => item.id === postId);
+
+  if (!post) return;
+
+  const caption = getCaption(post);
+  const imageUrl = getImageUrl(post);
+
+  const text = encodeURIComponent(caption);
+  const url = encodeURIComponent(imageUrl || window.location.href);
+
+  let shareUrl = "";
+
+  if (platform === "whatsapp") {
+    shareUrl = "https://wa.me/?text=" + text + "%20" + url;
+  }
+
+  if (platform === "facebook") {
+    shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+  }
+
+  if (platform === "tiktok") {
+    if (navigator.share) {
+      navigator.share({
+        title: post.title || "EarnSave Sponsored Post",
+        text: caption,
+        url: imageUrl || window.location.href
+      }).catch(() => {});
+      return;
+    }
+
+    showMessage(
+      "Use the download button to save the image, then upload it on TikTok.",
+      "success"
+    );
+    return;
+  }
+
+  if (shareUrl) {
+    window.open(shareUrl, "_blank", "noopener,noreferrer");
+  }
+}
+
+// ==========================================
+// DISPLAY POSTS
+// ==========================================
+
+function renderPosts() {
+  if (!availablePosts.length) {
+    postsElement.innerHTML = `
+      <div class="empty">
+        <h3>No Sponsored Posts Available</h3>
+        <p>
+          You have claimed all available posts, or new sponsored
+          posts have not been published yet.
+        </p>
+        <p>Check again later for new rewards.</p>
+      </div>
+    `;
+    return;
+  }
+
+  postsElement.innerHTML = availablePosts.map(post => {
+    const image = getImageUrl(post);
+    const caption = getCaption(post);
+    const reward = getReward(post);
+    const title = post.title || "Sponsored Post";
+
+    const downloaded =
+      postActions[post.id]?.download === true;
+
+    const copied =
+      postActions[post.id]?.copy === true;
+
+    return `
+      <article class="post">
+
+        ${
+          image
+            ? `<img
+                class="post-image"
+                src="${escapeHTML(image)}"
+                alt="Sponsored post image"
+                loading="lazy"
+              >`
+            : ""
+        }
+
+        <div class="post-content">
+
+          <h3 class="post-title">
+            ${escapeHTML(title)}
+          </h3>
+
+          <div class="reward">
+            Reward: ${money(reward)}
+          </div>
+
+          <div class="caption">${escapeHTML(caption)}</div>
+
+          <div class="actions">
+
+            <button
+              class="download"
+              id="download-${escapeHTML(post.id)}"
+              onclick="downloadPost('${escapeHTML(post.id)}')"
+            >
+              ${downloaded ? "Downloaded ✓" : "Download Image"}
+            </button>
+
+            <button
+              class="copy"
+              id="copy-${escapeHTML(post.id)}"
+              onclick="copyCaption('${escapeHTML(post.id)}')"
+            >
+              ${copied ? "Copied ✓" : "Copy Caption"}
+            </button>
+
+          </div>
+
+          <button
+            class="share"
+            onclick="sharePost('${escapeHTML(post.id)}','whatsapp')"
+          >
+            Share on WhatsApp
+          </button>
+
+          <button
+            class="share"
+            onclick="sharePost('${escapeHTML(post.id)}','facebook')"
+          >
+            Share on Facebook
+          </button>
+
+          <button
+            class="share"
+            onclick="sharePost('${escapeHTML(post.id)}','tiktok')"
+          >
+            Share on TikTok
+          </button>
+
+          <button
+            class="claim"
+            id="claim-${escapeHTML(post.id)}"
+            onclick="claimReward('${escapeHTML(post.id)}')"
+            ${!reward ? "disabled" : ""}
+          >
+            Claim ${money(reward)}
+          </button>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+// ==========================================
+// LOAD SPONSORED POSTS
+// ==========================================
+
+async function loadSponsoredPosts() {
+  postsElement.innerHTML =
+    '<div class="loader">Loading sponsored posts...</div>';
+
+  try {
+    const snapshot = await db.collection("sponsoredPosts")
+      .where("status", "==", "active")
+      .get();
+
+    availablePosts = [];
+
+    snapshot.forEach(doc => {
+      if (claimedPostIds.has(doc.id)) return;
+
+      const post = {
+        id: doc.id,
+        ...doc.data()
+      };
+
+      availablePosts.push(post);
+    });
+
+    availablePosts.sort((a, b) => {
+      const dateA = a.createdAt?.toMillis
+        ? a.createdAt.toMillis()
+        : 0;
+
+      const dateB = b.createdAt?.toMillis
+        ? b.createdAt.toMillis()
+        : 0;
+
+      return dateB - dateA;
+    });
+
+    renderPosts();
+
+  } catch (error) {
+    console.error("Sponsored posts loading error:", error);
+
+    postsElement.innerHTML = `
+      <div class="empty error">
+        Unable to load sponsored posts.
+        Please check your internet connection and Firestore rules.
+      </div>
+    `;
+  }
+}
+
+// ==========================================
+// START PAGE
+// ==========================================
+
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    showMessage("Please log in to access Sponsored Posts.", "error");
+    postsElement.innerHTML = `
+      <div class="empty">
+        <p>You must log in before accessing sponsored rewards.</p>
+        <a href="login.html" style="color:#38BDF8">
+          Go to Login
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    showMessage("Checking your EarnSave account...");
+
+    const userSnap = await db.collection("users")
+      .doc(user.uid)
+      .get();
+
+    if (!userSnap.exists) {
+      throw new Error("Your EarnSave account profile was not found.");
+    }
+
+    userData = userSnap.data();
+
+    const activePlan =
+      userData.activationStatus === "active" &&
+      userData.demoMode !== true &&
+      ["Spark", "Base", "Voltage", "Titan", "Supreme"]
+        .includes(userData.selectedPlan);
+
+    if (!activePlan) {
+      planBadge.textContent = "No Active Paid Plan";
+
+      showMessage(
+        "You need an active paid plan to earn Sponsored Post rewards.",
+        "error"
+      );
+
+      postsElement.innerHTML = `
+        <div class="empty">
+          <h3>Activate Your Plan</h3>
+          <p>
+            Sponsored Post rewards are available to members
+            with an active paid plan.
+          </p>
+          <a href="activate.html" style="color:#38BDF8">
+            Activate Plan
+          </a>
+        </div>
+      `;
+
+      return;
+    }
+
+    planBadge.textContent =
+      "Active Plan: " + userData.selectedPlan;
+
+    await loadClaimedPosts();
+
+    await loadSponsoredPosts();
+
+    showMessage(
+      "Your Sponsored Posts are ready. Download, copy and claim.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(error.message || "Unable to load your account.", "error");
+
+    postsElement.innerHTML = `
+      <div class="empty error">
+        ${escapeHTML(error.message)}
+      </div>
+    `;
+  }
 });
+
 </script>
 
 </body>
