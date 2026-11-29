@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>EarnSave - Task Details</title>
 
 <style>
@@ -14,14 +13,15 @@
 }
 
 :root {
-    --bg: #080d1c;
-    --panel: #111a30;
-    --panel2: #192541;
-    --blue: #3985ff;
-    --purple: #9065ff;
+    --bg: #080F24;
+    --panel: #101B35;
+    --panel2: #142344;
+    --blue: #2563EB;
+    --cyan: #38BDF8;
+    --purple: #8B5CF6;
     --green: #35e6a1;
-    --text: #f4f7ff;
-    --muted: #9aa8c7;
+    --text: #F8FAFC;
+    --muted: #91A3C5;
     --border: rgba(255,255,255,.09);
     --red: #ff7185;
 }
@@ -30,7 +30,7 @@ body {
     font-family: Arial, sans-serif;
     background:
         radial-gradient(ellipse at top left,
-        rgba(57,133,255,.13), transparent 42%),
+        rgba(56,189,248,.13), transparent 42%),
         var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -43,7 +43,7 @@ header {
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--border);
-    background: rgba(8,13,28,.95);
+    background: rgba(8,15,36,.95);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -57,7 +57,7 @@ header {
 }
 
 .logo span {
-    color: var(--blue);
+    color: var(--cyan);
 }
 
 .header-link {
@@ -346,7 +346,7 @@ footer {
 }
 
 .bottom-nav a.current {
-    color: #75a9ff;
+    color: var(--cyan);
 }
 
 @media (max-width: 480px) {
@@ -374,12 +374,16 @@ footer {
 
 <main class="container">
 
-    <a href="tasks.html" class="back-link">← Back to available tasks</a>
+    <a href="tasks.html" class="back-link">
+        ← Back to available tasks
+    </a>
 
     <section class="hero">
         <div class="tag" id="taskBadge">⚡ TASK DETAILS</div>
         <h1 id="taskTitle">Loading task...</h1>
-        <p id="taskDescription">Please wait while we load the instructions.</p>
+        <p id="taskDescription">
+            Please wait while we load the instructions.
+        </p>
     </section>
 
     <section class="reward-card">
@@ -477,12 +481,15 @@ footer {
     <a href="dashboard.html">
         <span>⌂</span>Home
     </a>
+
     <a href="tasks.html" class="current">
         <span>▤</span>Tasks
     </a>
+
     <a href="withdrawal.html">
         <span>⇧</span>Withdraw
     </a>
+
     <a href="profile.html">
         <span>◉</span>Profile
     </a>
@@ -493,6 +500,12 @@ footer {
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
+
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
+
 const firebaseConfig = {
     apiKey: "AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
     authDomain: "earnsave-e7a88.firebaseapp.com",
@@ -508,31 +521,45 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-/*
- * These are the Cloudinary settings previously used for EarnSave.
- * Keep the upload preset unsigned and restricted to image uploads.
- * Never put a Cloudinary API secret in this file.
- */
+// ======================================
+// CLOUDINARY CONFIGURATION
+// ======================================
+
 const CLOUDINARY_CLOUD_NAME = "fpcojpnv";
 const CLOUDINARY_UPLOAD_PRESET = "earnsave_proofs";
 
-const taskId = new URLSearchParams(window.location.search).get("id");
+// ======================================
+// PAGE ELEMENTS
+// ======================================
+
+const taskId = new URLSearchParams(
+    window.location.search
+).get("id");
 
 const taskTitle = document.getElementById("taskTitle");
 const taskDescription = document.getElementById("taskDescription");
 const taskReward = document.getElementById("taskReward");
 const taskBadge = document.getElementById("taskBadge");
+
 const startTaskBtn = document.getElementById("startTaskBtn");
 const proofFile = document.getElementById("proofFile");
 const imagePreview = document.getElementById("imagePreview");
 const submitProofBtn = document.getElementById("submitProofBtn");
 const statusBox = document.getElementById("statusBox");
 
+// ======================================
+// VARIABLES
+// ======================================
+
 let currentUser = null;
 let currentTask = null;
 let selectedFile = null;
 let alreadySubmitted = false;
 let submitting = false;
+
+// ======================================
+// HELPER FUNCTIONS
+// ======================================
 
 function formatNaira(value) {
     const amount = Number(value);
@@ -561,10 +588,15 @@ function setTaskUnavailable(message) {
     taskDescription.textContent = message;
     taskReward.textContent = "—";
     taskBadge.textContent = "TASK UNAVAILABLE";
+
     startTaskBtn.style.display = "none";
     proofFile.disabled = true;
     submitProofBtn.disabled = true;
 }
+
+// ======================================
+// LOAD TASK
+// ======================================
 
 async function loadTask() {
     if (!taskId) {
@@ -575,7 +607,10 @@ async function loadTask() {
     }
 
     try {
-        const doc = await db.collection("tasks").doc(taskId).get();
+        const doc = await db
+            .collection("tasks")
+            .doc(taskId)
+            .get();
 
         if (!doc.exists) {
             setTaskUnavailable(
@@ -599,8 +634,11 @@ async function loadTask() {
         };
 
         taskTitle.textContent = data.title || "Untitled Task";
+
         taskDescription.textContent =
-            data.description || "Follow the instructions to complete this task.";
+            data.description ||
+            "Follow the instructions to complete this task.";
+
         taskReward.textContent = formatNaira(data.reward);
         taskBadge.textContent = "⚡ ACTIVE TASK";
 
@@ -609,13 +647,16 @@ async function loadTask() {
         try {
             const parsedLink = new URL(link);
 
-            if (parsedLink.protocol === "https:" ||
-                parsedLink.protocol === "http:") {
+            if (
+                parsedLink.protocol === "https:" ||
+                parsedLink.protocol === "http:"
+            ) {
                 startTaskBtn.href = parsedLink.href;
                 startTaskBtn.style.display = "block";
             } else {
                 startTaskBtn.style.display = "none";
             }
+
         } catch (error) {
             startTaskBtn.style.display = "none";
         }
@@ -631,67 +672,84 @@ async function loadTask() {
     }
 }
 
+// ======================================
+// LOCK PROOF SUBMISSION
+// ======================================
+
 function setProofLocked(locked, message) {
     alreadySubmitted = locked;
+
     proofFile.disabled = locked;
-    submitProofBtn.disabled = locked || !selectedFile;
+
+    submitProofBtn.disabled =
+        locked || !selectedFile;
 
     if (locked) {
         showStatus(message, "pending");
     }
 }
 
+// ======================================
+// CHECK EXISTING SUBMISSIONS
+// ======================================
+
 async function checkExistingSubmission() {
-    if (!currentUser || !currentTask) return;
+    if (!currentUser || !currentTask) {
+        return;
+    }
 
     try {
         /*
-         * This check improves the interface but is not a security
-         * guarantee. Firestore rules or trusted backend logic must
-         * prevent duplicate submissions and duplicate rewards.
+         * Query by userId first, then filter taskId locally.
+         * This avoids requiring a composite Firestore index.
          */
-        const snapshot = await db.collection("submissions")
+
+        const snapshot = await db
+            .collection("submissions")
             .where("userId", "==", currentUser.uid)
-            .where("taskId", "==", currentTask.id)
             .get();
 
-        if (snapshot.empty) {
+        const matchingDocs = snapshot.docs.filter(doc => {
+            return doc.data().taskId === currentTask.id;
+        });
+
+        if (matchingDocs.length === 0) {
             return;
         }
 
-        const hasPending = snapshot.docs.some(doc =>
-            doc.data().status === "pending"
-        );
+        const hasPending = matchingDocs.some(doc => {
+            return doc.data().status === "pending";
+        });
 
-        const hasApproved = snapshot.docs.some(doc =>
-            doc.data().status === "approved"
-        );
+        const hasApproved = matchingDocs.some(doc => {
+            return doc.data().status === "approved";
+        });
 
         if (hasApproved) {
             setProofLocked(
                 true,
-                "You have already submitted proof for this task and it was approved."
+                "Your proof for this task has already been approved."
             );
+
         } else if (hasPending) {
             setProofLocked(
                 true,
-                "Your proof is already pending review. Please wait for the admin."
+                "Your proof is already pending admin review. Please wait."
             );
+
         } else {
             showStatus(
-                "A previous submission exists for this task. If you need to submit again, contact the admin.",
+                "A previous submission exists for this task. Please contact the admin.",
                 "info"
             );
+
+            proofFile.disabled = true;
+            submitProofBtn.disabled = true;
         }
 
     } catch (error) {
         console.error("Submission check error:", error);
 
-        /*
-         * If the check fails, do not claim that the user has no
-         * previous submissions. The database rules still control
-         * whether a submission is accepted.
-         */
         showStatus(
             "We could not check your previous submissions. Please try again later.",
             "error"
@@ -702,17 +760,26 @@ async function checkExistingSubmission() {
     }
 }
 
+// ======================================
+// SELECT IMAGE AND PREVIEW
+// ======================================
+
 proofFile.addEventListener("change", () => {
     clearStatus();
 
-    const file = proofFile.files && proofFile.files[0];
+    const file = proofFile.files &&
+        proofFile.files[0];
 
     selectedFile = null;
+
     imagePreview.style.display = "none";
     imagePreview.removeAttribute("src");
+
     submitProofBtn.disabled = true;
 
-    if (!file) return;
+    if (!file) {
+        return;
+    }
 
     const allowedTypes = [
         "image/jpeg",
@@ -725,6 +792,7 @@ proofFile.addEventListener("change", () => {
             "Please select a JPG, PNG, or WebP image.",
             "error"
         );
+
         proofFile.value = "";
         return;
     }
@@ -734,6 +802,7 @@ proofFile.addEventListener("change", () => {
             "Your image is too large. Please select an image smaller than 5 MB.",
             "error"
         );
+
         proofFile.value = "";
         return;
     }
@@ -741,13 +810,18 @@ proofFile.addEventListener("change", () => {
     selectedFile = file;
 
     const previewUrl = URL.createObjectURL(file);
+
     imagePreview.src = previewUrl;
     imagePreview.style.display = "block";
 
-    if (!alreadySubmitted) {
+    if (!alreadySubmitted && !submitting) {
         submitProofBtn.disabled = false;
     }
 });
+
+// ======================================
+// UPLOAD IMAGE TO CLOUDINARY
+// ======================================
 
 async function uploadProofToCloudinary(file) {
     const endpoint =
@@ -756,8 +830,13 @@ async function uploadProofToCloudinary(file) {
         "/image/upload";
 
     const formData = new FormData();
+
     formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    formData.append(
+        "upload_preset",
+        CLOUDINARY_UPLOAD_PRESET
+    );
 
     const response = await fetch(endpoint, {
         method: "POST",
@@ -782,8 +861,15 @@ async function uploadProofToCloudinary(file) {
     };
 }
 
+// ======================================
+// SUBMIT PROOF
+// ======================================
+
 submitProofBtn.addEventListener("click", async () => {
-    if (submitting) return;
+
+    if (submitting) {
+        return;
+    }
 
     if (!currentUser) {
         window.location.href = "login.html";
@@ -791,7 +877,10 @@ submitProofBtn.addEventListener("click", async () => {
     }
 
     if (!currentTask) {
-        showStatus("The task has not loaded yet.", "error");
+        showStatus(
+            "The task has not loaded yet.",
+            "error"
+        );
         return;
     }
 
@@ -804,41 +893,69 @@ submitProofBtn.addEventListener("click", async () => {
     }
 
     if (!selectedFile) {
-        showStatus("Please choose a screenshot first.", "error");
+        showStatus(
+            "Please choose a screenshot first.",
+            "error"
+        );
         return;
     }
 
     submitting = true;
+
     submitProofBtn.disabled = true;
     proofFile.disabled = true;
+
     submitProofBtn.textContent = "Uploading proof...";
 
     try {
-        const uploaded = await uploadProofToCloudinary(selectedFile);
+
+        // Upload screenshot to Cloudinary
+        const uploaded = await uploadProofToCloudinary(
+            selectedFile
+        );
 
         submitProofBtn.textContent = "Saving submission...";
 
+        // Create Firestore submission
         const submission = {
             userId: currentUser.uid,
+
             userEmail: currentUser.email || "",
+
             taskId: currentTask.id,
-            taskTitle: String(currentTask.title || "Untitled Task"),
+
+            taskTitle: String(
+                currentTask.title || "Untitled Task"
+            ),
+
             reward: Number(currentTask.reward) || 0,
+
             proofType: "image",
+
             proofImageUrl: uploaded.url,
+
             proofImageId: uploaded.publicId,
+
             status: "pending",
-            submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+
+            submittedAt:
+                firebase.firestore.FieldValue.serverTimestamp()
         };
 
         /*
-         * Do not credit the user's balance here.
+         * IMPORTANT:
+         * This code does not credit any wallet.
          * Admin approval and trusted backend logic must control rewards.
          */
-        await db.collection("submissions").add(submission);
+
+        await db
+            .collection("submissions")
+            .add(submission);
 
         selectedFile = null;
+
         proofFile.value = "";
+
         imagePreview.style.display = "none";
         imagePreview.removeAttribute("src");
 
@@ -850,48 +967,67 @@ submitProofBtn.addEventListener("click", async () => {
         submitProofBtn.textContent = "✓ Proof Submitted";
 
     } catch (error) {
+
         console.error("Proof submission error:", error);
 
         const message =
             error.code === "permission-denied"
                 ? "Firebase denied the submission. Your Firestore rules may need checking."
-                : error.message || "Something went wrong. Please try again.";
+                : error.message ||
+                  "Something went wrong. Please try again.";
 
         showStatus(message, "error");
 
-        submitProofBtn.disabled = !selectedFile;
         proofFile.disabled = false;
+
+        submitProofBtn.disabled = !selectedFile;
+
         submitProofBtn.textContent = "📤 Submit Proof";
 
     } finally {
+
         submitting = false;
     }
-}
 
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
-    .then(() => {
-        auth.onAuthStateChanged(async user => {
-            if (!user) {
-                window.location.replace("login.html");
-                return;
-            }
+});
 
-            currentUser = user;
+// ======================================
+// AUTHENTICATION AND PAGE STARTUP
+// ======================================
 
-            await loadTask();
+auth.setPersistence(
+    firebase.auth.Auth.Persistence.LOCAL
+)
+.then(() => {
 
-            if (currentTask) {
-                await checkExistingSubmission();
-            }
-        });
-    })
-    .catch(error => {
-        console.error("Authentication setup error:", error);
+    auth.onAuthStateChanged(async user => {
 
-        setTaskUnavailable(
-            "We could not verify your login. Please return to the login page and try again."
-        );
+        if (!user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        currentUser = user;
+
+        await loadTask();
+
+        if (currentTask) {
+            await checkExistingSubmission();
+        }
+
     });
+
+})
+.catch(error => {
+
+    console.error("Authentication setup error:", error);
+
+    setTaskUnavailable(
+        "We could not verify your login. Please return to the login page and try again."
+    );
+
+});
+
 </script>
 
 </body>
