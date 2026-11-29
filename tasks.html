@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080F24">
-<title>EarnSave - Hustle</title>
+<title>EarnSave - Tasks</title>
 
 <style>
-:root{
+:root {
   --bg:#080F24;
   --panel:#101B35;
   --panel2:#142343;
@@ -19,294 +18,450 @@
   --green:#27C982;
   --purple:#8865F7;
   --warning:#F4BD54;
+  --danger:#F16C78;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
   background:var(--bg);
   color:var(--text);
-  min-height:100vh;
-  padding-bottom:95px;
+  font-family:Arial,sans-serif;
+  padding-bottom:90px;
 }
-body.light{
-  --bg:#F2F6FC;
-  --panel:#FFFFFF;
-  --panel2:#EAF1FC;
-  --text:#15233B;
-  --muted:#71819A;
-  --border:#DCE5F1;
+
+header {
+  padding:18px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
 }
-button,input{font:inherit}
-.header{
-  max-width:720px;margin:auto;padding:22px 17px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+
+.brand {
+  font-size:22px;
+  font-weight:800;
 }
-.profile{display:flex;align-items:center;gap:12px;min-width:0}
-.avatar{
-  width:49px;height:49px;flex-shrink:0;border-radius:16px;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  display:grid;place-items:center;color:white;font-weight:bold;overflow:hidden;
+
+.brand span {
+  color:var(--cyan);
 }
-.avatar img{width:100%;height:100%;object-fit:cover}
-.greeting small{display:block;color:var(--muted);margin-bottom:5px;font-size:12px}
-.greeting h2{font-size:19px;overflow-wrap:anywhere}
-.header-actions{display:flex;gap:8px}
-.round-btn{
-  width:43px;height:43px;border:1px solid var(--border);
-  border-radius:14px;background:var(--panel);color:var(--text);
-  cursor:pointer;font-size:19px;
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-.container{max-width:720px;margin:auto;padding:0 16px 25px}
-.balance-card{
-  padding:23px;border-radius:23px;
-  background:linear-gradient(120deg,#1747A5,#176EDB,#16AFC5);
-  color:white;display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:20px;
-  box-shadow:0 12px 30px rgba(20,105,220,.16);
+
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
 }
-.balance-title{font-size:13px;opacity:.9;margin-bottom:9px}
-.balance-amount{font-size:30px;font-weight:800;overflow-wrap:anywhere}
-.today-box{
-  background:rgba(255,255,255,.16);padding:13px 16px;
-  border-radius:16px;text-align:center;flex-shrink:0;
+
+.profile-name {
+  font-size:13px;
+  max-width:110px;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.today-box small{font-size:11px}
-.today-box h3{font-size:23px;margin-top:5px}
-.plan-strip{
-  background:var(--panel);border:1px solid var(--border);
-  padding:16px;border-radius:18px;margin-bottom:24px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:16px;
 }
-.plan-strip small{display:block;color:var(--muted);margin-bottom:5px;font-size:12px}
-.plan-strip strong{font-size:16px}
-.plan-badge{
-  background:rgba(40,215,229,.12);color:var(--cyan);
-  padding:9px 12px;border-radius:20px;font-size:11px;
-  font-weight:bold;white-space:nowrap;
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  margin-bottom:15px;
 }
-.section{margin-top:27px}
-.section-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;margin-bottom:15px;
+
+.balance-card {
+  background:linear-gradient(135deg,#142b55,#10213e);
 }
-.section-heading h2{font-size:20px}
-.section-heading span{color:var(--muted);font-size:12px}
-.earning-summary{
-  background:linear-gradient(135deg,#112B55,#10203C);
-  border:1px solid #24436E;border-radius:19px;
-  padding:17px;margin-bottom:15px;
+
+.small-label {
+  color:var(--muted);
+  font-size:12px;
 }
-body.light .earning-summary{background:#E6F0FF;border-color:#C7D9F5}
-.earning-summary small{color:var(--muted);font-size:12px}
-.earning-summary strong{
-  display:block;font-size:25px;margin-top:7px;color:var(--cyan);
+
+.balance {
+  font-size:29px;
+  font-weight:800;
+  margin:9px 0;
 }
-.task-search{
-  width:100%;padding:15px;border-radius:13px;
-  background:var(--panel);color:var(--text);
-  border:1px solid var(--border);outline:none;
-  margin-bottom:14px;font-size:14px;
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
-.task-search:focus{border-color:var(--cyan)}
-.task-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+
+.stat-box {
+  background:var(--panel2);
+  padding:13px;
+  border-radius:12px;
 }
-.task-card{
-  min-width:0;background:var(--panel);border:1px solid var(--border);
-  border-radius:18px;padding:15px;
+
+.stat-number {
+  font-size:20px;
+  font-weight:bold;
+  margin-top:7px;
 }
-.task-icon{
-  width:43px;height:43px;display:grid;place-items:center;
-  border-radius:13px;background:rgba(52,120,246,.15);
-  font-size:21px;margin-bottom:13px;
+
+.plan-strip {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-.task-card h3{font-size:15px;margin-bottom:8px;overflow-wrap:anywhere}
-.task-description{
-  font-size:12px;line-height:1.6;color:var(--muted);
-  margin-bottom:13px;overflow-wrap:anywhere;
+
+.plan-badge {
+  color:var(--cyan);
+  font-weight:bold;
 }
-.reward-box{background:var(--panel2);border-radius:11px;padding:11px;margin-bottom:12px}
-.reward-box small{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
-.reward-box strong{color:var(--cyan);font-size:18px}
-.action-btn{
-  width:100%;display:block;text-align:center;text-decoration:none;
-  border:0;border-radius:11px;padding:12px 8px;
-  background:linear-gradient(100deg,#2867E8,#21BBD2);
-  color:white;font-size:12px;font-weight:bold;cursor:pointer;
+
+.notice {
+  color:var(--warning);
+  font-size:13px;
+  margin-top:10px;
+  line-height:1.5;
 }
-.sponsored-card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:18px;padding:17px;margin-bottom:12px;
+
+h2 {
+  font-size:18px;
+  margin-bottom:13px;
 }
-.sponsored-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.sponsored-icon{
-  width:47px;height:47px;display:grid;place-items:center;
-  border-radius:14px;background:rgba(136,101,247,.16);font-size:23px;
+
+.breakdown-row {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
 }
-.sponsored-top h3{font-size:15px}
-.sponsored-top small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.sponsored-card p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:13px}
-.sponsored-reward{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:12px;background:var(--panel2);
-  border-radius:12px;margin-bottom:13px;
+
+.breakdown-row:last-child {
+  border-bottom:0;
 }
-.sponsored-reward small{color:var(--muted);font-size:11px}
-.sponsored-reward strong{color:var(--cyan);font-size:18px}
-.message-box{
-  grid-column:1/-1;background:var(--panel);
-  border:1px solid var(--border);border-radius:16px;
-  text-align:center;padding:25px 15px;color:var(--muted);
-  line-height:1.7;font-size:13px;
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:23px 0 12px;
 }
-.message-box strong{display:block;color:var(--text);margin-bottom:6px;font-size:15px}
-.notice{
-  padding:14px;border-radius:14px;background:rgba(244,189,84,.10);
-  border:1px solid rgba(244,189,84,.25);color:var(--warning);
-  font-size:12px;line-height:1.6;margin-bottom:15px;
+
+.section-heading h2 {
+  margin:0;
 }
-footer{text-align:center;padding:25px 10px;color:var(--muted);font-size:11px}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:20;
-  display:flex;justify-content:space-around;background:var(--panel);
+
+.count {
+  color:var(--muted);
+  font-size:12px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  outline:none;
+  margin-bottom:15px;
+}
+
+input:focus {
+  border-color:var(--cyan);
+}
+
+.task-grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.task-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:16px;
+}
+
+.task-card h3 {
+  font-size:16px;
+  margin-bottom:8px;
+  overflow-wrap:anywhere;
+}
+
+.task-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:13px;
+  overflow-wrap:anywhere;
+}
+
+.task-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:13px;
+}
+
+.reward {
+  color:var(--green);
+  font-weight:bold;
+}
+
+.task-button {
+  display:block;
+  width:100%;
+  text-align:center;
+  text-decoration:none;
+  padding:12px;
+  border-radius:10px;
+  background:var(--blue);
+  color:white;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.task-button.pending {
+  background:#66501f;
+  color:#ffe09a;
+  cursor:not-allowed;
+}
+
+.task-button.rejected {
+  background:#285b48;
+}
+
+.status-note {
+  color:var(--warning);
+  font-size:12px;
+  margin:0 0 10px;
+}
+
+.empty-message {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  line-height:1.6;
+}
+
+.sponsored-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:12px;
+}
+
+.sponsored-card h3 {
+  margin-bottom:8px;
+}
+
+.sponsored-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:12px;
+}
+
+.sponsored-reward {
+  color:var(--cyan);
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#0c1730;
   border-top:1px solid var(--border);
-  padding:11px 4px calc(11px + env(safe-area-inset-bottom));
+  display:flex;
+  justify-content:space-around;
+  padding:12px 4px;
+  z-index:10;
 }
-.bottom-nav a{
-  color:var(--muted);text-decoration:none;text-align:center;
-  font-size:10px;min-width:55px;
+
+.bottom-nav a {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
 }
-.bottom-nav a span{display:block;font-size:20px;margin-bottom:4px}
-.bottom-nav a.current{color:var(--cyan);font-weight:bold}
-@media(max-width:370px){
-  .task-grid{gap:8px}
-  .task-card{padding:11px}
-  .balance-amount{font-size:24px}
-  .greeting h2{font-size:16px}
+
+.bottom-nav a.active {
+  color:var(--cyan);
+  font-weight:bold;
+}
+
+.bottom-nav span {
+  display:block;
+  font-size:19px;
+  margin-bottom:4px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+.error-message {
+  color:var(--danger);
+  font-size:13px;
+  line-height:1.5;
+}
+
+@media(min-width:600px) {
+  .task-grid {
+    grid-template-columns:1fr 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
+<header>
+  <div class="brand">Earn<span>Save</span></div>
+
   <div class="profile">
-    <div class="avatar" id="avatar">ES</div>
-    <div class="greeting">
-      <small id="greetingText">Welcome to EarnSave</small>
-      <h2 id="userName">EarnSave User</h2>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="round-btn" id="themeBtn" type="button">☾</button>
-    <button class="round-btn" type="button"
-      onclick="location.href='notifications.html'">♧</button>
+    <div class="avatar" id="avatar">E</div>
+    <div class="profile-name" id="profileName">Loading...</div>
   </div>
 </header>
 
 <main class="container">
 
-  <section class="balance-card">
-    <div>
-      <div class="balance-title">Task Earnings Balance</div>
-      <div class="balance-amount" id="balance">₦0.00</div>
-    </div>
-    <div class="today-box">
-      <small>Tasks completed today</small>
-      <h3 id="todayCount">0</h3>
+  <section class="card balance-card">
+    <div class="small-label">Available Task Balance</div>
+    <div class="balance" id="balance">₦0.00</div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="small-label">Tasks Completed</div>
+        <div class="stat-number" id="completedCount">0</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="small-label">Pending Approval</div>
+        <div class="stat-number" id="pendingCount">0</div>
+      </div>
     </div>
   </section>
 
-  <section class="plan-strip">
-    <div>
-      <small>Your activation plan</small>
-      <strong id="planName">Checking plan...</strong>
+  <section class="card">
+    <div class="plan-strip">
+      <div>
+        <div class="small-label">Your Current Plan</div>
+        <div class="plan-badge" id="planName">No Active Plan</div>
+      </div>
+      <div id="planStatus">Inactive</div>
     </div>
-    <span class="plan-badge" id="planStatus">CHECKING</span>
+
+    <div class="notice hidden" id="activationNotice">
+      Activate a plan to access earning tasks.
+    </div>
   </section>
 
-  <div id="activationNotice" class="notice" hidden>
-    Your account does not currently have an active earning plan.
-    Activate a plan to access earning tasks.
-    <br><br>
-    <a href="activation.html" style="color:inherit;font-weight:bold">
-      View activation plans →
-    </a>
+  <section class="card">
+    <h2>Daily Earning Breakdown</h2>
+
+    <div class="breakdown-row">
+      <span>Regular Task Reward</span>
+      <strong id="regularReward">₦0</strong>
+    </div>
+
+    <div class="breakdown-row">
+      <span>Sponsored Post Reward</span>
+      <strong id="sponsoredReward">₦0</strong>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>Regular Tasks</h2>
+    <span class="count" id="taskCount">0 tasks</span>
   </div>
 
-  <section class="section">
-    <div class="section-heading">
-      <h2>Daily Earning Breakdown</h2>
-      <span>Your plan</span>
-    </div>
-    <div class="earning-summary">
-      <small>Regular Tasks — Daily earning target</small>
-      <strong id="regularDaily">₦0</strong>
-    </div>
-    <div class="earning-summary">
-      <small>Sponsored Post — Daily reward</small>
-      <strong id="sponsoredDaily">₦0</strong>
-    </div>
-    <div class="earning-summary">
-      <small>Combined daily earning target</small>
-      <strong id="totalDaily">₦0</strong>
-    </div>
-  </section>
+  <input
+    type="search"
+    id="taskSearch"
+    placeholder="Search available tasks..."
+    autocomplete="off"
+  >
 
-  <section class="section" id="regularSection">
-    <div class="section-heading">
-      <h2>Regular Tasks</h2>
-      <span id="regularCount">Loading...</span>
-    </div>
-    <input type="search" id="searchInput" class="task-search"
-      placeholder="🔎 Search regular tasks...">
-    <div class="task-grid" id="taskGrid">
-      <div class="message-box">
-        <strong>Loading regular tasks...</strong>
-        Please wait.
-      </div>
-    </div>
-  </section>
+  <div id="taskError" class="empty-message hidden"></div>
+  <div class="task-grid" id="taskList">
+    <div class="empty-message">Loading tasks...</div>
+  </div>
 
-  <section class="section" id="sponsoredSection">
-    <div class="section-heading">
-      <h2>Sponsored Posts</h2>
-      <span id="sponsoredCount">Loading...</span>
-    </div>
-    <div class="notice">
-      One sponsored post per user per day. Copying text and downloading
-      a picture begins the completion process. Rewards require server-side
-      verification before real-money credit.
-    </div>
-    <div id="sponsoredGrid" class="task-grid">
-      <div class="message-box">
-        <strong>Loading sponsored posts...</strong>
-        Please wait.
-      </div>
-    </div>
-  </section>
+  <div class="section-heading">
+    <h2>Sponsored Posts</h2>
+    <span class="count" id="sponsoredCount">0 posts</span>
+  </div>
+
+  <div id="sponsoredList">
+    <div class="empty-message">Loading sponsored posts...</div>
+  </div>
 
 </main>
 
-<footer>
-  EarnSave © 2026<br>
-  Earn • Save • Grow
-</footer>
-
 <nav class="bottom-nav">
-  <a href="dashboard.html"><span>⌂</span>Home</a>
-  <a href="tasks.html" class="current"><span>☷</span>Hustle</a>
-  <a href="team.html"><span>♧</span>Team</a>
-  <a href="sponsored.html"><span>✦</span>Sponsored</a>
-  <a href="profile.html"><span>◉</span>Profile</a>
+  <a href="dashboard.html">
+    <span>⌂</span>Home
+  </a>
+
+  <a href="tasks.html" class="active">
+    <span>⚡</span>Hustle
+  </a>
+
+  <a href="referral.html">
+    <span>👥</span>Team
+  </a>
+
+  <a href="sponsored.html">
+    <span>📢</span>Sponsored
+  </a>
+
+  <a href="profile.html">
+    <span>👤</span>Profile
+  </a>
 </nav>
 
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
 "use strict";
+
+/* =========================================
+   FIREBASE CONFIGURATION
+========================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
@@ -325,499 +480,612 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const $ = id => document.getElementById(id);
-
-let allTasks = [];
-let allSponsored = [];
-let currentUserData = null;
-let isActive = false;
-let profileLoaded = false;
+/* =========================================
+   PLAN SETTINGS
+========================================= */
 
 const plans = {
-  spark: {name:"Spark", activation:1000, regular:200, sponsored:40},
-  base: {name:"Base", activation:3000, regular:300, sponsored:80},
-  voltage: {name:"Voltage", activation:5000, regular:400, sponsored:85},
-  titan: {name:"Titan", activation:8500, regular:900, sponsored:170},
-  supreme: {name:"Supreme", activation:14500, regular:1000, sponsored:580}
+  spark: {
+    name:"Spark",
+    activation:1000,
+    regular:200,
+    sponsored:40
+  },
+
+  base: {
+    name:"Base",
+    activation:3000,
+    regular:300,
+    sponsored:80
+  },
+
+  voltage: {
+    name:"Voltage",
+    activation:5000,
+    regular:400,
+    sponsored:85
+  },
+
+  titan: {
+    name:"Titan",
+    activation:8500,
+    regular:900,
+    sponsored:170
+  },
+
+  supreme: {
+    name:"Supreme",
+    activation:14500,
+    regular:1000,
+    sponsored:580
+  }
 };
 
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+let currentUser = null;
+let userProfile = null;
+let isActive = false;
+
+let allTasks = [];
+let allSponsoredPosts = [];
+
+/*
+  Map format:
+  taskId => "approved", "pending", or "rejected"
+*/
+let taskSubmissionStatus = new Map();
+
+let taskLoadingFailed = false;
+
+/* =========================================
+   HELPERS
+========================================= */
+
 function money(value) {
-  const amount = Number(value);
-  if (!Number.isFinite(amount)) return "₦0";
-  return "₦" + amount.toLocaleString("en-NG");
-}
+  const amount = Number(value) || 0;
 
-function withTimeout(promise, milliseconds, label) {
-  let timer;
-
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => {
-      reject(new Error(label + " timed out. Check your internet connection."));
-    }, milliseconds);
-  });
-
-  return Promise.race([promise, timeout]).finally(() => {
-    clearTimeout(timer);
+  return "₦" + amount.toLocaleString("en-NG", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
   });
 }
 
-function greeting() {
-  const hour = new Date().getHours();
-  $("greetingText").textContent =
-    hour < 12 ? "Good morning" :
-    hour < 17 ? "Good afternoon" : "Good evening";
-}
-greeting();
-
-/* Theme */
-const themeBtn = $("themeBtn");
-
-try {
-  const savedTheme = localStorage.getItem("earnsaveTheme");
-
-  if (savedTheme === "dark") {
-    document.body.classList.remove("light");
-    themeBtn.textContent = "☀";
-  } else if (savedTheme === "light") {
-    document.body.classList.add("light");
-    themeBtn.textContent = "☾";
+function safeText(value, fallback = "") {
+  if (value === null || value === undefined) {
+    return fallback;
   }
-} catch(error) {
-  console.warn("Theme preference unavailable:", error);
+
+  return String(value);
 }
 
-themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("light");
-  const light = document.body.classList.contains("light");
-  themeBtn.textContent = light ? "☾" : "☀";
+function showMessage(element, message) {
+  element.textContent = message;
+  element.classList.remove("hidden");
+}
 
-  try {
-    localStorage.setItem("earnsaveTheme", light ? "light" : "dark");
-  } catch(error) {
-    console.warn("Could not save theme:", error);
+function hideMessage(element) {
+  element.textContent = "";
+  element.classList.add("hidden");
+}
+
+/* =========================================
+   LOAD USER PROFILE
+========================================= */
+
+async function loadProfile(user) {
+  currentUser = user;
+
+  const profileRef = db.collection("users").doc(user.uid);
+  const profileSnap = await profileRef.get();
+
+  if (!profileSnap.exists) {
+    throw new Error("Your user profile was not found.");
   }
-});
 
-function showMessage(container, title, message) {
-  container.replaceChildren();
-
-  const box = document.createElement("div");
-  box.className = "message-box";
-
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-
-  box.append(heading, paragraph);
-  container.appendChild(box);
-}
-
-function getPlan(data) {
-  const selected = String(data.selectedPlan || "").toLowerCase().trim();
-  return plans[selected] || null;
-}
-
-function loadProfile(user, data) {
-  currentUserData = data;
-  profileLoaded = true;
+  userProfile = profileSnap.data();
 
   const name =
-    data.firstName ||
-    data.fullName ||
+    userProfile.fullName ||
+    userProfile.name ||
     user.displayName ||
+    user.email ||
     "EarnSave User";
 
-  $("userName").textContent = name;
+  document.getElementById("profileName").textContent = name;
 
-  const initials = name.split(/\s+/)
-    .filter(Boolean)
-    .map(part => part.charAt(0))
-    .join("")
-    .substring(0, 2)
-    .toUpperCase();
+  document.getElementById("avatar").textContent =
+    name.trim().charAt(0).toUpperCase() || "E";
 
-  const avatar = $("avatar");
+  document.getElementById("balance").textContent =
+    money(userProfile.balance);
 
-  if (data.photoURL) {
-    const img = document.createElement("img");
-    img.src = data.photoURL;
-    img.alt = "Profile picture";
-    img.onerror = () => {
-      avatar.textContent = initials || "ES";
-    };
-    avatar.replaceChildren(img);
-  } else {
-    avatar.textContent = initials || "ES";
-  }
+  const planKey = safeText(
+    userProfile.plan,
+    ""
+  ).toLowerCase();
 
-  $("balance").textContent = money(data.balance || 0);
-  $("todayCount").textContent = Number(data.tasksCompletedToday || 0);
+  const plan = plans[planKey];
 
-  const plan = getPlan(data);
-  const status = String(data.activationStatus || "").toLowerCase().trim();
+  document.getElementById("planName").textContent =
+    plan ? plan.name : (userProfile.plan || "No Active Plan");
 
-  isActive = status === "active";
+  isActive = userProfile.activationStatus === "active";
 
-  $("planName").textContent =
-    plan ? plan.name + " Plan" : "No selected plan";
+  document.getElementById("planStatus").textContent =
+    isActive ? "Active ✓" : "Inactive";
 
-  $("planStatus").textContent =
-    isActive ? "ACTIVE" :
-    status === "demo" ? "DEMO" : "NOT ACTIVE";
+  document.getElementById("planStatus").style.color =
+    isActive ? "var(--green)" : "var(--warning)";
 
-  $("activationNotice").hidden = isActive;
+  document.getElementById("activationNotice").classList.toggle(
+    "hidden",
+    isActive
+  );
 
-  if (plan) {
-    $("regularDaily").textContent = money(plan.regular);
-    $("sponsoredDaily").textContent = money(plan.sponsored);
-    $("totalDaily").textContent = money(plan.regular + plan.sponsored);
-  } else {
-    $("regularDaily").textContent = "₦0";
-    $("sponsoredDaily").textContent = "₦0";
-    $("totalDaily").textContent = "₦0";
+  document.getElementById("regularReward").textContent =
+    money(plan ? plan.regular : 0);
+
+  document.getElementById("sponsoredReward").textContent =
+    money(plan ? plan.sponsored : 0);
+}
+
+/* =========================================
+   BUILD SUBMISSION STATUS MAP
+========================================= */
+
+function buildSubmissionStatus(submissionDocs) {
+  const statusMap = new Map();
+
+  submissionDocs.forEach(doc => {
+    const submission = doc.data();
+
+    const taskId = safeText(submission.taskId).trim();
+    const status = safeText(submission.status).toLowerCase();
+
+    if (!taskId) return;
+
+    const previousStatus = statusMap.get(taskId);
+
+    /*
+      Priority:
+      Approved > Pending > Rejected
+
+      Approved tasks stay hidden.
+      Pending tasks stay locked.
+      Rejected-only tasks become available again.
+    */
+
+    if (status === "approved") {
+      statusMap.set(taskId, "approved");
+    }
+
+    else if (
+      status === "pending" &&
+      previousStatus !== "approved"
+    ) {
+      statusMap.set(taskId, "pending");
+    }
+
+    else if (
+      status === "rejected" &&
+      !previousStatus
+    ) {
+      statusMap.set(taskId, "rejected");
+    }
+  });
+
+  return statusMap;
+}
+
+/* =========================================
+   LOAD TASKS AND USER SUBMISSIONS
+========================================= */
+
+async function loadTasks() {
+  const taskList = document.getElementById("taskList");
+  const taskError = document.getElementById("taskError");
+
+  hideMessage(taskError);
+
+  taskList.innerHTML =
+    '<div class="empty-message">Loading tasks...</div>';
+
+  taskLoadingFailed = false;
+
+  try {
+    if (!currentUser) {
+      throw new Error("Please log in to view tasks.");
+    }
+
+    /*
+      Load active tasks and this user's submissions
+      together. Never load all users' submissions.
+    */
+
+    const results = await Promise.all([
+      db.collection("tasks")
+        .where("status", "==", "active")
+        .get(),
+
+      db.collection("submissions")
+        .where("userId", "==", currentUser.uid)
+        .get()
+    ]);
+
+    const taskSnapshot = results[0];
+    const submissionSnapshot = results[1];
+
+    taskSubmissionStatus =
+      buildSubmissionStatus(submissionSnapshot.docs);
+
+    allTasks = [];
+
+    taskSnapshot.forEach(doc => {
+      allTasks.push({
+        id:doc.id,
+        ...doc.data()
+      });
+    });
+
+    /*
+      Count completed and pending tasks for this user.
+    */
+
+    let completed = 0;
+    let pending = 0;
+
+    taskSubmissionStatus.forEach(status => {
+      if (status === "approved") completed++;
+      if (status === "pending") pending++;
+    });
+
+    document.getElementById("completedCount").textContent =
+      completed;
+
+    document.getElementById("pendingCount").textContent =
+      pending;
+
+    renderTasks();
+
+  } catch (error) {
+    console.error("Task loading error:", error);
+
+    taskLoadingFailed = true;
+    allTasks = [];
+
+    taskList.innerHTML = "";
+
+    let message =
+      "Unable to load tasks. Please refresh and try again.";
+
+    if (
+      error.code === "permission-denied" ||
+      error.code === "firestore/permission-denied"
+    ) {
+      message =
+        "Permission denied. Your Firestore rules must allow signed-in users to read their own submissions and active tasks.";
+    }
+
+    showMessage(taskError, message);
+
+    document.getElementById("taskCount").textContent = "0 tasks";
   }
 }
 
-/* Regular task card */
+/* =========================================
+   RENDER TASKS
+========================================= */
+
+function renderTasks() {
+  const taskList = document.getElementById("taskList");
+  const searchValue = document
+    .getElementById("taskSearch")
+    .value
+    .trim()
+    .toLowerCase();
+
+  taskList.innerHTML = "";
+
+  if (taskLoadingFailed) return;
+
+  /*
+    Approved tasks are completely removed
+    from this user's visible task list.
+  */
+
+  const visibleTasks = allTasks.filter(task => {
+    const status = taskSubmissionStatus.get(task.id);
+
+    if (status === "approved") {
+      return false;
+    }
+
+    const title = safeText(task.title).toLowerCase();
+    const description = safeText(task.description).toLowerCase();
+
+    return (
+      title.includes(searchValue) ||
+      description.includes(searchValue)
+    );
+  });
+
+  document.getElementById("taskCount").textContent =
+    visibleTasks.length +
+    (visibleTasks.length === 1 ? " task" : " tasks");
+
+  if (!visibleTasks.length) {
+    const message = document.createElement("div");
+    message.className = "empty-message";
+
+    if (allTasks.length === 0) {
+      message.textContent =
+        "No active tasks are available right now. Please check back later.";
+    } else if (searchValue) {
+      message.textContent =
+        "No tasks match your search.";
+    } else {
+      message.textContent =
+        "You've completed all available tasks. Check back for new tasks!";
+    }
+
+    taskList.appendChild(message);
+    return;
+  }
+
+  visibleTasks.forEach(task => {
+    taskList.appendChild(createTaskCard(task));
+  });
+}
+
+/* =========================================
+   CREATE TASK CARD
+========================================= */
+
 function createTaskCard(task) {
   const card = document.createElement("article");
   card.className = "task-card";
 
-  const icon = document.createElement("div");
-  icon.className = "task-icon";
-  icon.textContent = "⚡";
-
   const title = document.createElement("h3");
-  title.textContent = task.title || "Untitled Task";
+  title.textContent = safeText(task.title, "Untitled Task");
 
   const description = document.createElement("p");
   description.className = "task-description";
-  description.textContent =
-    task.description || "Open this task to view its instructions.";
+  description.textContent = safeText(
+    task.description,
+    "Complete this task and submit your proof."
+  );
 
-  const rewardBox = document.createElement("div");
-  rewardBox.className = "reward-box";
+  const meta = document.createElement("div");
+  meta.className = "task-meta";
 
-  const label = document.createElement("small");
-  label.textContent = "TASK REWARD";
-
-  const reward = document.createElement("strong");
+  const reward = document.createElement("span");
+  reward.className = "reward";
   reward.textContent = money(task.reward);
 
-  rewardBox.append(label, reward);
+  const category = document.createElement("span");
+  category.className = "small-label";
+  category.textContent = "Regular Task";
 
-  const button = document.createElement("a");
-  button.className = "action-btn";
-  button.textContent = "View Task →";
-  button.href = "task.html?id=" + encodeURIComponent(task.id);
+  meta.appendChild(reward);
+  meta.appendChild(category);
 
-  card.append(icon, title, description, rewardBox, button);
+  card.appendChild(title);
+  card.appendChild(description);
+  card.appendChild(meta);
+
+  const status = taskSubmissionStatus.get(task.id);
+
+  if (!isActive) {
+    const button = document.createElement("button");
+    button.className = "task-button pending";
+    button.textContent = "Activate Plan to Start";
+    button.disabled = true;
+
+    card.appendChild(button);
+    return card;
+  }
+
+  if (status === "pending") {
+    const note = document.createElement("p");
+    note.className = "status-note";
+    note.textContent =
+      "Your proof has been submitted. Please wait for admin review.";
+
+    const button = document.createElement("button");
+    button.className = "task-button pending";
+    button.textContent = "Pending Approval";
+    button.disabled = true;
+
+    card.appendChild(note);
+    card.appendChild(button);
+
+    return card;
+  }
+
+  if (status === "rejected") {
+    const note = document.createElement("p");
+    note.className = "status-note";
+    note.textContent =
+      "Your previous proof was rejected. You can try again.";
+
+    card.appendChild(note);
+  }
+
+  const link = document.createElement("a");
+
+  link.className = "task-button";
+  link.href = "task.html?id=" + encodeURIComponent(task.id);
+  link.textContent =
+    status === "rejected" ? "Try Again" : "View Task";
+
+  if (status === "rejected") {
+    link.classList.add("rejected");
+  }
+
+  card.appendChild(link);
+
   return card;
 }
 
-function renderTasks() {
-  const term = $("searchInput").value.trim().toLowerCase();
+/* =========================================
+   LOAD SPONSORED POSTS
+========================================= */
 
-  const filtered = allTasks.filter(task => {
-    const title = String(task.title || "").toLowerCase();
-    const description = String(task.description || "").toLowerCase();
-    return title.includes(term) || description.includes(term);
-  });
+async function loadSponsoredPosts() {
+  const sponsoredList =
+    document.getElementById("sponsoredList");
 
-  $("regularCount").textContent =
-    filtered.length + (filtered.length === 1 ? " task" : " tasks");
-
-  const grid = $("taskGrid");
-  grid.replaceChildren();
-
-  if (!isActive) {
-    showMessage(
-      grid,
-      "Activation required",
-      "Activate an earning plan to access regular tasks."
-    );
-    return;
-  }
-
-  if (!filtered.length) {
-    showMessage(
-      grid,
-      allTasks.length ? "No matching tasks" : "No regular tasks yet",
-      allTasks.length
-        ? "Try another search."
-        : "Please check again later for new tasks."
-    );
-    return;
-  }
-
-  filtered.forEach(task => grid.appendChild(createTaskCard(task)));
-}
-
-$("searchInput").addEventListener("input", renderTasks);
-
-/* Sponsored post card */
-function createSponsoredCard(post) {
-  const card = document.createElement("article");
-  card.className = "sponsored-card";
-
-  const top = document.createElement("div");
-  top.className = "sponsored-top";
-
-  const icon = document.createElement("div");
-  icon.className = "sponsored-icon";
-  icon.textContent = "✦";
-
-  const titleWrap = document.createElement("div");
-
-  const title = document.createElement("h3");
-  title.textContent = post.title || "Sponsored Post";
-
-  const subtitle = document.createElement("small");
-  subtitle.textContent = "EarnSave sponsored opportunity";
-
-  titleWrap.append(title, subtitle);
-  top.append(icon, titleWrap);
-
-  const description = document.createElement("p");
-  description.textContent =
-    post.description || "Open the sponsored page to view the post instructions.";
-
-  const rewardRow = document.createElement("div");
-  rewardRow.className = "sponsored-reward";
-
-  const label = document.createElement("small");
-  label.textContent = "POST REWARD";
-
-  const reward = document.createElement("strong");
-  reward.textContent = money(post.reward || 0);
-
-  rewardRow.append(label, reward);
-
-  const button = document.createElement("a");
-  button.className = "action-btn";
-  button.href = "sponsored.html";
-  button.textContent = "Open Sponsored Posts →";
-
-  card.append(top, description, rewardRow, button);
-  return card;
-}
-
-function renderSponsored() {
-  const grid = $("sponsoredGrid");
-  grid.replaceChildren();
-
-  $("sponsoredCount").textContent =
-    allSponsored.length +
-    (allSponsored.length === 1 ? " post" : " posts");
-
-  if (!isActive) {
-    showMessage(
-      grid,
-      "Activation required",
-      "Activate an earning plan to access sponsored earning opportunities."
-    );
-    return;
-  }
-
-  if (!allSponsored.length) {
-    showMessage(
-      grid,
-      "No sponsored posts available",
-      "Please check again later for new sponsored opportunities."
-    );
-    return;
-  }
-
-  allSponsored.forEach(post => grid.appendChild(createSponsoredCard(post)));
-}
-
-/* Load regular tasks */
-async function loadTasks() {
-  $("regularCount").textContent = "Loading...";
+  sponsoredList.innerHTML =
+    '<div class="empty-message">Loading sponsored posts...</div>';
 
   try {
-    const snapshot = await withTimeout(
-      db.collection("tasks")
-        .where("status", "==", "active")
-        .get(),
-      15000,
-      "Regular task loading"
-    );
+    const snapshot = await db.collection("sponsoredPosts")
+      .where("status", "==", "active")
+      .get();
 
-    allTasks = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+    allSponsoredPosts = [];
 
-    renderTasks();
+    snapshot.forEach(doc => {
+      allSponsoredPosts.push({
+        id:doc.id,
+        ...doc.data()
+      });
+    });
 
-  } catch(error) {
-    console.error("Regular task loading error:", error);
+    renderSponsoredPosts();
 
-    showMessage(
-      $("taskGrid"),
-      "Unable to load tasks",
-      error.code === "permission-denied"
-        ? "Firestore rules are preventing access to tasks."
-        : "Task loading failed. Check your internet connection and try again."
-    );
+  } catch (error) {
+    console.error("Sponsored posts error:", error);
 
-    $("regularCount").textContent = "Load failed";
+    sponsoredList.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "empty-message";
+    message.textContent =
+      "Unable to load sponsored posts right now.";
+
+    sponsoredList.appendChild(message);
   }
 }
 
-/* Load sponsored posts */
-async function loadSponsored() {
-  $("sponsoredCount").textContent = "Loading...";
+/* =========================================
+   RENDER SPONSORED POSTS
+========================================= */
 
-  try {
-    const snapshot = await withTimeout(
-      db.collection("sponsoredPosts")
-        .where("status", "==", "active")
-        .get(),
-      15000,
-      "Sponsored post loading"
-    );
+function renderSponsoredPosts() {
+  const sponsoredList =
+    document.getElementById("sponsoredList");
 
-    allSponsored = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+  sponsoredList.innerHTML = "";
 
-    renderSponsored();
+  document.getElementById("sponsoredCount").textContent =
+    allSponsoredPosts.length +
+    (allSponsoredPosts.length === 1 ? " post" : " posts");
 
-  } catch(error) {
-    console.error("Sponsored post loading error:", error);
+  if (!allSponsoredPosts.length) {
+    const message = document.createElement("div");
+    message.className = "empty-message";
+    message.textContent =
+      "No sponsored posts available right now.";
 
-    showMessage(
-      $("sponsoredGrid"),
-      "Unable to load sponsored posts",
-      error.code === "permission-denied"
-        ? "Firestore rules are preventing access to sponsored posts."
-        : "Sponsored post loading failed. Please check your connection."
-    );
-
-    $("sponsoredCount").textContent = "Load failed";
+    sponsoredList.appendChild(message);
+    return;
   }
-}
 
-/* Account loading */
-async function loadAccount(user) {
-  $("planName").textContent = "Loading account...";
-  $("planStatus").textContent = "LOADING";
+  allSponsoredPosts.forEach(post => {
+    const card = document.createElement("article");
+    card.className = "sponsored-card";
 
-  try {
-    const userDoc = await withTimeout(
-      db.collection("users").doc(user.uid).get(),
-      15000,
-      "Account information loading"
+    const title = document.createElement("h3");
+    title.textContent = safeText(
+      post.title,
+      "Sponsored Post"
     );
 
-    if (!userDoc.exists) {
-      $("planName").textContent = "Account not found";
-      $("planStatus").textContent = "ERROR";
+    const description = document.createElement("p");
+    description.textContent = safeText(
+      post.description,
+      "View this sponsored post."
+    );
 
-      showMessage(
-        $("taskGrid"),
-        "Account information not found",
-        "Your user profile document could not be found. Please contact support."
-      );
+    const reward = document.createElement("div");
+    reward.className = "sponsored-reward";
+    reward.textContent = "Reward: " + money(post.reward);
 
-      showMessage(
-        $("sponsoredGrid"),
-        "Account information not found",
-        "Your user profile document could not be found. Please contact support."
-      );
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(reward);
 
-      return;
+    const linkValue =
+      post.link ||
+      post.url ||
+      post.targetUrl ||
+      "";
+
+    if (linkValue) {
+      const link = document.createElement("a");
+
+      link.className = "task-button";
+      link.href = safeText(linkValue);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View Sponsored Post";
+
+      card.appendChild(link);
+    } else {
+      const unavailable = document.createElement("p");
+      unavailable.className = "status-note";
+      unavailable.textContent =
+        "Sponsored post link is not available.";
+
+      card.appendChild(unavailable);
     }
 
-    loadProfile(user, userDoc.data());
+    sponsoredList.appendChild(card);
+  });
+}
 
-    await Promise.allSettled([
+/* =========================================
+   SEARCH
+========================================= */
+
+document.getElementById("taskSearch")
+  .addEventListener("input", renderTasks);
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    await loadProfile(user);
+
+    await Promise.all([
       loadTasks(),
-      loadSponsored()
+      loadSponsoredPosts()
     ]);
 
-  } catch(error) {
-    console.error("Account loading error:", error);
+  } catch (error) {
+    console.error("Page initialization error:", error);
 
-    $("planName").textContent = "Unable to load plan";
-    $("planStatus").textContent = "ERROR";
-
-    showMessage(
-      $("taskGrid"),
-      "Unable to load account",
-      error.code === "permission-denied"
-        ? "Firestore rules are preventing access to your account."
-        : "Account loading timed out or failed. Check your connection and refresh."
-    );
+    document.getElementById("taskList").innerHTML = "";
 
     showMessage(
-      $("sponsoredGrid"),
-      "Account loading failed",
-      "Please refresh the page and try again."
+      document.getElementById("taskError"),
+      error.message || "Unable to load your account."
     );
   }
-}
-
-/* Authentication */
-let authResolved = false;
-
-const authTimeout = setTimeout(() => {
-  if (!authResolved) {
-    $("planName").textContent = "Authentication timed out";
-    $("planStatus").textContent = "ERROR";
-
-    showMessage(
-      $("taskGrid"),
-      "Unable to verify login",
-      "Firebase authentication is taking too long. Check your internet connection and refresh."
-    );
-  }
-}, 15000);
-
-auth.onAuthStateChanged(
-  async user => {
-    authResolved = true;
-    clearTimeout(authTimeout);
-
-    if (!user) {
-      location.replace("login.html");
-      return;
-    }
-
-    await loadAccount(user);
-  },
-  error => {
-    authResolved = true;
-    clearTimeout(authTimeout);
-
-    console.error("Authentication error:", error);
-
-    $("planName").textContent = "Login verification failed";
-    $("planStatus").textContent = "ERROR";
-
-    showMessage(
-      $("taskGrid"),
-      "Authentication error",
-      "Unable to verify your login. Please sign in again."
-    );
-  }
-);
-
-/* Logout helper */
-window.logoutEarnSave = async function() {
-  try {
-    await auth.signOut();
-    location.href = "login.html";
-  } catch(error) {
-    console.error("Logout error:", error);
-    alert("Unable to log out. Please try again.");
-  }
-};
+});
 </script>
 
 </body>
