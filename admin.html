@@ -24,72 +24,41 @@
 --border:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .container{max-width:1200px;margin:auto;padding:18px}
-header{
-display:flex;justify-content:space-between;
-align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap
-}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:900;color:var(--cyan)}
 .logo span{color:white}
 .header-actions{display:flex;gap:9px;align-items:center}
-.card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:16px;padding:17px;margin-bottom:16px
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;margin-bottom:16px}
 h1,h2,h3,p{margin-top:0}
 h2{font-size:19px}
 .muted{color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
-button{
-border:0;border-radius:9px;padding:11px 15px;
-color:white;background:var(--blue);font-weight:700
-}
+button{border:0;border-radius:9px;padding:11px 15px;color:white;background:var(--blue);font-weight:700}
 button.secondary{background:#263653}
 button.success{background:#15803D}
 button.danger{background:#B91C1C}
 button.warning{background:#B45309}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{
-width:100%;padding:12px;margin:7px 0 13px;
-background:#08152D;color:white;
-border:1px solid var(--border);border-radius:9px;outline:none
-}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;background:#08152D;color:white;border:1px solid var(--border);border-radius:9px;outline:none}
 textarea{min-height:90px;resize:vertical}
 label{font-size:13px;color:#CBD5E1}
-.grid{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-gap:13px
-}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .stat strong{display:block;font-size:25px;margin-top:9px}
 .stat span{color:var(--muted);font-size:13px}
-.tabs{
-display:flex;gap:8px;overflow-x:auto;
-padding-bottom:12px;margin-bottom:12px
-}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px}
 .tabs button{white-space:nowrap;background:#172747}
 .tabs button.active{background:var(--blue)}
 .section{display:none}
 .section.active{display:block}
-.item{
-background:var(--panel2);border:1px solid var(--border);
-padding:14px;border-radius:12px;margin:11px 0
-}
-.item-top{
-display:flex;justify-content:space-between;
-align-items:flex-start;gap:10px;flex-wrap:wrap
-}
+.item{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:12px;margin:11px 0}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.badge{
-display:inline-block;padding:5px 9px;border-radius:30px;
-font-size:11px;font-weight:800;background:#334155
-}
+.badge{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800;background:#334155}
 .badge.pending{background:#854D0E}
 .badge.approved,.badge.paid{background:#166534}
 .badge.rejected{background:#991B1B}
@@ -98,46 +67,25 @@ font-size:11px;font-weight:800;background:#334155
 .wallet-unknown{color:#FBBF24}
 .empty{text-align:center;color:var(--muted);padding:25px}
 .login-box{max-width:420px;margin:12vh auto;padding:25px}
-#message{
-position:fixed;bottom:18px;left:50%;
-transform:translateX(-50%);
-background:#172747;padding:12px 18px;
-border-radius:10px;display:none;z-index:9999;max-width:90%
-}
+#message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172747;padding:12px 18px;border-radius:10px;display:none;z-index:9999;max-width:90%}
 
-/* CONFIRMATION MODAL */
-
-.modal-overlay{
-position:fixed;inset:0;background:rgba(0,0,0,.78);
-display:none;align-items:center;justify-content:center;
-padding:20px;z-index:10000
-}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:10000}
 .modal-overlay.show{display:flex}
-.modal-box{
-width:100%;max-width:390px;background:#101B35;
-border:1px solid rgba(255,255,255,.13);
-border-radius:18px;padding:24px;text-align:center;
-box-shadow:0 20px 70px #0009
-}
+.modal-box{width:100%;max-width:390px;background:#101B35;border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:24px;text-align:center;box-shadow:0 20px 70px #0009}
 .modal-icon{font-size:38px;margin-bottom:12px}
 .modal-box h3{margin-bottom:9px}
 .modal-box p{color:#94A3B8;font-size:13px;line-height:1.6}
-.modal-actions{
-display:flex;gap:10px;margin-top:22px
-}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
 .modal-actions button{flex:1}
 .modal-actions .cancel{background:#334155}
 .modal-actions .confirm{background:#15803D}
 .modal-actions .reject{background:#B91C1C}
 
-@media(max-width:750px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.container{padding:12px}
-}
-@media(max-width:420px){
-.grid{grid-template-columns:1fr 1fr}
-.stat strong{font-size:21px}
-}
+.proof-image{display:block;width:100%;max-width:420px;max-height:350px;object-fit:contain;margin-top:10px;border-radius:12px;border:1px solid var(--border);background:#080F24}
+.proof-image-link{display:inline-block;margin-top:10px;color:var(--cyan);font-size:12px}
+
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.container{padding:12px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:21px}}
 </style>
 </head>
 
@@ -147,13 +95,10 @@ display:flex;gap:10px;margin-top:22px
 <div class="logo">Earn<span>Save</span></div>
 <h2>Admin Login</h2>
 <p class="muted">Sign in with your authorized administrator account.</p>
-
 <label>Email</label>
 <input id="loginEmail" type="email" placeholder="Admin email">
-
 <label>Password</label>
 <input id="loginPassword" type="password" placeholder="Password">
-
 <button id="loginBtn" style="width:100%" onclick="loginAdmin()">Login</button>
 <p id="loginError" class="small"></p>
 </div>
@@ -267,8 +212,6 @@ display:flex;gap:10px;margin-top:22px
 </div>
 </div>
 
-<!-- CONFIRMATION WINDOW -->
-
 <div class="modal-overlay" id="confirmModal">
 <div class="modal-box">
 <div class="modal-icon" id="modalIcon">⚠️</div>
@@ -343,12 +286,11 @@ function getUserId(data){
 return data.userId||data.uid||data.userID||data.user_id||"";
 }
 
-/* CUSTOM YES/NO CONFIRMATION */
+/* CONFIRMATION */
 
 function askConfirm(title,message,type="confirm"){
 return new Promise(resolve=>{
 confirmResolver=resolve;
-
 document.getElementById("modalTitle").textContent=title;
 document.getElementById("modalText").textContent=message;
 
@@ -356,16 +298,13 @@ const yes=document.getElementById("modalYes");
 yes.className=type==="reject"?"reject":"confirm";
 yes.textContent=type==="reject"?"YES, REJECT AND REFUND":"YES, CONTINUE";
 
-document.getElementById("modalIcon").textContent=
-type==="reject"?"⚠️":"❓";
-
+document.getElementById("modalIcon").textContent=type==="reject"?"⚠️":"❓";
 document.getElementById("confirmModal").classList.add("show");
 });
 }
 
 function closeConfirm(answer){
 document.getElementById("confirmModal").classList.remove("show");
-
 if(confirmResolver){
 const resolve=confirmResolver;
 confirmResolver=null;
@@ -395,6 +334,7 @@ btn.textContent="Please wait...";
 
 try{
 await auth.signInWithEmailAndPassword(email,password);
+error.textContent="";
 }catch(e){
 error.textContent=e.message;
 }finally{
@@ -426,7 +366,6 @@ return;
 }
 
 currentAdmin=user;
-
 document.getElementById("loginScreen").classList.add("hidden");
 document.getElementById("adminApp").classList.remove("hidden");
 document.getElementById("adminEmail").textContent=user.email||"";
@@ -448,19 +387,19 @@ db.collection("submissions").where("status","==","pending").get(),
 db.collection("withdrawals").where("status","==","pending").get()
 ]);
 
-totalUsers.textContent=u.size;
-totalTasks.textContent=t.size;
-pendingProofs.textContent=p.size;
-pendingWithdrawals.textContent=w.size;
+document.getElementById("totalUsers").textContent=u.size;
+document.getElementById("totalTasks").textContent=t.size;
+document.getElementById("pendingProofs").textContent=p.size;
+document.getElementById("pendingWithdrawals").textContent=w.size;
 }
 
 /* TASKS */
 
 async function publishTask(){
-const title=taskTitle.value.trim();
-const description=taskDescription.value.trim();
-const reward=Number(taskReward.value);
-const link=taskLink.value.trim();
+const title=document.getElementById("taskTitle").value.trim();
+const description=document.getElementById("taskDescription").value.trim();
+const reward=Number(document.getElementById("taskReward").value);
+const link=document.getElementById("taskLink").value.trim();
 
 if(!title||!description||!Number.isFinite(reward)||reward<=0){
 notify("Enter valid task details.");
@@ -473,10 +412,10 @@ title,description,reward,link,
 status:"active",createdAt:timestamp()
 });
 
-taskTitle.value="";
-taskDescription.value="";
-taskReward.value="";
-taskLink.value="";
+document.getElementById("taskTitle").value="";
+document.getElementById("taskDescription").value="";
+document.getElementById("taskReward").value="";
+document.getElementById("taskLink").value="";
 
 notify("Task published.");
 await loadTasks();
@@ -525,10 +464,10 @@ await loadStats();
 /* SPONSORED POSTS */
 
 async function publishSponsor(){
-const title=sponsorTitle.value.trim();
-const description=sponsorDescription.value.trim();
-const image=sponsorImage.value.trim();
-const link=sponsorLink.value.trim();
+const title=document.getElementById("sponsorTitle").value.trim();
+const description=document.getElementById("sponsorDescription").value.trim();
+const image=document.getElementById("sponsorImage").value.trim();
+const link=document.getElementById("sponsorLink").value.trim();
 
 if(!title||!description){
 notify("Enter title and description.");
@@ -541,10 +480,10 @@ title,description,image,link,
 status:"active",createdAt:timestamp()
 });
 
-sponsorTitle.value="";
-sponsorDescription.value="";
-sponsorImage.value="";
-sponsorLink.value="";
+document.getElementById("sponsorTitle").value="";
+document.getElementById("sponsorDescription").value="";
+document.getElementById("sponsorImage").value="";
+document.getElementById("sponsorLink").value="";
 
 notify("Sponsored post published.");
 await loadSponsors();
@@ -691,13 +630,15 @@ await loadReferrals();
 }catch(e){notify(e.message);}
 }
 
-/* PROOFS */
+/* PROOF SUBMISSIONS - SCREENSHOT DISPLAY FIXED */
 
 async function loadProofs(){
 const box=document.getElementById("proofsList");
 
 try{
-const snap=await db.collection("submissions").where("status","==","pending").get();
+const snap=await db.collection("submissions")
+.where("status","==","pending")
+.get();
 
 if(snap.empty){
 box.innerHTML='<div class="empty">No pending proofs.</div>';
@@ -709,21 +650,99 @@ box.innerHTML="";
 snap.forEach(doc=>{
 const d=doc.data();
 
+/* task.html saves the screenshot in proofImageUrl */
+const imageUrl=
+d.proofImageUrl||
+d.proofUrl||
+d.imageUrl||
+d.proof||
+"";
+
+let safeImageUrl="";
+
+try{
+const parsed=new URL(imageUrl);
+
+if(parsed.protocol==="https:"||parsed.protocol==="http:"){
+safeImageUrl=parsed.href;
+}
+}catch(e){
+safeImageUrl="";
+}
+
+const imageHTML=safeImageUrl?`
+<div style="margin-top:14px">
+<strong>Submitted Screenshot</strong>
+
+<a href="${escapeHTML(safeImageUrl)}"
+target="_blank"
+rel="noopener noreferrer">
+
+<img
+src="${escapeHTML(safeImageUrl)}"
+alt="Submitted task proof"
+loading="lazy"
+class="proof-image"
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+>
+
+<span style="display:none;color:#FBBF24;font-size:12px">
+Image could not be displayed. Use the link below.
+</span>
+</a>
+
+<a class="proof-image-link"
+href="${escapeHTML(safeImageUrl)}"
+target="_blank"
+rel="noopener noreferrer">
+Open Full Screenshot ↗
+</a>
+</div>
+`:`<div style="background:#422006;padding:12px;border-radius:9px;margin-top:12px;color:#FBBF24;font-size:12px">
+Screenshot URL is missing from this submission.
+</div>`;
+
 box.innerHTML+=`
 <div class="item">
+
 <strong>Task Proof</strong>
-<p class="small">User: ${escapeHTML(getUserId(d)||"Unknown")}</p>
-<p class="small">Task: ${escapeHTML(d.taskId||"Not supplied")}</p>
-<p class="small">Proof: ${escapeHTML(d.proof||d.proofUrl||d.link||"Not supplied")}</p>
+
+<p class="small">
+User: ${escapeHTML(getUserId(d)||"Unknown")}
+</p>
+
+<p class="small">
+Email: ${escapeHTML(d.userEmail||"Not supplied")}
+</p>
+
+<p class="small">
+Task: ${escapeHTML(d.taskTitle||d.taskId||"Not supplied")}
+</p>
+
 <p>Reward: ${money(d.reward)}</p>
+
+${imageHTML}
+
 <div class="item-actions">
-<button class="success" onclick="approveProof('${doc.id}')">Approve Proof</button>
-<button class="danger" onclick="rejectProof('${doc.id}')">Reject Proof</button>
+<button class="success" onclick="approveProof('${doc.id}')">
+Approve Proof
+</button>
+
+<button class="danger" onclick="rejectProof('${doc.id}')">
+Reject Proof
+</button>
 </div>
+
 </div>`;
 });
-}catch(e){box.textContent=e.message;}
+
+}catch(e){
+console.error("Proof loading error:",e);
+box.textContent="Could not load proof submissions: "+e.message;
 }
+}
+
+/* APPROVE PROOF */
 
 async function approveProof(id){
 if(!await askConfirm("Approve Task Proof","Approve this proof and credit the task reward?"))return;
@@ -764,8 +783,11 @@ await sendNotification(uid,"Task proof approved","Your task reward has been cred
 notify("Proof approved and reward credited.");
 await loadProofs();
 await loadStats();
+
 }catch(e){notify(e.message);}
 }
+
+/* REJECT PROOF */
 
 async function rejectProof(id){
 if(!await askConfirm("Reject Task Proof","Reject this task proof?","reject"))return;
@@ -792,113 +814,73 @@ await sendNotification(uid,"Task proof rejected","Your task proof was not approv
 notify("Proof rejected.");
 await loadProofs();
 await loadStats();
+
 }catch(e){notify(e.message);}
 }
 
-/* =====================================
-   IMPROVED WALLET DETECTION
-===================================== */
+/* WALLET DETECTION */
 
 function normalizeWalletType(data){
-
 const values=[
-data.walletType,
-data.wallet_type,
-data.wallet,
-data.walletName,
-data.wallet_name,
-data.walletSource,
-data.wallet_source,
-data.earningType,
-data.earning_type,
-data.balanceType,
-data.balance_type,
-data.source
+data.walletType,data.wallet_type,data.wallet,data.walletName,
+data.wallet_name,data.walletSource,data.wallet_source,
+data.earningType,data.earning_type,data.balanceType,
+data.balance_type,data.source
 ];
 
 for(const item of values){
-
 if(!item)continue;
 
 const value=String(item).trim().toLowerCase().replace(/[\s_-]+/g,"");
 
-if([
-"task","tasks","taskwallet","taskearnings",
-"taskearning","balance","mainbalance"
-].includes(value))return "Task";
+if(["task","tasks","taskwallet","taskearnings","taskearning","balance","mainbalance"].includes(value))return "Task";
 
-if([
-"affiliate","affiliates","referral","referrals",
-"affiliatewallet","affiliateearnings",
-"referralearnings","referralwallet"
-].includes(value))return "Affiliate";
+if(["affiliate","affiliates","referral","referrals","affiliatewallet","affiliateearnings","referralearnings","referralwallet"].includes(value))return "Affiliate";
 }
-
-/* Check legacy wallet field values */
 
 if(data.walletField==="balance"||data.wallet_field==="balance")return "Task";
 
-if(
-data.walletField==="referralEarnings"||
-data.wallet_field==="referralEarnings"
-)return "Affiliate";
-
-/* Do not guess if the record contains no wallet information */
+if(data.walletField==="referralEarnings"||data.wallet_field==="referralEarnings")return "Affiliate";
 
 return "Unknown";
 }
 
 function walletName(data){
 const type=normalizeWalletType(data);
-
 if(type==="Task")return "Task Earnings";
 if(type==="Affiliate")return "Affiliate Earnings";
-
 return "UNKNOWN WALLET";
 }
 
 function walletClass(data){
 const type=normalizeWalletType(data);
-
 if(type==="Task")return "wallet-task";
 if(type==="Affiliate")return "wallet-affiliate";
-
 return "wallet-unknown";
 }
 
 function walletField(data){
 const type=normalizeWalletType(data);
-
 if(type==="Task")return "balance";
 if(type==="Affiliate")return "referralEarnings";
-
 throw Error("Unknown wallet. Refund stopped for safety. Check the withdrawal wallet fields.");
 }
 
-/* =====================================
-   WITHDRAWAL CARD
-===================================== */
+/* WITHDRAWAL CARD */
 
 function withdrawalCard(id,data){
-
 const type=normalizeWalletType(data);
 const uid=getUserId(data);
 const safeId=escapeHTML(id);
 
 return `
 <div class="item">
-
 <div class="item-top">
 <div>
 <strong>${money(data.amount)}</strong>
-
-<p class="${walletClass(data)}">
-${escapeHTML(walletName(data))}
-</p>
-
+<p class="${walletClass(data)}">${escapeHTML(walletName(data))}</p>
 <p class="small">User ID: ${escapeHTML(uid||"Unknown")}</p>
 </div>
-
 ${statusBadge(data.status)}
 </div>
 
@@ -922,22 +904,15 @@ source:data.source
 </div>`:""}
 
 <div class="item-actions">
-
 ${data.status==="pending"?`
-<button class="success" onclick="approveWithdrawal('${safeId}')">
-Approve
-</button>
-
-<button class="danger" onclick="rejectWithdrawal('${safeId}')">
-Reject and Refund
-</button>
+<button class="success" onclick="approveWithdrawal('${safeId}')">Approve</button>
+<button class="danger" onclick="rejectWithdrawal('${safeId}')">Reject and Refund</button>
 `:""}
-
 </div>
 </div>`;
 }
 
-/* LOAD PENDING WITHDRAWALS */
+/* PENDING WITHDRAWALS */
 
 async function loadWithdrawals(){
 const box=document.getElementById("withdrawalsList");
@@ -951,7 +926,6 @@ return;
 }
 
 box.innerHTML="";
-
 snap.forEach(doc=>{
 box.innerHTML+=withdrawalCard(doc.id,doc.data());
 });
@@ -959,12 +933,9 @@ box.innerHTML+=withdrawalCard(doc.id,doc.data());
 }catch(e){box.textContent="Could not load withdrawals: "+e.message;}
 }
 
-/* =====================================
-   APPROVE WITHDRAWAL
-===================================== */
+/* APPROVE WITHDRAWAL */
 
 async function approveWithdrawal(id){
-
 const yes=await askConfirm(
 "Approve Withdrawal",
 "Are you sure you want to approve this withdrawal? No additional wallet deduction will happen."
@@ -976,9 +947,7 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
-
 await db.runTransaction(async tx=>{
-
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -990,7 +959,6 @@ throw Error("This withdrawal is no longer pending.");
 }
 
 uid=getUserId(d);
-
 if(!uid)throw Error("Withdrawal has no user ID.");
 
 tx.update(ref,{
@@ -998,19 +966,11 @@ status:"approved",
 approvedAt:timestamp(),
 approvedBy:currentAdmin.uid
 });
-
 });
 
-/* Approval does not deduct the wallet again */
-
-await sendNotification(
-uid,
-"Withdrawal approved",
-"Your withdrawal has been approved. Payment processing will follow."
-);
+await sendNotification(uid,"Withdrawal approved","Your withdrawal has been approved. Payment processing will follow.");
 
 notify("Withdrawal approved successfully.");
-
 await loadWithdrawals();
 await loadReviewedWithdrawals();
 await loadStats();
@@ -1018,12 +978,9 @@ await loadStats();
 }catch(e){notify("Approval failed: "+e.message);}
 }
 
-/* =====================================
-   REJECT AND REFUND WITHDRAWAL
-===================================== */
+/* REJECT AND REFUND WITHDRAWAL */
 
 async function rejectWithdrawal(id){
-
 const yes=await askConfirm(
 "Reject Withdrawal",
 "Are you sure? This will reject the request and return the amount to the original wallet.",
@@ -1036,9 +993,7 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
-
 await db.runTransaction(async tx=>{
-
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -1054,7 +1009,6 @@ throw Error("This withdrawal has already been refunded.");
 }
 
 uid=getUserId(d);
-
 const amount=Number(d.amount);
 
 if(!uid||!Number.isFinite(amount)||amount<=0){
@@ -1062,7 +1016,6 @@ throw Error("Invalid user ID or withdrawal amount.");
 }
 
 const field=walletField(d);
-
 const userRef=db.collection("users").doc(uid);
 const user=await tx.get(userRef);
 
@@ -1080,17 +1033,11 @@ refundProcessed:true,
 refundedAt:timestamp(),
 refundedWalletField:field
 });
-
 });
 
-await sendNotification(
-uid,
-"Withdrawal rejected",
-"Your withdrawal was rejected and the amount was returned to your wallet."
-);
+await sendNotification(uid,"Withdrawal rejected","Your withdrawal was rejected and the amount was returned to your wallet.");
 
 notify("Withdrawal rejected and refund processed.");
-
 await loadWithdrawals();
 await loadReviewedWithdrawals();
 await loadStats();
@@ -1098,12 +1045,9 @@ await loadStats();
 }catch(e){notify("Refund failed: "+e.message);}
 }
 
-/* =====================================
-   MARK AS PAID
-===================================== */
+/* MARK WITHDRAWAL AS PAID */
 
 async function markWithdrawalPaid(id){
-
 const yes=await askConfirm(
 "Mark Withdrawal as Paid",
 "Have you actually transferred the money to the user's bank account?"
@@ -1115,9 +1059,7 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
-
 await db.runTransaction(async tx=>{
-
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -1135,33 +1077,23 @@ status:"paid",
 paidAt:timestamp(),
 paidBy:currentAdmin.uid
 });
-
 });
 
-await sendNotification(
-uid,
-"Withdrawal paid",
-"Your withdrawal has been marked as paid. Thank you for using EarnSave."
-);
+await sendNotification(uid,"Withdrawal paid","Your withdrawal has been marked as paid. Thank you for using EarnSave.");
 
 notify("Withdrawal marked as paid.");
-
 await loadReviewedWithdrawals();
 await loadStats();
 
 }catch(e){notify(e.message);}
 }
 
-/* =====================================
-   REVIEWED WITHDRAWALS
-===================================== */
+/* REVIEWED WITHDRAWALS */
 
 async function loadReviewedWithdrawals(){
-
 const box=document.getElementById("reviewedList");
 
 try{
-
 const snap=await db.collection("withdrawals")
 .where("status","in",["approved","rejected","paid"])
 .get();
@@ -1174,21 +1106,16 @@ return;
 box.innerHTML="";
 
 snap.forEach(doc=>{
-
 const d=doc.data();
 
 box.innerHTML+=`
 <div class="item">
-
 <div class="item-top">
 <div>
 <strong>${money(d.amount)}</strong>
-
 <p class="${walletClass(d)}">${escapeHTML(walletName(d))}</p>
-
 <p class="small">User ID: ${escapeHTML(getUserId(d)||"Unknown")}</p>
 </div>
-
 ${statusBadge(d.status)}
 </div>
 
@@ -1198,28 +1125,22 @@ ${statusBadge(d.status)}
 
 ${d.status==="approved"?`
 <div class="item-actions">
-<button class="success" onclick="markWithdrawalPaid('${doc.id}')">
-Mark as Paid
-</button>
+<button class="success" onclick="markWithdrawalPaid('${doc.id}')">Mark as Paid</button>
 </div>`:""}
 
-${d.refundProcessed===true?
-'<p style="color:#4ADE80;font-size:12px">✓ Refund processed</p>':""}
-
+${d.refundProcessed===true?'<p style="color:#4ADE80;font-size:12px">✓ Refund processed</p>':""}
 </div>`;
 });
 
 }catch(e){box.textContent="Could not load records: "+e.message;}
 }
 
-/* REFRESH */
+/* REFRESH DASHBOARD */
 
 async function refreshAll(){
-
 if(!currentAdmin)return;
 
 try{
-
 await Promise.all([
 loadStats(),
 loadTasks(),
