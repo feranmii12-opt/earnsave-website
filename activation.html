@@ -1,353 +1,424 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Activate Plan | EarnSave</title>  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activate Plan | EarnSave</title>
 
-    body {
-      margin: 0;
-      padding: 20px 15px 40px;
-      background: #080f24;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
+<style>
+*{box-sizing:border-box}
 
-    .container {
-      max-width: 850px;
-      margin: auto;
-    }
+:root{
+  --bg:#080F24;
+  --panel:#101B35;
+  --panel2:#142344;
+  --blue:#2563EB;
+  --cyan:#38BDF8;
+  --purple:#8B5CF6;
+  --gold:#FBBF24;
+  --text:#F8FAFC;
+  --muted:#91A3C5;
+  --line:#243657;
+}
 
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+body{
+  margin:0;
+  padding:24px 15px 45px;
+  background:
+    radial-gradient(circle at 50% 0%,#172d55 0%,transparent 42%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
 
-    .logo {
-      font-size: 30px;
-      font-weight: 800;
-      color: #42d9ff;
-    }
+.container{max-width:900px;margin:auto}
 
-    header p {
-      color: #aab7d4;
-      line-height: 1.5;
-    }
+header{text-align:center;margin-bottom:27px}
 
-    .notice {
-      background: #142747;
-      border: 1px solid #24618b;
-      border-radius: 12px;
-      padding: 14px;
-      color: #c8eaff;
-      line-height: 1.5;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
+.logo{
+  font-size:35px;
+  font-weight:900;
+  color:var(--cyan);
+  letter-spacing:-1px;
+}
 
-    .demo-notice {
-      background: #30264c;
-      border-color: #8b5cf6;
-      color: #e6d9ff;
-    }
+.logo span{color:white}
 
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
+.tagline{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-top:5px;
+}
 
-    .plan {
-      background: #101b35;
-      border: 1px solid #263d64;
-      border-radius: 16px;
-      padding: 20px;
-    }
+header h1{font-size:26px;margin:24px 0 9px}
 
-    .plan h2 {
-      margin: 0 0 10px;
-      color: #45d9ff;
-    }
+header p{color:var(--muted);line-height:1.6;font-size:14px}
 
-    .price {
-      font-size: 27px;
-      font-weight: bold;
-      margin: 12px 0;
-    }
+.notice{
+  background:#142747;
+  border:1px solid #24618b;
+  border-radius:14px;
+  padding:15px;
+  color:#c8eaff;
+  line-height:1.6;
+  margin-bottom:13px;
+  font-size:13px;
+}
 
-    .plan p {
-      color: #b8c5df;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+.section-heading{margin:27px 0 15px;font-size:18px}
 
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.plans{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
 
-    .choose-btn {
-      width: 100%;
-      margin-top: 12px;
-      background: linear-gradient(100deg, #1679ff, #13c9e9);
-      color: white;
-    }
+.plan{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#142344,#101B35);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:21px;
+}
 
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
+.plan:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));
+}
 
-    .back {
-      display: block;
-      text-align: center;
-      margin-top: 25px;
-      color: #46d9ff;
-      text-decoration: none;
-    }
+.plan h2{margin:5px 0 12px;color:var(--cyan);font-size:21px}
 
-    #message {
-      display: none;
-      padding: 14px;
-      border-radius: 10px;
-      margin: 15px 0;
-      line-height: 1.5;
-      font-size: 14px;
-    }
+.price{font-size:29px;font-weight:900;margin:12px 0 17px}
 
-    #message.error {
-      display: block;
-      background: #421e2b;
-      color: #ffd1d9;
-      border: 1px solid #a33c54;
-    }
+.plan-details{border-top:1px solid var(--line);padding-top:12px}
 
-    #message.success {
-      display: block;
-      background: #123d32;
-      color: #c9ffe8;
-      border: 1px solid #238b68;
-    }
+.plan p{color:#b8c5df;font-size:13px;line-height:1.5;margin:10px 0}
 
-    .small {
-      color: #8495b7;
-      font-size: 12px;
-      text-align: center;
-      margin-top: 25px;
-      line-height: 1.5;
-    }
+.plan p strong{color:white}
 
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(0, 0, 0, .78);
-      padding: 20px;
-      align-items: center;
-      justify-content: center;
-    }
+button{
+  border:0;
+  border-radius:12px;
+  min-height:49px;
+  padding:13px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
 
-    .modal-overlay.show {
-      display: flex;
-    }
+.choose-btn{
+  width:100%;
+  margin-top:13px;
+  background:linear-gradient(100deg,var(--blue),#0ea5e9);
+  color:white;
+}
 
-    .modal {
-      width: 100%;
-      max-width: 390px;
-      background: #101b35;
-      border: 1px solid #2872a7;
-      border-radius: 18px;
-      padding: 25px 20px;
-      text-align: center;
-    }
+button:disabled{opacity:.55;cursor:not-allowed}
 
-    .modal-icon {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 15px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #173b64;
-      color: #42d9ff;
-      font-size: 28px;
-      font-weight: bold;
-    }
+.back{
+  display:block;
+  text-align:center;
+  margin-top:27px;
+  color:var(--cyan);
+  text-decoration:none;
+  font-size:14px;
+}
 
-    .modal h2 {
-      margin: 0 0 12px;
-      color: #fff;
-    }
+#message{
+  display:none;
+  padding:14px;
+  border-radius:12px;
+  margin:15px 0;
+  line-height:1.5;
+  font-size:13px;
+}
 
-    .modal p {
-      color: #b8c5df;
-      line-height: 1.6;
-      font-size: 14px;
-    }
+#message.error{
+  display:block;
+  background:#421e2b;
+  color:#ffd1d9;
+  border:1px solid #a33c54;
+}
 
-    .selected-plan {
-      color: #42d9ff;
-      font-size: 20px;
-      font-weight: bold;
-      margin: 15px 0;
-    }
+#message.success{
+  display:block;
+  background:#123d32;
+  color:#c9ffe8;
+  border:1px solid #238b68;
+}
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 22px;
-    }
+#message.loading{
+  display:block;
+  background:#142747;
+  color:#c8eaff;
+  border:1px solid #2872a7;
+}
 
-    .modal-actions button {
-      width: 100%;
-      min-height: 48px;
-    }
+.small{
+  color:#8495b7;
+  font-size:11px;
+  text-align:center;
+  margin-top:25px;
+  line-height:1.6;
+}
 
-    .cancel-btn {
-      background: #26344f;
-      color: #fff;
-    }
+/* CONFIRMATION MODAL */
 
-    .continue-btn {
-      background: linear-gradient(100deg, #1679ff, #13c9e9);
-      color: #fff;
-    }
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.82);
+  padding:17px;
+  align-items:center;
+  justify-content:center;
+}
 
-    .demo-btn {
-      background: linear-gradient(100deg, #7542d8, #a855f7);
-      color: #fff;
-    }
+.modal-overlay.show{display:flex}
 
-    .modal-actions button:disabled {
-      opacity: .5;
-    }
-  </style></head><body><main class="container">  <header>
-    <div class="logo">EarnSave</div>
-    <h1>Choose Your Activation Plan</h1>
-    <p>Select a plan and choose how you want to continue.</p>
-  </header>  <div class="notice">
-    <strong>Payment activation:</strong>
-    Payments are processed through secure Flutterwave checkout and verified by the EarnSave server.
-  </div>  <div class="notice demo-notice">
-    <strong>Demo mode:</strong>
-    You can activate a test plan without payment. Demo activation does not provide real earnings, referral bonuses, or withdrawable money.
-  </div>  <div id="message" role="alert" aria-live="polite"></div>  <section class="plans"><article class="plan">
-  <h2>Spark</h2>
-  <div class="price">₦1,000</div>
-  <p>Referral bonus: ₦600</p>
-  <p>Displayed daily earnings: ₦240</p>
-  <p>Minimum withdrawal: ₦7,000</p>
-  <button class="choose-btn" type="button" data-plan="Spark">
-    Choose Spark
-  </button>
-</article>
+.modal{
+  width:100%;
+  max-width:410px;
+  background:linear-gradient(145deg,#142344,#101B35);
+  border:1px solid #2872a7;
+  border-radius:21px;
+  padding:25px 20px;
+  text-align:center;
+}
 
-<article class="plan">
-  <h2>Base</h2>
-  <div class="price">₦3,000</div>
-  <p>Referral bonus: ₦2,000</p>
-  <p>Displayed daily earnings: ₦380</p>
-  <p>Minimum withdrawal: ₦7,000</p>
-  <button class="choose-btn" type="button" data-plan="Base">
-    Choose Base
-  </button>
-</article>
+.modal-icon{
+  width:63px;
+  height:63px;
+  margin:0 auto 15px;
+  border-radius:19px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#173b64;
+  color:var(--cyan);
+  font-size:29px;
+  font-weight:bold;
+}
 
-<article class="plan">
-  <h2>Voltage</h2>
-  <div class="price">₦5,000</div>
-  <p>Referral bonus: ₦3,000</p>
-  <p>Displayed daily earnings: ₦485</p>
-  <p>Minimum withdrawal: ₦14,500</p>
-  <button class="choose-btn" type="button" data-plan="Voltage">
-    Choose Voltage
-  </button>
-</article>
+.modal h2{margin:0 0 12px;font-size:21px}
 
-<article class="plan">
-  <h2>Titan</h2>
-  <div class="price">₦8,500</div>
-  <p>Referral bonus: ₦5,000</p>
-  <p>Displayed daily earnings: ₦1,070</p>
-  <p>Minimum withdrawal: ₦20,000</p>
-  <button class="choose-btn" type="button" data-plan="Titan">
-    Choose Titan
-  </button>
-</article>
+.modal p{color:#b8c5df;line-height:1.6;font-size:13px}
 
-<article class="plan">
-  <h2>Supreme</h2>
-  <div class="price">₦14,500</div>
-  <p>Referral bonus: ₦9,800</p>
-  <p>Displayed daily earnings: ₦1,580</p>
-  <p>Minimum withdrawal: ₦35,000</p>
-  <button class="choose-btn" type="button" data-plan="Supreme">
-    Choose Supreme
-  </button>
-</article>
+.selected-plan{
+  color:var(--cyan);
+  font-size:21px;
+  font-weight:bold;
+  margin:17px 0;
+}
 
-  </section><a class="back" href="dashboard.html">← Back to Dashboard</a>
+.modal-actions{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  margin-top:22px;
+}
 
-  <p class="small">
-    Demo plans are for testing only. They do not represent actual payments,
-    guaranteed returns, or withdrawable funds.
-  </p></main><!-- CONFIRMATION MODAL --><div
-  class="modal-overlay"
-  id="confirmModal"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="modalTitle"
->
-  <div class="modal"><div class="modal-icon">?</div>
+.modal-actions button{width:100%;min-height:49px}
 
-<h2 id="modalTitle">Confirm Activation</h2>
+.continue-btn{
+  background:linear-gradient(100deg,var(--blue),#13c9e9);
+  color:white;
+}
 
-<p>Choose how you want to activate this EarnSave plan.</p>
+.cancel-btn{background:#26344f;color:white}
 
-<div class="selected-plan" id="selectedPlan"></div>
+/* CHECKOUT LOADING */
 
-<p>
-  Demo activation is for testing only. Flutterwave activation requires
-  a verified payment.
-</p>
+.checkout-status{
+  display:none;
+  margin-top:18px;
+  padding:16px 12px;
+  background:#0b1930;
+  border:1px solid #29476c;
+  border-radius:13px;
+}
 
-<div class="modal-actions">
+.checkout-status.show{display:block}
 
-  <button
-    type="button"
-    class="demo-btn"
-    id="demoBtn"
-  >
-    ACTIVATE DEMO PLAN
-  </button>
+.spinner{
+  width:31px;
+  height:31px;
+  border:3px solid #29476c;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  margin:0 auto 12px;
+  animation:spin .8s linear infinite;
+}
 
-  <button
-    type="button"
-    class="continue-btn"
-    id="continueBtn"
-  >
-    PAY WITH FLUTTERWAVE
-  </button>
+@keyframes spin{to{transform:rotate(360deg)}}
 
-  <button
-    type="button"
-    class="cancel-btn"
-    id="cancelBtn"
-  >
-    CANCEL
-  </button>
+.checkout-status strong{
+  display:block;
+  color:var(--cyan);
+  font-size:14px;
+  margin-bottom:7px;
+}
 
+.checkout-status p{margin:0;font-size:12px}
+
+@media(max-width:480px){
+  header h1{font-size:23px}
+  .plans{grid-template-columns:1fr}
+  .plan{padding:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .spinner{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header>
+  <div class="logo">Earn<span>Save</span></div>
+  <div class="tagline">YOUR EARNINGS DASHBOARD</div>
+  <h1>Choose Your Activation Plan</h1>
+  <p>Select your preferred plan and activate your EarnSave account.</p>
+</header>
+
+<div class="notice">
+  <strong>🔒 Secure Payment</strong><br>
+  All activation payments are processed through Flutterwave and verified by the EarnSave payment server.
 </div>
 
+<div id="message" role="alert" aria-live="polite"></div>
+
+<h2 class="section-heading">Available Activation Plans</h2>
+
+<section class="plans">
+
+<article class="plan">
+  <h2>⚡ Spark</h2>
+  <div class="price">₦1,000</div>
+  <div class="plan-details">
+    <p>Referral bonus: <strong>₦600</strong></p>
+    <p>Displayed daily earnings: <strong>₦240</strong></p>
+    <p>Minimum withdrawal: <strong>₦7,000</strong></p>
   </div>
-</div><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script>
+  <button class="choose-btn" data-plan="Spark">Choose Spark →</button>
+</article>
+
+<article class="plan">
+  <h2>🔹 Base</h2>
+  <div class="price">₦3,000</div>
+  <div class="plan-details">
+    <p>Referral bonus: <strong>₦2,000</strong></p>
+    <p>Displayed daily earnings: <strong>₦380</strong></p>
+    <p>Minimum withdrawal: <strong>₦7,000</strong></p>
+  </div>
+  <button class="choose-btn" data-plan="Base">Choose Base →</button>
+</article>
+
+<article class="plan">
+  <h2>💎 Voltage</h2>
+  <div class="price">₦5,000</div>
+  <div class="plan-details">
+    <p>Referral bonus: <strong>₦3,000</strong></p>
+    <p>Displayed daily earnings: <strong>₦485</strong></p>
+    <p>Minimum withdrawal: <strong>₦14,500</strong></p>
+  </div>
+  <button class="choose-btn" data-plan="Voltage">Choose Voltage →</button>
+</article>
+
+<article class="plan">
+  <h2>👑 Titan</h2>
+  <div class="price">₦8,500</div>
+  <div class="plan-details">
+    <p>Referral bonus: <strong>₦5,000</strong></p>
+    <p>Displayed daily earnings: <strong>₦1,070</strong></p>
+    <p>Minimum withdrawal: <strong>₦20,000</strong></p>
+  </div>
+  <button class="choose-btn" data-plan="Titan">Choose Titan →</button>
+</article>
+
+<article class="plan">
+  <h2>🏆 Supreme</h2>
+  <div class="price">₦14,500</div>
+  <div class="plan-details">
+    <p>Referral bonus: <strong>₦9,800</strong></p>
+    <p>Displayed daily earnings: <strong>₦1,580</strong></p>
+    <p>Minimum withdrawal: <strong>₦35,000</strong></p>
+  </div>
+  <button class="choose-btn" data-plan="Supreme">Choose Supreme →</button>
+</article>
+
+</section>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+<p class="small">
+  Payments must be successfully verified by the EarnSave server before a plan is activated.
+  Plan figures are subject to EarnSave's applicable terms.
+</p>
+
+</main>
+
+<div class="modal-overlay" id="confirmModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+
+<div class="modal">
+
+  <div class="modal-icon">✓</div>
+
+  <h2 id="modalTitle">Confirm Activation</h2>
+
+  <p>You are about to activate your selected EarnSave plan.</p>
+
+  <div class="selected-plan" id="selectedPlan"></div>
+
+  <p>
+    Continue to secure Flutterwave checkout to complete your payment.
+  </p>
+
+  <div class="modal-actions">
+
+    <button type="button" class="continue-btn" id="continueBtn">
+      PAY WITH FLUTTERWAVE
+    </button>
+
+    <button type="button" class="cancel-btn" id="cancelBtn">
+      CANCEL
+    </button>
+
+  </div>
+
+  <div class="checkout-status" id="checkoutStatus"
+       aria-live="polite">
+
+    <div class="spinner"></div>
+
+    <strong id="checkoutTitle">Preparing secure checkout</strong>
+
+    <p id="checkoutText">
+      Connecting to the EarnSave payment server...
+    </p>
+
+  </div>
+
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+<script>
 "use strict";
 
 const firebaseConfig = {
@@ -373,13 +444,17 @@ const selectedPlanText = document.getElementById("selectedPlan");
 
 const cancelBtn = document.getElementById("cancelBtn");
 const continueBtn = document.getElementById("continueBtn");
-const demoBtn = document.getElementById("demoBtn");
+
+const checkoutStatus = document.getElementById("checkoutStatus");
+const checkoutTitle = document.getElementById("checkoutTitle");
+const checkoutText = document.getElementById("checkoutText");
 
 const planButtons = document.querySelectorAll("[data-plan]");
 
 let currentUser = null;
 let selectedPlan = null;
 let busy = false;
+let progressTimer = null;
 
 function showMessage(message, type) {
   messageBox.textContent = message;
@@ -394,25 +469,52 @@ function clearMessage() {
 function openModal(planName) {
   selectedPlan = planName;
   selectedPlanText.textContent = planName + " Plan";
+  checkoutStatus.classList.remove("show");
   modal.classList.add("show");
-  cancelBtn.focus();
 }
 
 function closeModal() {
   if (busy) return;
-
   modal.classList.remove("show");
   selectedPlan = null;
 }
 
 function setButtonsDisabled(disabled) {
-  planButtons.forEach(function(button) {
-    button.disabled = disabled;
-  });
-
+  planButtons.forEach(button => button.disabled = disabled);
   continueBtn.disabled = disabled;
-  demoBtn.disabled = disabled;
   cancelBtn.disabled = disabled;
+}
+
+function setLoading(title, text) {
+  checkoutStatus.classList.add("show");
+  checkoutTitle.textContent = title;
+  checkoutText.textContent = text;
+}
+
+function stopProgress() {
+  if (progressTimer) {
+    clearInterval(progressTimer);
+    progressTimer = null;
+  }
+}
+
+function startPaymentProgress() {
+  const stages = [
+    ["Preparing secure checkout", "Connecting to the EarnSave payment server..."],
+    ["Creating payment session", "Preparing your payment session..."],
+    ["Almost ready", "Getting your secure Flutterwave checkout address..."]
+  ];
+
+  let index = 0;
+
+  setLoading(stages[0][0], stages[0][1]);
+
+  progressTimer = setInterval(function() {
+    if (index < stages.length - 1) {
+      index++;
+      setLoading(stages[index][0], stages[index][1]);
+    }
+  }, 5000);
 }
 
 async function getAuthToken() {
@@ -420,7 +522,7 @@ async function getAuthToken() {
     throw new Error("Please log in before continuing.");
   }
 
-  return await currentUser.getIdToken(true);
+  return await currentUser.getIdToken();
 }
 
 auth.onAuthStateChanged(function(user) {
@@ -428,7 +530,7 @@ auth.onAuthStateChanged(function(user) {
 
   if (!user) {
     showMessage(
-      "Please log in to your EarnSave account before activating a plan.",
+      "Please log in before activating an EarnSave plan.",
       "error"
     );
 
@@ -461,115 +563,23 @@ planButtons.forEach(function(button) {
 cancelBtn.addEventListener("click", closeModal);
 
 modal.addEventListener("click", function(event) {
-  if (event.target === modal) {
-    closeModal();
-  }
+  if (event.target === modal) closeModal();
 });
 
 document.addEventListener("keydown", function(event) {
-  if (
-    event.key === "Escape" &&
-    modal.classList.contains("show")
-  ) {
+  if (event.key === "Escape" && modal.classList.contains("show")) {
     closeModal();
   }
 });
 
 // ==========================================
-// DEMO ACTIVATION
-// ==========================================
-
-demoBtn.addEventListener("click", async function() {
-  if (busy || !selectedPlan) return;
-
-  if (!currentUser) {
-    closeModal();
-    showMessage("Please log in before continuing.", "error");
-    return;
-  }
-
-  busy = true;
-  setButtonsDisabled(true);
-
-  showMessage(
-    "Activating your demo plan. Please wait...",
-    "success"
-  );
-
-  try {
-    const planToActivate = selectedPlan;
-    const token = await getAuthToken();
-
-    const response = await fetch(
-      BACKEND_URL + "/demo-activate",
-      {
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-
-        body: JSON.stringify({
-          planName: planToActivate
-        })
-      }
-    );
-
-    let result;
-
-    try {
-      result = await response.json();
-    } catch (error) {
-      throw new Error(
-        "The server returned an invalid response."
-      );
-    }
-
-    if (!response.ok || !result || result.success !== true) {
-      throw new Error(
-        result && result.message
-          ? result.message
-          : "Demo activation failed."
-      );
-    }
-
-    showMessage(
-      planToActivate +
-      " demo plan activated successfully. No real money was credited.",
-      "success"
-    );
-
-    modal.classList.remove("show");
-
-    setTimeout(function() {
-      window.location.href = "dashboard.html";
-    }, 1800);
-
-  } catch (error) {
-    console.error("Demo activation error:", error);
-
-    showMessage(
-      error.message || "Unable to activate demo plan.",
-      "error"
-    );
-
-    busy = false;
-    selectedPlan = null;
-    modal.classList.remove("show");
-    setButtonsDisabled(false);
-  }
-});
-
-// ==========================================
-// FLUTTERWAVE PAYMENT
+// FLUTTERWAVE LIVE PAYMENT CHECKOUT
 // ==========================================
 
 continueBtn.addEventListener("click", async function() {
   if (busy || !selectedPlan) return;
 
   if (!currentUser) {
-    closeModal();
     showMessage("Please log in before continuing.", "error");
     return;
   }
@@ -577,30 +587,45 @@ continueBtn.addEventListener("click", async function() {
   busy = true;
   setButtonsDisabled(true);
 
+  continueBtn.textContent = "CONNECTING...";
+
   showMessage(
-    "Connecting to the secure payment service. Please wait...",
-    "success"
+    "Preparing your secure payment checkout...",
+    "loading"
   );
+
+  startPaymentProgress();
 
   try {
     const planToBuy = selectedPlan;
     const token = await getAuthToken();
 
-    const response = await fetch(
-      BACKEND_URL + "/create-payment",
-      {
-        method: "POST",
+    const controller = new AbortController();
 
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
+    const timeout = setTimeout(function() {
+      controller.abort();
+    }, 45000);
 
-        body: JSON.stringify({
-          planName: planToBuy
-        })
-      }
-    );
+    let response;
+
+    try {
+      response = await fetch(
+        BACKEND_URL + "/create-payment",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({
+            planName: planToBuy
+          }),
+          signal: controller.signal
+        }
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
 
     let result;
 
@@ -646,26 +671,43 @@ continueBtn.addEventListener("click", async function() {
       );
     }
 
+    stopProgress();
+
+    setLoading(
+      "Checkout is ready!",
+      "Redirecting you to Flutterwave payment..."
+    );
+
     showMessage(
-      "Checkout created. Redirecting to Flutterwave...",
+      "Checkout created successfully. Redirecting...",
       "success"
     );
 
-    window.location.assign(checkoutUrl.href);
+    setTimeout(function() {
+      window.location.assign(checkoutUrl.href);
+    }, 600);
 
   } catch (error) {
+    stopProgress();
+
     console.error("EarnSave checkout error:", error);
 
-    showMessage(
-      error.message || "Something went wrong. Please try again.",
-      "error"
-    );
+    const errorMessage = error.name === "AbortError"
+      ? "The payment server took too long to respond. Please try again."
+      : error.message || "Something went wrong. Please try again.";
+
+    showMessage(errorMessage, "error");
 
     busy = false;
     selectedPlan = null;
+
     modal.classList.remove("show");
+
     setButtonsDisabled(false);
+    continueBtn.textContent = "PAY WITH FLUTTERWAVE";
   }
 });
-</script></body>
+</script>
+
+</body>
 </html>
