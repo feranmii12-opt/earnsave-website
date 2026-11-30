@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnSave - Task Details</title><style>
+<title>EarnSave - Task Details</title>
+
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
@@ -300,60 +303,105 @@ margin-bottom:5px
 .card{padding:17px}
 .reward-amount{font-size:28px}
 }
-</style></head><body><header>
+</style>
+</head>
+
+<body>
+
+<header>
 <div class="logo">Earn<span>Save</span></div>
 <a href="tasks.html" class="header-link">← All Tasks</a>
-</header><main class="container"><a href="tasks.html" class="back-link">← Back to available tasks</a>
+</header>
+
+<main class="container">
+
+<a href="tasks.html" class="back-link">← Back to available tasks</a>
 
 <section class="hero">
 <div class="tag" id="taskBadge">⚡ TASK DETAILS</div>
 <h1 id="taskTitle">Loading task...</h1>
 <p id="taskDescription">Please wait while we load the instructions.</p>
-</section><section class="reward-card">
-<div class="reward-label">TASK REWARD</div>
+</section>
+
+<section class="reward-card">
+<div class="reward-label">YOUR TASK REWARD</div>
 <div class="reward-amount" id="taskReward">₦—</div>
-<div class="reward-note">
-Rewards are subject to task verification and approval.
-Displayed rewards are not guaranteed until approved.
+<div class="reward-note" id="rewardNote">
+Your reward is determined by your active EarnSave plan.
+Rewards are credited only after admin approval.
 </div>
-</section><section class="card">
-<h2>📌 How to complete this task</h2><ol class="steps">
+</section>
+
+<section class="card">
+<h2>📌 How to complete this task</h2>
+
+<ol class="steps">
 <li><span class="step-number">1</span><span>Read the task instructions carefully.</span></li>
 <li><span class="step-number">2</span><span>Tap the button below to open the task link.</span></li>
 <li><span class="step-number">3</span><span>Complete the task honestly and take a clear screenshot as proof.</span></li>
 <li><span class="step-number">4</span><span>Upload your screenshot and submit it for admin review.</span></li>
-</ol><a id="startTaskBtn" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">🚀 Start Task</a>
+</ol>
+
+<a id="startTaskBtn" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">🚀 Start Task</a>
 
 <div class="small-note">
 Only open links you trust. Never share your password,
 payment PIN, or banking security codes to complete a task.
 </div>
-</section><section class="card" id="proofSection">
-<h2>📸 Submit Your Proof</h2><p style="color:var(--muted);font-size:13px;line-height:1.7;">
+</section>
+
+<section class="card" id="proofSection">
+<h2>📸 Submit Your Proof</h2>
+
+<p style="color:var(--muted);font-size:13px;line-height:1.7;">
 Upload a screenshot showing that you completed the task.
 Your proof will be sent to the admin for review.
-</p><div class="upload-box">
+</p>
+
+<div class="upload-box">
 <div class="upload-icon">🖼️</div>
 <strong>Select your screenshot</strong>
-<p>Choose a clear image from your phone.</p><input type="file" id="proofFile" class="file-input" accept="image/jpeg,image/png,image/webp"><img id="imagePreview" class="preview" alt="Screenshot preview">
-</div><button id="submitProofBtn" class="primary-btn" disabled>📤 Submit Proof</button>
+<p>Choose a clear image from your phone.</p>
 
-<div id="statusBox" class="status-box" role="status"></div><p class="small-note">
+<input type="file" id="proofFile" class="file-input" accept="image/jpeg,image/png,image/webp">
+
+<img id="imagePreview" class="preview" alt="Screenshot preview">
+</div>
+
+<button id="submitProofBtn" class="primary-btn" disabled>
+📤 Submit Proof
+</button>
+
+<div id="statusBox" class="status-box" role="status"></div>
+
+<p class="small-note">
 Please submit genuine proof. A successful upload means
 your proof was received, not that the task has been approved.
 </p>
-</section></main><footer>
+</section>
+
+</main>
+
+<footer>
 EarnSave © 2026<br>
 Your submitted proof is subject to admin review.
-</footer><nav class="bottom-nav">
+</footer>
+
+<nav class="bottom-nav">
 <a href="dashboard.html"><span>⌂</span>Home</a>
 <a href="tasks.html" class="current"><span>▤</span>Tasks</a>
 <a href="withdrawal.html"><span>⇧</span>Withdraw</a>
 <a href="profile.html"><span>◉</span>Profile</a>
-</nav><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script><script>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
 "use strict";
 
-// FIREBASE CONFIGURATION
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
 apiKey:"AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
@@ -370,12 +418,22 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
 
-// CLOUDINARY CONFIGURATION
+/* CLOUDINARY CONFIGURATION */
 
 const CLOUDINARY_CLOUD_NAME="fpcojpnv";
 const CLOUDINARY_UPLOAD_PRESET="earnsave_proofs";
 
-// PAGE ELEMENTS
+/* PLAN REWARDS */
+
+const TASK_REWARDS={
+spark:200,
+base:300,
+voltage:400,
+titan:900,
+supreme:1000
+};
+
+/* PAGE ELEMENTS */
 
 const taskId=new URLSearchParams(window.location.search).get("id");
 
@@ -383,6 +441,7 @@ const taskTitle=document.getElementById("taskTitle");
 const taskDescription=document.getElementById("taskDescription");
 const taskReward=document.getElementById("taskReward");
 const taskBadge=document.getElementById("taskBadge");
+const rewardNote=document.getElementById("rewardNote");
 
 const startTaskBtn=document.getElementById("startTaskBtn");
 const proofFile=document.getElementById("proofFile");
@@ -390,15 +449,16 @@ const imagePreview=document.getElementById("imagePreview");
 const submitProofBtn=document.getElementById("submitProofBtn");
 const statusBox=document.getElementById("statusBox");
 
-// VARIABLES
+/* VARIABLES */
 
 let currentUser=null;
+let currentUserData=null;
 let currentTask=null;
 let selectedFile=null;
 let alreadySubmitted=false;
 let submitting=false;
 
-// HELPER FUNCTIONS
+/* HELPERS */
 
 function formatNaira(value){
 const amount=Number(value);
@@ -408,6 +468,22 @@ if(!Number.isFinite(amount))return "₦0";
 return "₦"+amount.toLocaleString("en-NG",{
 maximumFractionDigits:2
 });
+}
+
+function getUserPlanReward(userData){
+const plan=String(
+userData.plan||
+userData.planName||
+userData.activePlan||
+""
+).trim().toLowerCase();
+
+return TASK_REWARDS[plan]||0;
+}
+
+function isUserActivated(userData){
+return String(userData.activationStatus||"")
+.trim().toLowerCase()==="active";
 }
 
 function showStatus(message,type){
@@ -431,7 +507,7 @@ proofFile.disabled=true;
 submitProofBtn.disabled=true;
 }
 
-// LOAD TASK
+/* LOAD TASK */
 
 async function loadTask(){
 
@@ -466,13 +542,11 @@ taskTitle.textContent=data.title||"Untitled Task";
 taskDescription.textContent=
 data.description||"Follow the instructions to complete this task.";
 
-taskReward.textContent=formatNaira(data.reward);
 taskBadge.textContent="⚡ ACTIVE TASK";
 
 const link=String(data.link||"").trim();
 
 try{
-
 const parsedLink=new URL(link);
 
 if(parsedLink.protocol==="https:"||parsedLink.protocol==="http:"){
@@ -500,7 +574,60 @@ error.code==="permission-denied"
 
 }
 
-// LOCK PROOF SUBMISSION
+/* LOAD USER PROFILE AND REWARD */
+
+async function loadUserPlan(){
+
+const userRef=db.collection("users").doc(currentUser.uid);
+const userDoc=await userRef.get();
+
+if(!userDoc.exists){
+throw Error("Your EarnSave profile could not be found.");
+}
+
+currentUserData=userDoc.data();
+
+if(!isUserActivated(currentUserData)){
+taskReward.textContent="₦0";
+rewardNote.textContent="Your account does not have an active plan. Activate a plan to access paid tasks.";
+proofFile.disabled=true;
+submitProofBtn.disabled=true;
+startTaskBtn.style.display="none";
+
+showStatus(
+"Your account is not activated. Please activate a plan before completing paid tasks.",
+"error"
+);
+
+return false;
+}
+
+const reward=getUserPlanReward(currentUserData);
+
+if(!reward){
+taskReward.textContent="—";
+rewardNote.textContent="We could not identify your active plan. Please contact EarnSave support.";
+
+proofFile.disabled=true;
+submitProofBtn.disabled=true;
+
+showStatus(
+"Your active plan could not be identified. Please contact support.",
+"error"
+);
+
+return false;
+}
+
+taskReward.textContent=formatNaira(reward);
+
+rewardNote.textContent=
+"Your active "+String(currentUserData.plan||currentUserData.planName||currentUserData.activePlan)+" plan earns "+formatNaira(reward)+" for this regular task after admin approval.";
+
+return true;
+}
+
+/* LOCK PROOF SUBMISSION */
 
 function setProofLocked(locked,message){
 
@@ -516,7 +643,7 @@ showStatus(message,"pending");
 
 }
 
-// CHECK EXISTING SUBMISSIONS
+/* CHECK EXISTING SUBMISSIONS */
 
 async function checkExistingSubmission(){
 
@@ -561,8 +688,6 @@ startTaskBtn.style.display="none";
 
 }else{
 
-// Rejected submissions do not permanently lock the task.
-
 alreadySubmitted=false;
 proofFile.disabled=false;
 submitProofBtn.disabled=!selectedFile;
@@ -594,7 +719,7 @@ submitProofBtn.disabled=true;
 
 }
 
-// SELECT IMAGE AND PREVIEW
+/* SELECT IMAGE AND PREVIEW */
 
 proofFile.addEventListener("change",()=>{
 
@@ -648,7 +773,7 @@ submitProofBtn.disabled=false;
 
 });
 
-// UPLOAD IMAGE TO CLOUDINARY
+/* UPLOAD IMAGE TO CLOUDINARY */
 
 async function uploadProofToCloudinary(file){
 
@@ -688,7 +813,7 @@ publicId:result.public_id||""
 
 }
 
-// SUBMIT PROOF
+/* SUBMIT PROOF */
 
 submitProofBtn.addEventListener("click",async()=>{
 
@@ -701,6 +826,16 @@ return;
 
 if(!currentTask){
 showStatus("The task has not loaded yet.","error");
+return;
+}
+
+if(!currentUserData||!isUserActivated(currentUserData)){
+showStatus("You need an active plan to submit proof.","error");
+return;
+}
+
+if(!getUserPlanReward(currentUserData)){
+showStatus("Your active plan could not be identified.","error");
 return;
 }
 
@@ -722,13 +857,27 @@ submitProofBtn.textContent="Uploading proof...";
 
 try{
 
-// Upload screenshot to Cloudinary
+/* Recheck activation and plan before upload */
+
+const userDoc=await db.collection("users").doc(currentUser.uid).get();
+
+if(!userDoc.exists){
+throw Error("Your EarnSave profile could not be found.");
+}
+
+currentUserData=userDoc.data();
+
+if(!isUserActivated(currentUserData)||!getUserPlanReward(currentUserData)){
+throw Error("Your active plan could not be verified. Please refresh the page.");
+}
+
+/* Upload screenshot */
 
 const uploaded=await uploadProofToCloudinary(selectedFile);
 
 submitProofBtn.textContent="Saving submission...";
 
-// Create Firestore submission
+/* Create submission without a client reward */
 
 const submission={
 
@@ -739,8 +888,6 @@ userEmail:currentUser.email||"",
 taskId:currentTask.id,
 
 taskTitle:String(currentTask.title||"Untitled Task"),
-
-reward:Number(currentTask.reward)||0,
 
 proofType:"image",
 
@@ -755,8 +902,8 @@ firebase.firestore.FieldValue.serverTimestamp()
 
 };
 
-// No wallet is credited here.
-// Admin approval controls the reward.
+/* No reward is accepted from the browser.
+   The admin calculates the reward from the user's plan. */
 
 await db.collection("submissions").add(submission);
 
@@ -796,7 +943,7 @@ submitting=false;
 
 });
 
-// AUTHENTICATION AND PAGE STARTUP
+/* AUTHENTICATION AND PAGE STARTUP */
 
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
 
@@ -811,10 +958,30 @@ return;
 
 currentUser=user;
 
+try{
+
 await loadTask();
 
-if(currentTask){
+if(!currentTask)return;
+
+const activated=await loadUserPlan();
+
+if(!activated)return;
+
 await checkExistingSubmission();
+
+}catch(error){
+
+console.error("Page startup error:",error);
+
+showStatus(
+error.message||"Unable to load your account details.",
+"error"
+);
+
+proofFile.disabled=true;
+submitProofBtn.disabled=true;
+
 }
 
 });
@@ -831,5 +998,7 @@ setTaskUnavailable(
 
 });
 
-</script></body>
+</script>
+
+</body>
 </html>
