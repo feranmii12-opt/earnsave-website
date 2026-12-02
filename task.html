@@ -325,7 +325,7 @@ margin-bottom:5px
 
 <section class="reward-card">
 <div class="reward-label">YOUR TASK REWARD</div>
-<div class="reward-amount" id="taskReward">₦—</div>
+<div class="reward-amount" id="taskReward">Calculating...</div>
 <div class="reward-note" id="rewardNote">
 Your reward is determined by your active EarnSave plan.
 Rewards are credited only after admin approval.
@@ -401,7 +401,7 @@ Your submitted proof is subject to admin review.
 <script>
 "use strict";
 
-/* FIREBASE CONFIGURATION */
+/* FIREBASE */
 
 const firebaseConfig = {
 apiKey:"AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
@@ -413,12 +413,14 @@ appId:"1:2806298963:web:f5f6fe584d51c7280be4aa",
 measurementId:"G-3C742ZNKHB"
 };
 
+if(!firebase.apps.length){
 firebase.initializeApp(firebaseConfig);
+}
 
 const auth=firebase.auth();
 const db=firebase.firestore();
 
-/* CLOUDINARY CONFIGURATION */
+/* CLOUDINARY */
 
 const CLOUDINARY_CLOUD_NAME="fpcojpnv";
 const CLOUDINARY_UPLOAD_PRESET="earnsave_proofs";
@@ -433,23 +435,22 @@ titan:900,
 supreme:1000
 };
 
-/* PAGE ELEMENTS */
+/* ELEMENTS */
 
-const taskId=new URLSearchParams(window.location.search).get("id");
+const taskId=new URLSearchParams(location.search).get("id");
 
 const taskTitle=document.getElementById("taskTitle");
 const taskDescription=document.getElementById("taskDescription");
 const taskReward=document.getElementById("taskReward");
 const taskBadge=document.getElementById("taskBadge");
 const rewardNote=document.getElementById("rewardNote");
-
 const startTaskBtn=document.getElementById("startTaskBtn");
 const proofFile=document.getElementById("proofFile");
 const imagePreview=document.getElementById("imagePreview");
 const submitProofBtn=document.getElementById("submitProofBtn");
 const statusBox=document.getElementById("statusBox");
 
-/* VARIABLES */
+/* STATE */
 
 let currentUser=null;
 let currentUserData=null;
@@ -457,46 +458,107 @@ let currentTask=null;
 let selectedFile=null;
 let alreadySubmitted=false;
 let submitting=false;
+let currentReward=0;
 
 /* HELPERS */
 
 function formatNaira(value){
-const amount=Number(value);
+return "₦"+Number(value).toLocaleString("en-NG");
+}
 
-if(!Number.isFinite(amount))return "₦0";
+function normalizePlan(value){
 
-return "₦"+amount.toLocaleString("en-NG",{
-maximumFractionDigits:2
-});
+if(value && typeof value==="object"){
+value=
+value.name ||
+value.planName ||
+value.title ||
+value.id ||
+value.value ||
+"";
+}
+
+return String(value||"")
+.trim()
+.toLowerCase()
+.replace(/[_-]/g," ")
+.replace(/\s+plan$/i,"")
+.replace(/\s+/g,"")
+.replace(/[^a-z]/g,"");
+}
+
+/*
+  IMPORTANT FIX:
+  Your dashboard may store the plan in selectedPlan.
+  This function checks that field as well as other
+  possible plan fields.
+*/
+
+function getUserPlan(userData){
+
+if(!userData)return "";
+
+const possiblePlans=[
+userData.selectedPlan,
+userData.plan,
+userData.planName,
+userData.activePlan,
+userData.subscriptionPlan,
+userData.package,
+userData.currentPlan,
+userData.membershipPlan,
+userData.packageName,
+userData.planId
+];
+
+for(const value of possiblePlans){
+
+const normalized=normalizePlan(value);
+
+if(TASK_REWARDS[normalized]){
+return normalized;
+}
+
+}
+
+return "";
 }
 
 function getUserPlanReward(userData){
-const plan=String(
-userData.plan||
-userData.planName||
-userData.activePlan||
-""
-).trim().toLowerCase();
+
+const plan=getUserPlan(userData);
 
 return TASK_REWARDS[plan]||0;
 }
 
 function isUserActivated(userData){
-return String(userData.activationStatus||"")
-.trim().toLowerCase()==="active";
+
+const status=String(
+userData?.activationStatus ||
+userData?.status ||
+""
+).trim().toLowerCase();
+
+return status==="active";
+
 }
 
 function showStatus(message,type){
+
 statusBox.className="status-box status-"+type;
 statusBox.textContent=message;
+
 }
 
 function clearStatus(){
+
 statusBox.className="status-box";
 statusBox.textContent="";
+
 }
 
 function setTaskUnavailable(message){
+
 taskTitle.textContent="Task unavailable";
 taskDescription.textContent=message;
 taskReward.textContent="—";
@@ -505,6 +567,85 @@ taskBadge.textContent="TASK UNAVAILABLE";
 startTaskBtn.style.display="none";
 proofFile.disabled=true;
 submitProofBtn.disabled=true;
+
+}
+
+/* LOAD USER PROFILE AND REWARD */
+
+async function loadUserPlan(){
+
+const userDoc=await db
+.collection("users")
+.doc(currentUser.uid)
+.get();
+
+if(!userDoc.exists){
+
+throw new Error("Your EarnSave user profile was not found.");
+
+}
+
+currentUserData=userDoc.data();
+
+if(!isUserActivated(currentUserData)){
+
+currentReward=0;
+taskReward.textContent="₦0";
+
+rewardNote.textContent=
+"Your account does not have an active plan. Activate a plan to access paid tasks.";
+
+proofFile.disabled=true;
+submitProofBtn.disabled=true;
+startTaskBtn.style.display="none";
+
+showStatus(
+"Your account is not activated. Please activate a plan before completing paid tasks.",
+"error"
+);
+
+return false;
+
+}
+
+const plan=getUserPlan(currentUserData);
+
+if(!plan){
+
+currentReward=0;
+taskReward.textContent="—";
+
+rewardNote.textContent=
+"We could not identify your active plan. Please check your account plan details.";
+
+proofFile.disabled=true;
+submitProofBtn.disabled=true;
+startTaskBtn.style.display="none";
+
+showStatus(
+"Your plan name was not recognised. Please contact EarnSave support.",
+"error"
+);
+
+console.error("Unrecognised plan fields:",currentUserData);
+
+return false;
+
+}
+
+currentReward=TASK_REWARDS[plan];
+
+taskReward.textContent=formatNaira(currentReward);
+
+rewardNote.textContent=
+"Your "+plan.charAt(0).toUpperCase()+plan.slice(1)+
+" plan earns "+formatNaira(currentReward)+
+" for each approved regular task.";
+
+proofFile.disabled=false;
+
+return true;
+
 }
 
 /* LOAD TASK */
@@ -512,24 +653,42 @@ submitProofBtn.disabled=true;
 async function loadTask(){
 
 if(!taskId){
-setTaskUnavailable("No task was selected. Please return to the Tasks page and choose a task.");
-return;
+
+setTaskUnavailable(
+"No task was selected. Please return to the Tasks page and choose a task."
+);
+
+return false;
+
 }
 
 try{
 
-const doc=await db.collection("tasks").doc(taskId).get();
+const doc=await db
+.collection("tasks")
+.doc(taskId)
+.get();
 
 if(!doc.exists){
-setTaskUnavailable("This task could not be found. Please choose another task.");
-return;
+
+setTaskUnavailable(
+"This task could not be found. Please choose another task."
+);
+
+return false;
+
 }
 
 const data=doc.data();
 
-if(String(data.status||"").toLowerCase()!=="active"){
-setTaskUnavailable("This task is not currently active. Please choose another task.");
-return;
+if(String(data.status||"").trim().toLowerCase()!=="active"){
+
+setTaskUnavailable(
+"This task is not currently active."
+);
+
+return false;
+
 }
 
 currentTask={
@@ -544,21 +703,32 @@ data.description||"Follow the instructions to complete this task.";
 
 taskBadge.textContent="⚡ ACTIVE TASK";
 
-const link=String(data.link||"").trim();
+const link=String(
+data.link||data.url||data.taskLink||""
+).trim();
 
 try{
+
 const parsedLink=new URL(link);
 
 if(parsedLink.protocol==="https:"||parsedLink.protocol==="http:"){
+
 startTaskBtn.href=parsedLink.href;
 startTaskBtn.style.display="block";
+
 }else{
+
 startTaskBtn.style.display="none";
+
 }
 
 }catch(error){
+
 startTaskBtn.style.display="none";
+
 }
+
+return true;
 
 }catch(error){
 
@@ -566,79 +736,12 @@ console.error("Task loading error:",error);
 
 setTaskUnavailable(
 error.code==="permission-denied"
-?"Firebase denied access to this task. Your Firestore rules may need checking."
-:"Unable to load this task. Check your connection and try again."
-);
-
-}
-
-}
-
-/* LOAD USER PROFILE AND REWARD */
-
-async function loadUserPlan(){
-
-const userRef=db.collection("users").doc(currentUser.uid);
-const userDoc=await userRef.get();
-
-if(!userDoc.exists){
-throw Error("Your EarnSave profile could not be found.");
-}
-
-currentUserData=userDoc.data();
-
-if(!isUserActivated(currentUserData)){
-taskReward.textContent="₦0";
-rewardNote.textContent="Your account does not have an active plan. Activate a plan to access paid tasks.";
-proofFile.disabled=true;
-submitProofBtn.disabled=true;
-startTaskBtn.style.display="none";
-
-showStatus(
-"Your account is not activated. Please activate a plan before completing paid tasks.",
-"error"
+?"Firebase denied access to this task. Check your Firestore rules."
+:"Unable to load this task. Check your internet connection."
 );
 
 return false;
-}
 
-const reward=getUserPlanReward(currentUserData);
-
-if(!reward){
-taskReward.textContent="—";
-rewardNote.textContent="We could not identify your active plan. Please contact EarnSave support.";
-
-proofFile.disabled=true;
-submitProofBtn.disabled=true;
-
-showStatus(
-"Your active plan could not be identified. Please contact support.",
-"error"
-);
-
-return false;
-}
-
-taskReward.textContent=formatNaira(reward);
-
-rewardNote.textContent=
-"Your active "+String(currentUserData.plan||currentUserData.planName||currentUserData.activePlan)+" plan earns "+formatNaira(reward)+" for this regular task after admin approval.";
-
-return true;
-}
-
-/* LOCK PROOF SUBMISSION */
-
-function setProofLocked(locked,message){
-
-alreadySubmitted=locked;
-
-proofFile.disabled=locked;
-
-submitProofBtn.disabled=locked||!selectedFile;
-
-if(locked){
-showStatus(message,"pending");
 }
 
 }
@@ -656,23 +759,23 @@ const snapshot=await db
 .where("userId","==",currentUser.uid)
 .get();
 
-const matchingDocs=snapshot.docs.filter(doc=>{
-return doc.data().taskId===currentTask.id;
-});
+const matchingDocs=snapshot.docs.filter(doc=>
+doc.data().taskId===currentTask.id
+);
 
-const hasApproved=matchingDocs.some(doc=>{
-return doc.data().status==="approved";
-});
+const hasApproved=matchingDocs.some(doc=>
+String(doc.data().status||"").toLowerCase()==="approved"
+);
 
-const hasPending=matchingDocs.some(doc=>{
-return doc.data().status==="pending";
-});
+const hasPending=matchingDocs.some(doc=>
+String(doc.data().status||"").toLowerCase()==="pending"
+);
 
 if(hasApproved){
 
 setProofLocked(
 true,
-"Your proof for this task has already been approved. This task is completed."
+"Your proof has already been approved. This task is completed."
 );
 
 startTaskBtn.style.display="none";
@@ -692,10 +795,10 @@ alreadySubmitted=false;
 proofFile.disabled=false;
 submitProofBtn.disabled=!selectedFile;
 
-if(matchingDocs.length>0){
+if(matchingDocs.length){
 
 showStatus(
-"Your previous proof was rejected. You can complete the task and submit new proof.",
+"Your previous proof was rejected. You can submit new proof.",
 "info"
 );
 
@@ -719,13 +822,31 @@ submitProofBtn.disabled=true;
 
 }
 
-/* SELECT IMAGE AND PREVIEW */
+/* LOCK SUBMISSION */
+
+function setProofLocked(locked,message){
+
+alreadySubmitted=locked;
+
+proofFile.disabled=locked;
+
+submitProofBtn.disabled=locked||!selectedFile;
+
+if(locked){
+
+showStatus(message,"pending");
+
+}
+
+}
+
+/* IMAGE SELECTION */
 
 proofFile.addEventListener("change",()=>{
 
 clearStatus();
 
-const file=proofFile.files&&proofFile.files[0];
+const file=proofFile.files?.[0];
 
 selectedFile=null;
 
@@ -744,7 +865,10 @@ const allowedTypes=[
 
 if(!allowedTypes.includes(file.type)){
 
-showStatus("Please select a JPG, PNG, or WebP image.","error");
+showStatus(
+"Please select a JPG, PNG, or WebP image.",
+"error"
+);
 
 proofFile.value="";
 return;
@@ -753,7 +877,10 @@ return;
 
 if(file.size>5*1024*1024){
 
-showStatus("Your image is too large. Please select an image smaller than 5 MB.","error");
+showStatus(
+"Your image is too large. Please select an image smaller than 5 MB.",
+"error"
+);
 
 proofFile.value="";
 return;
@@ -762,18 +889,18 @@ return;
 
 selectedFile=file;
 
-const previewUrl=URL.createObjectURL(file);
-
-imagePreview.src=previewUrl;
+imagePreview.src=URL.createObjectURL(file);
 imagePreview.style.display="block";
 
-if(!alreadySubmitted&&!submitting){
+if(!alreadySubmitted&&!submitting&&currentReward>0){
+
 submitProofBtn.disabled=false;
+
 }
 
 });
 
-/* UPLOAD IMAGE TO CLOUDINARY */
+/* CLOUDINARY UPLOAD */
 
 async function uploadProofToCloudinary(file){
 
@@ -796,12 +923,10 @@ const result=await response.json();
 
 if(!response.ok||!result.secure_url){
 
-console.error("Cloudinary upload error:",result);
+console.error("Cloudinary error:",result);
 
 throw new Error(
-result.error&&result.error.message
-?result.error.message
-:"Image upload failed. Check your Cloudinary settings."
+result.error?.message||"Image upload failed."
 );
 
 }
@@ -820,33 +945,49 @@ submitProofBtn.addEventListener("click",async()=>{
 if(submitting)return;
 
 if(!currentUser){
-window.location.href="login.html";
+
+location.href="login.html";
 return;
+
 }
 
 if(!currentTask){
+
 showStatus("The task has not loaded yet.","error");
 return;
+
 }
 
 if(!currentUserData||!isUserActivated(currentUserData)){
+
 showStatus("You need an active plan to submit proof.","error");
 return;
+
 }
 
-if(!getUserPlanReward(currentUserData)){
-showStatus("Your active plan could not be identified.","error");
+if(!currentReward){
+
+showStatus("Your plan reward could not be verified.","error");
 return;
+
 }
 
 if(alreadySubmitted){
-showStatus("A submission already exists for this task. Please check its status.","pending");
+
+showStatus(
+"A submission already exists for this task.",
+"pending"
+);
+
 return;
+
 }
 
 if(!selectedFile){
+
 showStatus("Please choose a screenshot first.","error");
 return;
+
 }
 
 submitting=true;
@@ -857,27 +998,42 @@ submitProofBtn.textContent="Uploading proof...";
 
 try{
 
-/* Recheck activation and plan before upload */
+/* VERIFY PROFILE AGAIN */
 
-const userDoc=await db.collection("users").doc(currentUser.uid).get();
+const userDoc=await db
+.collection("users")
+.doc(currentUser.uid)
+.get();
 
 if(!userDoc.exists){
-throw Error("Your EarnSave profile could not be found.");
+
+throw new Error("Your account profile could not be found.");
+
 }
 
 currentUserData=userDoc.data();
 
-if(!isUserActivated(currentUserData)||!getUserPlanReward(currentUserData)){
-throw Error("Your active plan could not be verified. Please refresh the page.");
+if(!isUserActivated(currentUserData)){
+
+throw new Error("Your active plan could not be verified.");
+
 }
 
-/* Upload screenshot */
+const verifiedReward=getUserPlanReward(currentUserData);
+
+if(!verifiedReward){
+
+throw new Error("Your active plan could not be identified.");
+
+}
+
+/* UPLOAD IMAGE */
 
 const uploaded=await uploadProofToCloudinary(selectedFile);
 
 submitProofBtn.textContent="Saving submission...";
 
-/* Create submission without a client reward */
+/* CREATE SUBMISSION */
 
 const submission={
 
@@ -902,9 +1058,6 @@ firebase.firestore.FieldValue.serverTimestamp()
 
 };
 
-/* No reward is accepted from the browser.
-   The admin calculates the reward from the user's plan. */
-
 await db.collection("submissions").add(submission);
 
 selectedFile=null;
@@ -915,7 +1068,7 @@ imagePreview.removeAttribute("src");
 
 setProofLocked(
 true,
-"Proof submitted successfully! Your submission is pending admin review."
+"Proof submitted successfully! Your proof is waiting for admin approval."
 );
 
 submitProofBtn.textContent="✓ Proof Submitted";
@@ -924,12 +1077,12 @@ submitProofBtn.textContent="✓ Proof Submitted";
 
 console.error("Proof submission error:",error);
 
-const message=
+showStatus(
 error.code==="permission-denied"
-?"Firebase denied the submission. Your Firestore rules may need checking."
-:error.message||"Something went wrong. Please try again.";
-
-showStatus(message,"error");
+?"Firebase denied the submission. Please check your Firestore rules."
+:error.message||"Something went wrong. Please try again.",
+"error"
+);
 
 proofFile.disabled=false;
 submitProofBtn.disabled=!selectedFile;
@@ -943,7 +1096,7 @@ submitting=false;
 
 });
 
-/* AUTHENTICATION AND PAGE STARTUP */
+/* AUTHENTICATION AND STARTUP */
 
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
 
@@ -952,19 +1105,21 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
 auth.onAuthStateChanged(async user=>{
 
 if(!user){
-window.location.replace("login.html");
+
+location.replace("login.html");
 return;
+
 }
 
 currentUser=user;
 
 try{
 
-await loadTask();
-
-if(!currentTask)return;
-
 const activated=await loadUserPlan();
+
+const taskLoaded=await loadTask();
+
+if(!taskLoaded)return;
 
 if(!activated)return;
 
@@ -990,10 +1145,10 @@ submitProofBtn.disabled=true;
 
 .catch(error=>{
 
-console.error("Authentication setup error:",error);
+console.error("Authentication error:",error);
 
 setTaskUnavailable(
-"We could not verify your login. Please return to the login page and try again."
+"Unable to verify your login. Please return to the login page."
 );
 
 });
