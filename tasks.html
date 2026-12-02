@@ -73,6 +73,7 @@ header {
   max-width:110px;
   overflow:hidden;
   text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
 .container {
@@ -257,6 +258,7 @@ input:focus {
   color:var(--warning);
   font-size:12px;
   margin:0 0 10px;
+  line-height:1.5;
 }
 
 .empty-message {
@@ -414,6 +416,7 @@ input:focus {
   >
 
   <div id="taskError" class="empty-message hidden"></div>
+
   <div class="task-grid" id="taskList">
     <div class="empty-message">Loading tasks...</div>
   </div>
@@ -451,7 +454,6 @@ input:focus {
   </a>
 </nav>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -481,7 +483,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 /* =========================================
-   PLAN SETTINGS
+   PLAN REWARDS
 ========================================= */
 
 const plans = {
@@ -527,17 +529,13 @@ const plans = {
 
 let currentUser = null;
 let userProfile = null;
+let currentPlan = null;
 let isActive = false;
 
 let allTasks = [];
 let allSponsoredPosts = [];
 
-/*
-  Map format:
-  taskId => "approved", "pending", or "rejected"
-*/
 let taskSubmissionStatus = new Map();
-
 let taskLoadingFailed = false;
 
 /* =========================================
@@ -571,6 +569,23 @@ function hideMessage(element) {
   element.classList.add("hidden");
 }
 
+function getPlanKey(profile) {
+  return safeText(
+    profile.plan ||
+    profile.planName ||
+    profile.activePlan ||
+    profile.selectedPlan ||
+    ""
+  ).trim().toLowerCase();
+}
+
+function isUserActive(profile) {
+  return safeText(
+    profile.activationStatus,
+    ""
+  ).trim().toLowerCase() === "active";
+}
+
 /* =========================================
    LOAD USER PROFILE
 ========================================= */
@@ -578,8 +593,10 @@ function hideMessage(element) {
 async function loadProfile(user) {
   currentUser = user;
 
-  const profileRef = db.collection("users").doc(user.uid);
-  const profileSnap = await profileRef.get();
+  const profileSnap = await db
+    .collection("users")
+    .doc(user.uid)
+    .get();
 
   if (!profileSnap.exists) {
     throw new Error("Your user profile was not found.");
@@ -602,17 +619,16 @@ async function loadProfile(user) {
   document.getElementById("balance").textContent =
     money(userProfile.balance);
 
-  const planKey = safeText(
-    userProfile.plan,
-    ""
-  ).toLowerCase();
+  const planKey = getPlanKey(userProfile);
 
-  const plan = plans[planKey];
+  currentPlan = plans[planKey] || null;
 
   document.getElementById("planName").textContent =
-    plan ? plan.name : (userProfile.plan || "No Active Plan");
+    currentPlan
+      ? currentPlan.name
+      : (userProfile.plan || userProfile.planName || "No Active Plan");
 
-  isActive = userProfile.activationStatus === "active";
+  isActive = isUserActive(userProfile);
 
   document.getElementById("planStatus").textContent =
     isActive ? "Active ✓" : "Inactive";
@@ -626,10 +642,10 @@ async function loadProfile(user) {
   );
 
   document.getElementById("regularReward").textContent =
-    money(plan ? plan.regular : 0);
+    money(currentPlan ? currentPlan.regular : 0);
 
   document.getElementById("sponsoredReward").textContent =
-    money(plan ? plan.sponsored : 0);
+    money(currentPlan ? currentPlan.sponsored : 0);
 }
 
 /* =========================================
@@ -643,20 +659,11 @@ function buildSubmissionStatus(submissionDocs) {
     const submission = doc.data();
 
     const taskId = safeText(submission.taskId).trim();
-    const status = safeText(submission.status).toLowerCase();
+    const status = safeText(submission.status).trim().toLowerCase();
 
     if (!taskId) return;
 
     const previousStatus = statusMap.get(taskId);
-
-    /*
-      Priority:
-      Approved > Pending > Rejected
-
-      Approved tasks stay hidden.
-      Pending tasks stay locked.
-      Rejected-only tasks become available again.
-    */
 
     if (status === "approved") {
       statusMap.set(taskId, "approved");
@@ -681,7 +688,7 @@ function buildSubmissionStatus(submissionDocs) {
 }
 
 /* =========================================
-   LOAD TASKS AND USER SUBMISSIONS
+   LOAD TASKS
 ========================================= */
 
 async function loadTasks() {
@@ -695,84 +702,114 @@ async function loadTasks() {
 
   taskLoadingFailed = false;
 
+  if (!currentUser) {
+    taskList.innerHTML = "";
+    showMessage(taskError, "Please log in to view tasks.");
+    taskLoadingFailed = true;
+    return;
+  }
+
+  /*
+    Load tasks separately from submissions.
+
+    This prevents a failed submissions query from
+    automatically hiding all active tasks.
+  */
+
   try {
-    if (!currentUser) {
-      throw new Error("Please log in to view tasks.");
-    }
-
-    /*
-      Load active tasks and this user's submissions
-      together. Never load all users' submissions.
-    */
-
-    const results = await Promise.all([
-      db.collection("tasks")
-        .where("status", "==", "active")
-        .get(),
-
-      db.collection("submissions")
-        .where("userId", "==", currentUser.uid)
-        .get()
-    ]);
-
-    const taskSnapshot = results[0];
-    const submissionSnapshot = results[1];
-
-    taskSubmissionStatus =
-      buildSubmissionStatus(submissionSnapshot.docs);
+    const taskSnapshot = await db
+      .collection("tasks")
+      .where("status", "==", "active")
+      .get();
 
     allTasks = [];
 
     taskSnapshot.forEach(doc => {
       allTasks.push({
-        id:doc.id,
+        id: doc.id,
         ...doc.data()
       });
     });
 
-    /*
-      Count completed and pending tasks for this user.
-    */
-
-    let completed = 0;
-    let pending = 0;
-
-    taskSubmissionStatus.forEach(status => {
-      if (status === "approved") completed++;
-      if (status === "pending") pending++;
-    });
-
-    document.getElementById("completedCount").textContent =
-      completed;
-
-    document.getElementById("pendingCount").textContent =
-      pending;
-
-    renderTasks();
-
   } catch (error) {
-    console.error("Task loading error:", error);
+    console.error("Active tasks query error:", error);
 
-    taskLoadingFailed = true;
     allTasks = [];
+    taskLoadingFailed = true;
 
     taskList.innerHTML = "";
 
     let message =
       "Unable to load tasks. Please refresh and try again.";
 
-    if (
-      error.code === "permission-denied" ||
-      error.code === "firestore/permission-denied"
-    ) {
+    if (error.code === "permission-denied") {
       message =
-        "Permission denied. Your Firestore rules must allow signed-in users to read their own submissions and active tasks.";
+        "Your Firestore rules do not allow reading active tasks.";
     }
 
     showMessage(taskError, message);
 
     document.getElementById("taskCount").textContent = "0 tasks";
+
+    return;
   }
+
+  /*
+    Load only this user's submissions.
+  */
+
+  try {
+    const submissionSnapshot = await db
+      .collection("submissions")
+      .where("userId", "==", currentUser.uid)
+      .get();
+
+    taskSubmissionStatus =
+      buildSubmissionStatus(submissionSnapshot.docs);
+
+  } catch (error) {
+    console.error("Submission status query error:", error);
+
+    taskSubmissionStatus = new Map();
+
+    showMessage(
+      taskError,
+      "Tasks loaded, but your submission status could not be checked. Please check your Firestore submission rules."
+    );
+  }
+
+  let completed = 0;
+  let pending = 0;
+
+  taskSubmissionStatus.forEach(status => {
+    if (status === "approved") completed++;
+    if (status === "pending") pending++;
+  });
+
+  document.getElementById("completedCount").textContent =
+    completed;
+
+  document.getElementById("pendingCount").textContent =
+    pending;
+
+  renderTasks();
+}
+
+/* =========================================
+   GET TASK REWARD
+========================================= */
+
+function getTaskReward(task) {
+  /*
+    The reward comes from the user's active plan.
+    Do not trust the reward stored on a task document.
+  */
+
+  if (!isActive || !currentPlan) {
+    return 0;
+  }
+
+  return currentPlan.regular;
 }
 
 /* =========================================
@@ -781,6 +818,7 @@ async function loadTasks() {
 
 function renderTasks() {
   const taskList = document.getElementById("taskList");
+
   const searchValue = document
     .getElementById("taskSearch")
     .value
@@ -790,11 +828,6 @@ function renderTasks() {
   taskList.innerHTML = "";
 
   if (taskLoadingFailed) return;
-
-  /*
-    Approved tasks are completely removed
-    from this user's visible task list.
-  */
 
   const visibleTasks = allTasks.filter(task => {
     const status = taskSubmissionStatus.get(task.id);
@@ -853,6 +886,7 @@ function createTaskCard(task) {
 
   const description = document.createElement("p");
   description.className = "task-description";
+
   description.textContent = safeText(
     task.description,
     "Complete this task and submit your proof."
@@ -863,7 +897,9 @@ function createTaskCard(task) {
 
   const reward = document.createElement("span");
   reward.className = "reward";
-  reward.textContent = money(task.reward);
+
+  reward.textContent =
+    "Reward: " + money(getTaskReward(task));
 
   const category = document.createElement("span");
   category.className = "small-label";
@@ -878,23 +914,27 @@ function createTaskCard(task) {
 
   const status = taskSubmissionStatus.get(task.id);
 
-  if (!isActive) {
+  if (!isActive || !currentPlan) {
     const button = document.createElement("button");
+
     button.className = "task-button pending";
     button.textContent = "Activate Plan to Start";
     button.disabled = true;
 
     card.appendChild(button);
+
     return card;
   }
 
   if (status === "pending") {
     const note = document.createElement("p");
+
     note.className = "status-note";
     note.textContent =
       "Your proof has been submitted. Please wait for admin review.";
 
     const button = document.createElement("button");
+
     button.className = "task-button pending";
     button.textContent = "Pending Approval";
     button.disabled = true;
@@ -907,6 +947,7 @@ function createTaskCard(task) {
 
   if (status === "rejected") {
     const note = document.createElement("p");
+
     note.className = "status-note";
     note.textContent =
       "Your previous proof was rejected. You can try again.";
@@ -918,6 +959,7 @@ function createTaskCard(task) {
 
   link.className = "task-button";
   link.href = "task.html?id=" + encodeURIComponent(task.id);
+
   link.textContent =
     status === "rejected" ? "Try Again" : "View Task";
 
@@ -942,7 +984,8 @@ async function loadSponsoredPosts() {
     '<div class="empty-message">Loading sponsored posts...</div>';
 
   try {
-    const snapshot = await db.collection("sponsoredPosts")
+    const snapshot = await db
+      .collection("sponsoredPosts")
       .where("status", "==", "active")
       .get();
 
@@ -950,7 +993,7 @@ async function loadSponsoredPosts() {
 
     snapshot.forEach(doc => {
       allSponsoredPosts.push({
-        id:doc.id,
+        id: doc.id,
         ...doc.data()
       });
     });
@@ -963,6 +1006,7 @@ async function loadSponsoredPosts() {
     sponsoredList.innerHTML = "";
 
     const message = document.createElement("div");
+
     message.className = "empty-message";
     message.textContent =
       "Unable to load sponsored posts right now.";
@@ -987,11 +1031,13 @@ function renderSponsoredPosts() {
 
   if (!allSponsoredPosts.length) {
     const message = document.createElement("div");
+
     message.className = "empty-message";
     message.textContent =
       "No sponsored posts available right now.";
 
     sponsoredList.appendChild(message);
+
     return;
   }
 
@@ -1000,20 +1046,25 @@ function renderSponsoredPosts() {
     card.className = "sponsored-card";
 
     const title = document.createElement("h3");
+
     title.textContent = safeText(
       post.title,
       "Sponsored Post"
     );
 
     const description = document.createElement("p");
+
     description.textContent = safeText(
       post.description,
       "View this sponsored post."
     );
 
     const reward = document.createElement("div");
+
     reward.className = "sponsored-reward";
-    reward.textContent = "Reward: " + money(post.reward);
+
+    reward.textContent =
+      "Reward: " + money(post.reward);
 
     card.appendChild(title);
     card.appendChild(description);
@@ -1035,8 +1086,10 @@ function renderSponsoredPosts() {
       link.textContent = "View Sponsored Post";
 
       card.appendChild(link);
+
     } else {
       const unavailable = document.createElement("p");
+
       unavailable.className = "status-note";
       unavailable.textContent =
         "Sponsored post link is not available.";
@@ -1052,7 +1105,8 @@ function renderSponsoredPosts() {
    SEARCH
 ========================================= */
 
-document.getElementById("taskSearch")
+document
+  .getElementById("taskSearch")
   .addEventListener("input", renderTasks);
 
 /* =========================================
