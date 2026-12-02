@@ -143,16 +143,12 @@ label{font-size:13px;color:#CBD5E1}
 <div class="card">
 <h2>Publish New Task</h2>
 <p class="small">Task rewards are automatically calculated from each user's active plan.</p>
-
 <label>Task Title</label>
 <input id="taskTitle" placeholder="Task title">
-
 <label>Description</label>
 <textarea id="taskDescription"></textarea>
-
 <label>Task Link</label>
 <input id="taskLink" type="url" placeholder="https://">
-
 <button onclick="publishTask()">Publish Task</button>
 
 <div class="small" style="margin-top:15px;line-height:1.8">
@@ -248,15 +244,15 @@ appId:"1:2806298963:web:f5f6fe584d51c7280be4aa",
 measurementId:"G-3C742ZNKHB"
 };
 
+if(!firebase.apps.length){
 firebase.initializeApp(firebaseConfig);
+}
 
 const auth=firebase.auth();
 const db=firebase.firestore();
 
 let currentAdmin=null;
 let confirmResolver=null;
-
-/* REGULAR TASK REWARDS */
 
 const TASK_REWARDS={
 spark:200,
@@ -266,15 +262,51 @@ titan:900,
 supreme:1000
 };
 
-function getPlanReward(userData){
-const plan=String(
-userData.plan||
-userData.planName||
-userData.activePlan||
-""
-).trim().toLowerCase();
+/* PLAN DETECTION - UPDATED */
 
+function normalizePlan(value){
+return String(value||"")
+.trim()
+.toLowerCase()
+.replace(/\s+plan$/i,"")
+.replace(/\s+/g,"")
+.replace(/[^a-z]/g,"");
+}
+
+function getUserPlan(userData){
+if(!userData)return "";
+
+const possiblePlans=[
+userData.plan,
+userData.planName,
+userData.activePlan,
+userData.selectedPlan,
+userData.subscriptionPlan,
+userData.package,
+userData.currentPlan,
+userData.planType,
+userData.membershipPlan
+];
+
+for(const value of possiblePlans){
+const plan=normalizePlan(value);
+
+if(Object.prototype.hasOwnProperty.call(TASK_REWARDS,plan)){
+return plan;
+}
+}
+
+return "";
+}
+
+function getPlanReward(userData){
+const plan=getUserPlan(userData);
 return TASK_REWARDS[plan]||0;
+}
+
+function isActivated(userData){
+return String(userData?.activationStatus||"")
+.trim().toLowerCase()==="active";
 }
 
 function money(value){
@@ -722,12 +754,7 @@ box.innerHTML="";
 snap.forEach(doc=>{
 const d=doc.data();
 
-const imageUrl=
-d.proofImageUrl||
-d.proofUrl||
-d.imageUrl||
-d.proof||
-"";
+const imageUrl=d.proofImageUrl||d.proofUrl||d.imageUrl||d.proof||"";
 
 let safeImageUrl="";
 
@@ -737,73 +764,40 @@ const parsed=new URL(imageUrl);
 if(parsed.protocol==="https:"||parsed.protocol==="http:"){
 safeImageUrl=parsed.href;
 }
-}catch(e){
-safeImageUrl="";
-}
+}catch(e){}
 
 const imageHTML=safeImageUrl?`
 <div style="margin-top:14px">
 <strong>Submitted Screenshot</strong>
-
-<a href="${escapeHTML(safeImageUrl)}"
-target="_blank"
-rel="noopener noreferrer">
-
-<img
-src="${escapeHTML(safeImageUrl)}"
+<a href="${escapeHTML(safeImageUrl)}" target="_blank" rel="noopener noreferrer">
+<img src="${escapeHTML(safeImageUrl)}"
 alt="Submitted task proof"
 loading="lazy"
 class="proof-image"
-onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
->
-
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
 <span style="display:none;color:#FBBF24;font-size:12px">
 Image could not be displayed. Use the link below.
 </span>
 </a>
-
-<a class="proof-image-link"
-href="${escapeHTML(safeImageUrl)}"
-target="_blank"
-rel="noopener noreferrer">
+<a class="proof-image-link" href="${escapeHTML(safeImageUrl)}" target="_blank" rel="noopener noreferrer">
 Open Full Screenshot ↗
 </a>
-</div>
-`:`<div style="background:#422006;padding:12px;border-radius:9px;margin-top:12px;color:#FBBF24;font-size:12px">
+</div>`:`<div style="background:#422006;padding:12px;border-radius:9px;margin-top:12px;color:#FBBF24;font-size:12px">
 Screenshot URL is missing from this submission.
 </div>`;
 
 box.innerHTML+=`
 <div class="item">
-
 <strong>Task Proof</strong>
-
-<p class="small">
-User: ${escapeHTML(getUserId(d)||"Unknown")}
-</p>
-
-<p class="small">
-Email: ${escapeHTML(d.userEmail||"Not supplied")}
-</p>
-
-<p class="small">
-Task: ${escapeHTML(d.taskTitle||d.taskId||"Not supplied")}
-</p>
-
+<p class="small">User: ${escapeHTML(getUserId(d)||"Unknown")}</p>
+<p class="small">Email: ${escapeHTML(d.userEmail||"Not supplied")}</p>
+<p class="small">Task: ${escapeHTML(d.taskTitle||d.taskId||"Not supplied")}</p>
 <p class="small">Reward: Calculated automatically from the user's active plan when approved.</p>
-
 ${imageHTML}
-
 <div class="item-actions">
-<button class="success" onclick="approveProof('${doc.id}')">
-Approve Proof
-</button>
-
-<button class="danger" onclick="rejectProof('${doc.id}')">
-Reject Proof
-</button>
+<button class="success" onclick="approveProof('${doc.id}')">Approve Proof</button>
+<button class="danger" onclick="rejectProof('${doc.id}')">Reject Proof</button>
 </div>
-
 </div>`;
 });
 
@@ -813,9 +807,10 @@ box.textContent="Could not load proof submissions: "+e.message;
 }
 }
 
-/* APPROVE PROOF - AUTOMATIC PLAN REWARD */
+/* APPROVE PROOF - FIXED PLAN DETECTION */
 
 async function approveProof(id){
+
 if(!await askConfirm(
 "Approve Task Proof",
 "Approve this proof? The reward will be calculated from the user's active plan."
@@ -824,11 +819,11 @@ if(!await askConfirm(
 const ref=db.collection("submissions").doc(id);
 let uid="";
 let creditedAmount=0;
+let creditedPlan="";
 
 try{
-await db.runTransaction(async tx=>{
 
-/* READ SUBMISSION */
+await db.runTransaction(async tx=>{
 
 const doc=await tx.get(ref);
 
@@ -848,8 +843,6 @@ if(!uid){
 throw Error("The proof has no valid user ID.");
 }
 
-/* READ USER */
-
 const userRef=db.collection("users").doc(uid);
 const user=await tx.get(userRef);
 
@@ -859,46 +852,34 @@ throw Error("User account not found.");
 
 const userData=user.data();
 
-/* VERIFY ACTIVE PLAN */
-
-const activationStatus=String(
-userData.activationStatus||""
-).trim().toLowerCase();
-
-if(activationStatus!=="active"){
+if(!isActivated(userData)){
 throw Error("This user does not have an active plan. No reward was credited.");
 }
 
-/* CALCULATE REWARD FROM ACTIVE PLAN */
-
+creditedPlan=getUserPlan(userData);
 creditedAmount=getPlanReward(userData);
 
 if(!creditedAmount){
 throw Error(
-"Unknown user plan. Check the plan field in this user's Firestore profile."
+"Unknown user plan. Checked plan, planName, activePlan, selectedPlan, subscriptionPlan, package, currentPlan, planType and membershipPlan."
 );
 }
-
-/* CREDIT TASK WALLET */
 
 tx.update(userRef,{
 balance:firebase.firestore.FieldValue.increment(creditedAmount)
 });
-
-/* MARK PROOF APPROVED */
 
 tx.update(ref,{
 status:"approved",
 reward:creditedAmount,
 creditedReward:creditedAmount,
 rewardCredited:true,
+approvedPlan:creditedPlan,
 approvedAt:timestamp(),
 approvedBy:currentAdmin.uid
 });
 
 });
-
-/* SEND NOTIFICATION AFTER SUCCESSFUL TRANSACTION */
 
 await sendNotification(
 uid,
@@ -906,7 +887,7 @@ uid,
 "Your task proof was approved. "+money(creditedAmount)+" has been credited to your task wallet."
 );
 
-notify("Proof approved! "+money(creditedAmount)+" credited.");
+notify("Proof approved! "+money(creditedAmount)+" credited for "+creditedPlan+" plan.");
 
 await loadProofs();
 await loadStats();
@@ -920,13 +901,16 @@ notify("Approval failed: "+e.message);
 /* REJECT PROOF */
 
 async function rejectProof(id){
+
 if(!await askConfirm("Reject Task Proof","Reject this task proof?","reject"))return;
 
 try{
+
 const ref=db.collection("submissions").doc(id);
 let uid="";
 
 await db.runTransaction(async tx=>{
+
 const doc=await tx.get(ref);
 
 if(!doc.exists||doc.data().status!=="pending"){
@@ -940,6 +924,7 @@ status:"rejected",
 rejectedAt:timestamp(),
 rejectedBy:currentAdmin.uid
 });
+
 });
 
 await sendNotification(
@@ -960,6 +945,7 @@ notify(e.message);
 /* WALLET DETECTION */
 
 function normalizeWalletType(data){
+
 const values=[
 data.walletType,data.wallet_type,data.wallet,data.walletName,
 data.wallet_name,data.walletSource,data.wallet_source,
@@ -968,6 +954,7 @@ data.balance_type,data.source
 ];
 
 for(const item of values){
+
 if(!item)continue;
 
 const value=String(item).trim().toLowerCase().replace(/[\s_-]+/g,"");
@@ -975,6 +962,7 @@ const value=String(item).trim().toLowerCase().replace(/[\s_-]+/g,"");
 if(["task","tasks","taskwallet","taskearnings","taskearning","balance","mainbalance"].includes(value))return "Task";
 
 if(["affiliate","affiliates","referral","referrals","affiliatewallet","affiliateearnings","referralearnings","referralwallet"].includes(value))return "Affiliate";
+
 }
 
 if(data.walletField==="balance"||data.wallet_field==="balance")return "Task";
@@ -1008,6 +996,7 @@ throw Error("Unknown wallet. Refund stopped for safety. Check the withdrawal wal
 /* WITHDRAWAL CARD */
 
 function withdrawalCard(id,data){
+
 const type=normalizeWalletType(data);
 const uid=getUserId(data);
 const safeId=escapeHTML(id);
@@ -1054,9 +1043,11 @@ ${data.status==="pending"?`
 /* PENDING WITHDRAWALS */
 
 async function loadWithdrawals(){
+
 const box=document.getElementById("withdrawalsList");
 
 try{
+
 const snap=await db.collection("withdrawals").where("status","==","pending").get();
 
 if(snap.empty){
@@ -1078,6 +1069,7 @@ box.textContent="Could not load withdrawals: "+e.message;
 /* APPROVE WITHDRAWAL */
 
 async function approveWithdrawal(id){
+
 const yes=await askConfirm(
 "Approve Withdrawal",
 "Are you sure you want to approve this withdrawal? No additional wallet deduction will happen."
@@ -1089,7 +1081,9 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
+
 await db.runTransaction(async tx=>{
+
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -1109,6 +1103,7 @@ status:"approved",
 approvedAt:timestamp(),
 approvedBy:currentAdmin.uid
 });
+
 });
 
 await sendNotification(
@@ -1130,6 +1125,7 @@ notify("Approval failed: "+e.message);
 /* REJECT AND REFUND WITHDRAWAL */
 
 async function rejectWithdrawal(id){
+
 const yes=await askConfirm(
 "Reject Withdrawal",
 "Are you sure? This will reject the request and return the amount to the original wallet.",
@@ -1142,7 +1138,9 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
+
 await db.runTransaction(async tx=>{
+
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -1182,6 +1180,7 @@ refundProcessed:true,
 refundedAt:timestamp(),
 refundedWalletField:field
 });
+
 });
 
 await sendNotification(
@@ -1203,6 +1202,7 @@ notify("Refund failed: "+e.message);
 /* MARK WITHDRAWAL AS PAID */
 
 async function markWithdrawalPaid(id){
+
 const yes=await askConfirm(
 "Mark Withdrawal as Paid",
 "Have you actually transferred the money to the user's bank account?"
@@ -1214,7 +1214,9 @@ const ref=db.collection("withdrawals").doc(id);
 let uid="";
 
 try{
+
 await db.runTransaction(async tx=>{
+
 const doc=await tx.get(ref);
 
 if(!doc.exists)throw Error("Withdrawal not found.");
@@ -1232,6 +1234,7 @@ status:"paid",
 paidAt:timestamp(),
 paidBy:currentAdmin.uid
 });
+
 });
 
 await sendNotification(
@@ -1252,9 +1255,11 @@ notify(e.message);
 /* REVIEWED WITHDRAWALS */
 
 async function loadReviewedWithdrawals(){
+
 const box=document.getElementById("reviewedList");
 
 try{
+
 const snap=await db.collection("withdrawals")
 .where("status","in",["approved","rejected","paid"])
 .get();
@@ -1267,6 +1272,7 @@ return;
 box.innerHTML="";
 
 snap.forEach(doc=>{
+
 const d=doc.data();
 
 box.innerHTML+=`
@@ -1291,6 +1297,7 @@ ${d.status==="approved"?`
 
 ${d.refundProcessed===true?'<p style="color:#4ADE80;font-size:12px">✓ Refund processed</p>':""}
 </div>`;
+
 });
 
 }catch(e){
@@ -1301,9 +1308,11 @@ box.textContent="Could not load records: "+e.message;
 /* REFRESH DASHBOARD */
 
 async function refreshAll(){
+
 if(!currentAdmin)return;
 
 try{
+
 await Promise.all([
 loadStats(),
 loadTasks(),
