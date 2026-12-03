@@ -75,18 +75,11 @@ header{position:sticky;top:0;z-index:10;background:#0B1530;border-bottom:1px sol
 .stat p{font-size:10px;color:var(--muted);margin:0;line-height:1.4}
 .layout{display:grid;gap:17px}
 .panel,.referral-panel,.plan-panel,.no-plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.notification-count{background:#172E58;color:var(--cyan);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
-.notification-item{padding:12px;background:#14213C;border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow-wrap:anywhere}
-.notification-item.unread{border-left:3px solid var(--cyan);background:#152B4D}
-.notification-title{font-size:12px;font-weight:800;margin-bottom:5px}
-.notification-message{font-size:11px;color:#B7C5DD;line-height:1.6}
-.notification-date{font-size:10px;color:#8195B8;margin-top:7px}
-.no-notifications{color:var(--muted);font-size:12px;text-align:center;padding:17px 4px}
 .referral-panel{background:linear-gradient(135deg,#10264B,#142344);border-color:#29436D}
-.referral-amount{font-size:29px;color:var(--cyan);font-weight:900;margin:15px 0 7px;overflow-wrap:anywhere}
 .note{font-size:11px;color:var(--muted);line-height:1.6}
 .referral-btn{display:inline-block;margin-top:13px;padding:11px 14px;border-radius:11px;background:linear-gradient(120deg,var(--blue),var(--purple));color:white;font-size:12px;font-weight:800}
 .plan-status{display:inline-block;background:#3A2D13;border:1px solid #6C531D;color:#FFD66B;border-radius:20px;padding:6px 8px;font-size:9px;font-weight:800}
+.plan-status.active{background:#123C32;border-color:#26765B;color:#5DF5B0}
 .plan-name{font-size:22px;font-weight:900;margin:15px 0}
 .plan-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .plan-detail{background:#14213C;border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}
@@ -103,12 +96,22 @@ header{position:sticky;top:0;z-index:10;background:#0B1530;border-bottom:1px sol
 .activity-row strong{display:block;font-size:12px;margin-bottom:4px}
 .activity-row small{color:var(--muted)}
 .activity-status{color:#FFD66B;background:#3A2D13;border-radius:20px;padding:5px 8px;font-size:9px;height:max-content}
+.no-activity{color:var(--muted);font-size:12px;text-align:center;padding:17px 4px}
 footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line-height:1.7}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:#0B1530;border-top:1px solid var(--line);padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0005}
 .bottom-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#8195B8;font-size:10px}
 .bottom-nav .nav-icon{font-size:20px}
 .bottom-nav a.active{color:var(--cyan);font-weight:900}
 .toast{display:none;position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:50;background:#172747;color:white;border:1px solid #34517E;border-radius:12px;padding:12px 16px;font-size:12px;max-width:90%;box-shadow:var(--shadow)}
+
+/* Telegram welcome popup */
+.telegram-overlay{display:none;position:fixed;inset:0;background:#020817dd;z-index:100;align-items:center;justify-content:center;padding:20px}
+.telegram-box{width:100%;max-width:380px;background:linear-gradient(145deg,#10264B,#101B35);border:1px solid #31558A;border-radius:23px;padding:25px 20px;text-align:center;box-shadow:0 20px 60px #0009}
+.telegram-icon{font-size:43px;margin-bottom:12px}
+.telegram-box h2{font-size:21px;margin:0 0 10px}
+.telegram-box p{font-size:13px;line-height:1.7;color:#B7C9E5;margin:0 0 19px}
+.telegram-join{display:block;background:linear-gradient(120deg,#168BD0,#2563EB);padding:14px;border-radius:12px;color:white;font-size:14px;font-weight:900}
+.telegram-later{margin-top:13px;border:0;background:transparent;color:#91A3C5;padding:10px;font-size:12px}
 @media(min-width:760px){
 .container{padding-top:27px}
 .wallet-card{flex-basis:330px}
@@ -135,6 +138,7 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 </head>
 
 <body>
+
 <header>
 <div class="header-inner">
 <div class="brand">
@@ -163,6 +167,7 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 </div>
 
 <div class="container" id="content" style="display:none">
+
 <div class="error" id="error"></div>
 
 <div class="welcome">
@@ -192,39 +197,50 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 </div>
 
 <div class="wallet-track" id="walletTrack">
+
 <section class="wallet-card">
 <div class="wallet-top">
-<span>Available Balance</span>
+<span>Total Balance</span>
 <button class="eye" id="toggleBalance" type="button">Hide</button>
 </div>
-<div class="wallet-amount" id="balance">₦0</div>
+<div class="wallet-amount" id="totalBalance">₦0</div>
 <div class="wallet-bottom">
-<span>Current account balance</span>
+<span>Task + Affiliate Earnings</span>
 <a href="withdrawal.html">Withdraw ↗</a>
 </div>
 </section>
 
 <section class="wallet-card blue">
-<div class="wallet-top"><span>Total Earned</span><span>▤</span></div>
-<div class="wallet-amount" id="earnedWallet">₦0</div>
+<div class="wallet-top">
+<span>Task Earnings</span>
+<span>▤</span>
+</div>
+<div class="wallet-amount" id="taskWallet">₦0</div>
 <div class="wallet-bottom">
-<span>Recorded in your profile</span><span>EarnSave</span>
+<span>Task wallet balance</span>
+<span>EarnSave</span>
 </div>
 </section>
 
 <section class="wallet-card light">
-<div class="wallet-top"><span>Referral Earnings</span><span>♧</span></div>
-<div class="wallet-amount" id="referralWallet">₦0</div>
+<div class="wallet-top">
+<span>Affiliate Earnings</span>
+<span>♧</span>
+</div>
+<div class="wallet-amount" id="affiliateWallet">₦0</div>
 <div class="wallet-bottom">
 <span>Referral rewards recorded</span>
 <a href="referral.html">View ↗</a>
 </div>
 </section>
+
 </div>
 
 <div class="dots">● ● ●</div>
 
-<div class="section-heading"><h2>Explore EarnSave</h2></div>
+<div class="section-heading">
+<h2>Explore EarnSave</h2>
+</div>
 
 <div class="shortcuts">
 <a href="tasks.html" class="shortcut"><span class="shortcut-icon">📝</span><span>Tasks</span></a>
@@ -232,13 +248,7 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 <a href="referral.html" class="shortcut"><span class="shortcut-icon">👥</span><span>Invite</span></a>
 <a href="activation.html" class="shortcut"><span class="shortcut-icon">⭐</span><span>Upgrade</span></a>
 <a href="withdrawal.html" class="shortcut"><span class="shortcut-icon">💸</span><span>Withdraw</span></a>
-
-<!-- Sponsored shortcut is now connected -->
-<a href="sponsored.html" class="shortcut">
-<span class="shortcut-icon">🎯</span>
-<span>Sponsored</span>
-</a>
-
+<a href="sponsored.html" class="shortcut"><span class="shortcut-icon">🎯</span><span>Sponsored</span></a>
 <a href="#" class="shortcut coming-soon"><span class="shortcut-icon">🤝</span><span>Team</span></a>
 <a href="#" class="shortcut coming-soon"><span class="shortcut-icon">🏆</span><span>Contest</span></a>
 </div>
@@ -252,7 +262,9 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 </div>
 
 <div class="layout">
+
 <div class="layout-main">
+
 <div class="section-heading"><h2>Quick Actions</h2></div>
 
 <div class="action-grid">
@@ -268,28 +280,23 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 </div>
 
 <div class="panel" id="activityList">
-<div class="no-notifications">Loading recent activity...</div>
+<div class="no-activity">Loading recent activity...</div>
 </div>
+
 </div>
 
 <div class="layout-side">
-<div class="section-heading">
-<h2>Notifications</h2>
-<span class="notification-count" id="notificationCount">0</span>
-</div>
-
-<div class="panel" style="margin-top:0">
-<div id="notificationList">
-<div class="no-notifications">Loading notifications...</div>
-</div>
-</div>
 
 <div class="section-heading"><h2>Referral Summary</h2></div>
 
 <div class="referral-panel">
-<div style="font-size:14px;font-weight:800">👥 Referral Earnings</div>
-<div class="referral-amount" id="referralEarnings">₦0</div>
-<div class="note">Referral earnings recorded in your account.</div>
+
+<div style="font-size:14px;font-weight:800">👥 My Referrals</div>
+
+<div class="note" style="margin-top:9px">
+Invite friends to EarnSave and track your referral activity.
+</div>
+
 <a href="referral.html" class="referral-btn">Manage Referrals →</a>
 
 <div style="margin-top:15px;border-top:1px solid #29436D;padding-top:13px">
@@ -297,23 +304,31 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 <strong id="referralCode" style="display:block;margin-top:6px;overflow-wrap:anywhere">Loading...</strong>
 <button id="copyReferral" class="referral-btn" style="border:0;cursor:pointer">Copy Code</button>
 </div>
+
 </div>
 
 <div class="section-heading"><h2>My Activation Plan</h2></div>
 
 <div class="plan-panel" id="planCard" style="display:none">
+
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
 <strong>⭐ Activation Plan</strong>
 <span class="plan-status" id="planStatus">NOT ACTIVE</span>
 </div>
+
 <div class="plan-name" id="planName">No Plan</div>
+
 <div class="plan-details">
 <div class="plan-detail"><span>Activation Fee</span><strong id="activationFee">₦0</strong></div>
 <div class="plan-detail"><span>Referral Bonus</span><strong id="referralBonus">₦0</strong></div>
 <div class="plan-detail"><span>Daily Earnings</span><strong id="dailyEarnings">₦0</strong></div>
 <div class="plan-detail"><span>Minimum Withdrawal</span><strong id="minimumWithdrawal">₦0</strong></div>
 </div>
-<div class="plan-note">Displayed plan figures are account information only. They are not guaranteed returns and are not automatically added to your balance.</div>
+
+<div class="plan-note">
+Plan information is displayed from your account record. Task rewards are credited only after admin approval.
+</div>
+
 <a href="activation.html" class="primary-btn" style="margin-top:13px">View Plan →</a>
 </div>
 
@@ -322,10 +337,15 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 <p class="note">You have not selected an activation plan yet. View the available plans to continue.</p>
 <a href="activation.html" class="primary-btn">View Activation Plans →</a>
 </div>
+
 </div>
 </div>
 
-<footer>EarnSave · Account dashboard<br>Balance figures reflect data stored in your account.</footer>
+<footer>
+EarnSave · Account dashboard<br>
+Balance figures reflect data stored in your account.
+</footer>
+
 </div>
 
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -338,11 +358,28 @@ footer{text-align:center;color:#8195B8;font-size:10px;padding:25px 8px 14px;line
 
 <div class="toast" id="toast"></div>
 
+<!-- Telegram Welcome Popup -->
+<div class="telegram-overlay" id="telegramPopup">
+<div class="telegram-box">
+<div class="telegram-icon">📢</div>
+<h2>Join EarnSave on Telegram!</h2>
+<p>
+Welcome to EarnSave! Join our official Telegram channel to receive important updates, announcements and information.
+</p>
+<a class="telegram-join" href="https://t.me/WDnI2oKeSfw3YTVk" target="_blank" rel="noopener">
+✈ Join Official Telegram Channel
+</a>
+<button class="telegram-later" id="closeTelegram" type="button">Maybe Later</button>
+</div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
+
 const firebaseConfig={
 apiKey:"AIzaSyD640twUr5ZAPK7SMPGvJARHv3d1_uLbXY",
 authDomain:"earnsave-e7a88.firebaseapp.com",
@@ -354,21 +391,50 @@ measurementId:"G-3C742ZNKHB"
 };
 
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
+
+const auth=firebase.auth();
+const db=firebase.firestore();
 
 let authFinished=false;
-let actualBalance="₦0";
+let actualTotalBalance="₦0";
 let balanceHidden=false;
 let currentReferralCode="";
 
-function money(v){
-const n=Number(v||0);
-return "₦"+(Number.isFinite(n)?n:0).toLocaleString("en-NG");
+const PLAN_DETAILS={
+spark:{name:"Spark",fee:1000,bonus:600,daily:240,minimum:7000,taskReward:200},
+base:{name:"Base",fee:3000,bonus:2000,daily:380,minimum:7000,taskReward:300},
+voltage:{name:"Voltage",fee:5000,bonus:3000,daily:485,minimum:14500,taskReward:400},
+titan:{name:"Titan",fee:8500,bonus:5000,daily:1070,minimum:20000,taskReward:900},
+supreme:{name:"Supreme",fee:14500,bonus:9800,daily:1580,minimum:35000,taskReward:1000}
+};
+
+function money(value){
+const number=Number(value||0);
+return "₦"+(Number.isFinite(number)?number:0).toLocaleString("en-NG");
+}
+
+function getPlanName(data){
+return String(
+data.plan||
+data.planName||
+data.activePlan||
+data.selectedPlan||
+""
+).trim();
+}
+
+function getPlanKey(data){
+return getPlanName(data).toLowerCase();
+}
+
+function isActive(data){
+return String(data.activationStatus||"").trim().toLowerCase()==="active";
 }
 
 function setBalance(){
-document.getElementById("balance").textContent=
-balanceHidden?"••••••••":actualBalance;
+document.getElementById("totalBalance").textContent=
+balanceHidden?"••••••••":actualTotalBalance;
+
 document.getElementById("toggleBalance").textContent=
 balanceHidden?"Show":"Hide";
 }
@@ -378,17 +444,17 @@ balanceHidden=!balanceHidden;
 setBalance();
 });
 
-function toast(msg){
-const t=document.getElementById("toast");
-t.textContent=msg;
-t.style.display="block";
+function toast(message){
+const element=document.getElementById("toast");
+element.textContent=message;
+element.style.display="block";
 clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>t.style.display="none",2600);
+window.toastTimer=setTimeout(()=>element.style.display="none",2600);
 }
 
-document.querySelectorAll(".coming-soon").forEach(a=>{
-a.addEventListener("click",e=>{
-e.preventDefault();
+document.querySelectorAll(".coming-soon").forEach(link=>{
+link.addEventListener("click",event=>{
+event.preventDefault();
 toast("This feature is coming soon.");
 });
 });
@@ -398,19 +464,36 @@ if(!currentReferralCode){
 toast("No referral code found yet.");
 return;
 }
+
 try{
 await navigator.clipboard.writeText(currentReferralCode);
 toast("Referral code copied!");
-}catch(e){
-const ta=document.createElement("textarea");
-ta.value=currentReferralCode;
-document.body.appendChild(ta);
-ta.select();
+}catch(error){
+const textarea=document.createElement("textarea");
+textarea.value=currentReferralCode;
+document.body.appendChild(textarea);
+textarea.select();
 document.execCommand("copy");
-ta.remove();
+textarea.remove();
 toast("Referral code copied!");
 }
 });
+
+document.getElementById("closeTelegram").addEventListener("click",()=>{
+document.getElementById("telegramPopup").style.display="none";
+});
+
+function showTelegramPopup(uid){
+try{
+const key="earnsave_telegram_seen_"+uid;
+if(sessionStorage.getItem(key)==="yes")return;
+
+document.getElementById("telegramPopup").style.display="flex";
+sessionStorage.setItem(key,"yes");
+}catch(error){
+document.getElementById("telegramPopup").style.display="flex";
+}
+}
 
 auth.onAuthStateChanged(user=>{
 authFinished=true;
@@ -427,7 +510,6 @@ document.getElementById("email").textContent=user.email||"EarnSave User";
 loadUser(user.uid);
 loadPending(user.uid);
 loadReferralCount(user.uid);
-loadNotifications(user.uid);
 loadActivity(user.uid);
 });
 
@@ -438,34 +520,59 @@ document.getElementById("loginMessage").style.display="block";
 }
 },10000);
 
-function loadUser(uid){
-db.collection("users").doc(uid).get().then(doc=>{
+async function loadUser(uid){
+try{
+const doc=await db.collection("users").doc(uid).get();
+
 if(!doc.exists){
 showError("Your EarnSave user profile was not found.");
 return;
 }
 
-const d=doc.data();
-actualBalance=money(d.balance);
+const data=doc.data();
+
+const taskBalance=Number(data.balance||0);
+const affiliateBalance=Number(data.referralEarnings||0);
+
+const totalBalance=taskBalance+affiliateBalance;
+
+actualTotalBalance=money(totalBalance);
 setBalance();
 
-document.getElementById("earnedWallet").textContent=money(d.balance);
-document.getElementById("referralWallet").textContent=money(d.referralEarnings);
-document.getElementById("referralEarnings").textContent=money(d.referralEarnings);
+document.getElementById("taskWallet").textContent=money(taskBalance);
+document.getElementById("affiliateWallet").textContent=money(affiliateBalance);
 
-currentReferralCode=String(d.referralCode||"");
+currentReferralCode=String(data.referralCode||"");
 document.getElementById("referralCode").textContent=currentReferralCode||"Not available";
 
-if(d.selectedPlan){
+const planName=getPlanName(data);
+const planKey=getPlanKey(data);
+const active=isActive(data);
+const plan=PLAN_DETAILS[planKey];
+
+if(planName){
 document.getElementById("planCard").style.display="block";
 document.getElementById("noPlan").style.display="none";
-document.getElementById("planName").textContent=d.selectedPlan;
-document.getElementById("planMini").textContent=d.selectedPlan;
-document.getElementById("activationFee").textContent=money(d.activationFee);
-document.getElementById("referralBonus").textContent=money(d.referralBonus);
-document.getElementById("dailyEarnings").textContent=money(d.dailyEarnings);
-document.getElementById("minimumWithdrawal").textContent=money(d.minimumWithdrawal);
-document.getElementById("planStatus").textContent=String(d.activationStatus||"NOT ACTIVE").toUpperCase();
+
+document.getElementById("planName").textContent=plan?plan.name:planName;
+document.getElementById("planMini").textContent=plan?plan.name:planName;
+
+const statusElement=document.getElementById("planStatus");
+statusElement.textContent=active?"ACTIVE ✓":"NOT ACTIVE";
+statusElement.className=active?"plan-status active":"plan-status";
+
+document.getElementById("activationFee").textContent=
+money(data.activationFee!=null?data.activationFee:(plan?plan.fee:0));
+
+document.getElementById("referralBonus").textContent=
+money(data.referralBonus!=null?data.referralBonus:(plan?plan.bonus:0));
+
+document.getElementById("dailyEarnings").textContent=
+money(data.dailyEarnings!=null?data.dailyEarnings:(plan?plan.daily:0));
+
+document.getElementById("minimumWithdrawal").textContent=
+money(data.minimumWithdrawal!=null?data.minimumWithdrawal:(plan?plan.minimum:0));
+
 }else{
 document.getElementById("planMini").textContent="None";
 document.getElementById("planCard").style.display="none";
@@ -473,83 +580,42 @@ document.getElementById("noPlan").style.display="block";
 }
 
 showDashboard();
+showTelegramPopup(uid);
 
-}).catch(e=>{
-showError("Unable to load your account: "+e.message);
-});
+}catch(error){
+console.error("User profile error:",error);
+showError("Unable to load your account: "+error.message);
+}
 }
 
-function loadNotifications(uid){
-db.collection("notifications").where("userId","==",uid).get().then(s=>{
-const list=document.getElementById("notificationList");
-const count=document.getElementById("notificationCount");
-list.innerHTML="";
+async function loadPending(uid){
+try{
+const snapshot=await db.collection("submissions")
+.where("userId","==",uid).get();
 
-if(s.empty){
-count.textContent="0";
-list.innerHTML='<div class="no-notifications">No notifications yet.</div>';
-return;
+let count=0;
+
+snapshot.forEach(doc=>{
+if(String(doc.data().status||"").toLowerCase()==="pending"){
+count++;
 }
-
-let unread=0,items=[];
-
-s.forEach(doc=>{
-const d=doc.data();
-if(d.read===false)unread++;
-items.push({id:doc.id,data:d});
 });
 
-items.sort((a,b)=>{
-const x=a.data.createdAt&&a.data.createdAt.toDate?a.data.createdAt.toDate().getTime():0;
-const y=b.data.createdAt&&b.data.createdAt.toDate?b.data.createdAt.toDate().getTime():0;
-return y-x;
-});
+document.getElementById("pending").textContent=count;
+document.querySelector("#pending + p").textContent="Pending Submissions";
 
-count.textContent=unread;
-
-items.slice(0,8).forEach(item=>{
-const d=item.data,div=document.createElement("div");
-div.className="notification-item"+(d.read===false?" unread":"");
-
-const title=document.createElement("div");
-title.className="notification-title";
-title.textContent=d.title||"Notification";
-
-const msg=document.createElement("div");
-msg.className="notification-message";
-msg.textContent=d.message||"";
-
-const date=document.createElement("div");
-date.className="notification-date";
-date.textContent=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString():"Recently";
-
-div.append(title,msg,date);
-list.appendChild(div);
-});
-
-}).catch(e=>{
-console.log("Notification error:",e.message);
-document.getElementById("notificationList").textContent="Unable to load notifications.";
-});
-}
-
-function loadPending(uid){
-db.collection("submissions").where("userId","==",uid).get().then(s=>{
-let total=0;
-s.forEach(doc=>{
-const d=doc.data();
-if(d.status==="pending")total+=Number(d.reward||0);
-});
-document.getElementById("pending").textContent=money(total);
-}).catch(e=>{
-console.log("Pending error:",e.message);
+}catch(error){
+console.log("Pending error:",error.message);
 document.getElementById("pending").textContent="—";
-});
+}
 }
 
-function loadReferralCount(uid){
-db.collection("users").doc(uid).get().then(doc=>{
+async function loadReferralCount(uid){
+try{
+const doc=await db.collection("users").doc(uid).get();
+
 if(!doc.exists)return;
+
 const code=doc.data().referralCode;
 
 if(!code){
@@ -557,61 +623,69 @@ document.getElementById("referralCount").textContent="0";
 return;
 }
 
-db.collection("users").where("referredBy","==",code).get().then(s=>{
-document.getElementById("referralCount").textContent=s.size;
-}).catch(e=>{
-console.log(e.message);
-document.getElementById("referralCount").textContent="—";
-});
+const snapshot=await db.collection("users")
+.where("referredBy","==",code).get();
 
-}).catch(e=>console.log("Referral profile error:",e.message));
+document.getElementById("referralCount").textContent=snapshot.size;
+
+}catch(error){
+console.log("Referral count error:",error.message);
+document.getElementById("referralCount").textContent="—";
+}
 }
 
-function loadActivity(uid){
-db.collection("submissions").where("userId","==",uid).get().then(s=>{
+async function loadActivity(uid){
+try{
+const snapshot=await db.collection("submissions")
+.where("userId","==",uid).get();
+
 const list=document.getElementById("activityList");
 list.innerHTML="";
 
-if(s.empty){
-list.innerHTML='<div class="no-notifications">No task activity yet.</div>';
+if(snapshot.empty){
+list.innerHTML='<div class="no-activity">No task activity yet.</div>';
 return;
 }
 
 const items=[];
-s.forEach(doc=>items.push(doc.data()));
+
+snapshot.forEach(doc=>items.push(doc.data()));
 
 items.sort((a,b)=>{
-const x=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate().getTime():0;
-const y=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate().getTime():0;
+const x=a.submittedAt&&a.submittedAt.toDate?a.submittedAt.toDate().getTime():0;
+const y=b.submittedAt&&b.submittedAt.toDate?b.submittedAt.toDate().getTime():0;
 return y-x;
 });
 
-items.slice(0,5).forEach(d=>{
+items.slice(0,5).forEach(data=>{
 const row=document.createElement("div");
 row.className="activity-row";
 
 const left=document.createElement("div");
 const title=document.createElement("strong");
-title.textContent=d.taskTitle||d.title||"Task submission";
+title.textContent=data.taskTitle||data.title||"Task submission";
 
 const small=document.createElement("small");
-small.textContent=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleDateString():"Submission recorded";
+small.textContent=
+data.submittedAt&&data.submittedAt.toDate
+?data.submittedAt.toDate().toLocaleDateString()
+:"Submission recorded";
 
 left.append(title,small);
 
 const status=document.createElement("span");
 status.className="activity-status";
-status.textContent=String(d.status||"submitted").toUpperCase();
+status.textContent=String(data.status||"submitted").toUpperCase();
 
 row.append(left,status);
 list.appendChild(row);
 });
 
-}).catch(e=>{
-console.log("Activity error:",e.message);
+}catch(error){
+console.log("Activity error:",error.message);
 document.getElementById("activityList").innerHTML=
-'<div class="no-notifications">Unable to load recent activity.</div>';
-});
+'<div class="no-activity">Unable to load recent activity.</div>';
+}
 }
 
 function showDashboard(){
@@ -620,21 +694,23 @@ document.getElementById("loginMessage").style.display="none";
 document.getElementById("content").style.display="block";
 }
 
-function showError(msg){
+function showError(message){
 document.getElementById("loading").style.display="none";
 document.getElementById("content").style.display="block";
-const b=document.getElementById("error");
-b.style.display="block";
-b.textContent=msg;
+const box=document.getElementById("error");
+box.style.display="block";
+box.textContent=message;
 }
 
-document.getElementById("logout").addEventListener("click",()=>{
-auth.signOut().then(()=>{
+document.getElementById("logout").addEventListener("click",async()=>{
+try{
+await auth.signOut();
 window.location.href="login.html";
-}).catch(e=>{
-alert("Logout failed: "+e.message);
-});
+}catch(error){
+alert("Logout failed: "+error.message);
+}
 });
 </script>
+
 </body>
 </html>
