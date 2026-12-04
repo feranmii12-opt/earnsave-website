@@ -9,139 +9,84 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080F24;
+  color:#F8FAFC;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #081329;
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.box{
+  width:100%;
+  max-width:430px;
+  background:#101B35;
+  border:1px solid #243657;
+  border-radius:22px;
+  padding:30px 23px;
+  text-align:center
 }
-
-.box {
-  width: 100%;
-  max-width: 430px;
-  background: #101f3c;
-  border: 1px solid #263b60;
-  border-radius: 22px;
-  padding: 30px 23px;
-  text-align: center;
+.logo{font-size:27px;font-weight:900;margin-bottom:25px}
+.logo span{color:#38BDF8}
+.icon{
+  width:75px;height:75px;margin:0 auto 20px;
+  border-radius:50%;background:#142344;
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px
 }
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  margin-bottom: 25px;
+h1{font-size:22px;margin-bottom:12px}
+p{font-size:14px;color:#91A3C5;line-height:1.7}
+.status{
+  margin-top:20px;padding:15px;background:#142344;
+  border-radius:12px;font-size:13px;line-height:1.7;
+  overflow-wrap:anywhere
 }
-
-.logo span {
-  color: #38bdf8;
+button{
+  display:none;width:100%;margin-top:15px;
+  border:0;border-radius:12px;padding:15px;
+  background:linear-gradient(110deg,#2563EB,#38BDF8);
+  color:white;font-weight:bold;font-size:14px;
+  cursor:pointer
 }
-
-.icon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #19365f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
-}
-
-h1 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-p {
-  font-size: 14px;
-  color: #bdcbe0;
-  line-height: 1.7;
-}
-
-.status {
-  margin-top: 20px;
-  padding: 15px;
-  background: #172d50;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-button {
-  display: none;
-  width: 100%;
-  margin-top: 20px;
-  border: 0;
-  border-radius: 12px;
-  padding: 15px;
-  background: linear-gradient(110deg,#075bea,#05b9e9);
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-button.show {
-  display: block;
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-.small {
-  font-size: 12px;
-  margin-top: 20px;
-  color: #91a4c2;
-}
+button.show{display:block}
+button:disabled{opacity:.6}
+.small{font-size:12px;margin-top:20px;color:#91A3C5}
 </style>
 </head>
 
 <body>
-
 <div class="box">
 
   <div class="logo">Earn<span>Save</span></div>
 
   <div class="icon" id="icon">⏳</div>
 
-  <h1 id="heading">Verifying your payment</h1>
+  <h1 id="heading">Checking your payment</h1>
 
   <p id="description">
     Please wait while EarnSave checks your transaction securely.
   </p>
 
   <div class="status" id="status" role="status" aria-live="polite">
-    Connecting to the payment verification service...
+    Connecting to EarnSave...
   </div>
-
-  <button id="dashboardButton" type="button">
-    Return to Dashboard
-  </button>
 
   <button id="retryButton" type="button">
     Try Verification Again
   </button>
 
-  <div class="small">
-    EarnSave secure payment verification
-  </div>
+  <button id="dashboardButton" type="button">
+    Return to Dashboard
+  </button>
 
+  <div class="small">EarnSave secure payment verification</div>
 </div>
 
 <script>
+"use strict";
 
 // ==========================================
 // FIREBASE CONFIGURATION
@@ -163,7 +108,6 @@ if (!firebase.apps.length) {
 
 const auth = firebase.auth();
 
-
 // ==========================================
 // BACKEND
 // ==========================================
@@ -171,18 +115,23 @@ const auth = firebase.auth();
 const BACKEND_URL =
 "https://earnsave-payment-verifier.onrender.com";
 
-
 // ==========================================
-// PAYMENT DETAILS
+// FLUTTERWAVE RETURN DETAILS
 // ==========================================
 
-const params = new URLSearchParams(
-  window.location.search
-);
+const params = new URLSearchParams(window.location.search);
 
-const transactionId = params.get("transaction_id");
-const txRef = params.get("tx_ref");
+const transactionId =
+  params.get("transaction_id") ||
+  params.get("transactionId") ||
+  params.get("id");
 
+const txRef =
+  params.get("tx_ref") ||
+  params.get("txRef");
+
+const paymentStatus =
+  params.get("status") || "unknown";
 
 // ==========================================
 // PAGE ELEMENTS
@@ -193,75 +142,62 @@ const description = document.getElementById("description");
 const statusBox = document.getElementById("status");
 const icon = document.getElementById("icon");
 
-const dashboardButton =
-document.getElementById("dashboardButton");
+const retryButton = document.getElementById("retryButton");
+const dashboardButton = document.getElementById("dashboardButton");
 
-const retryButton =
-document.getElementById("retryButton");
-
-let verificationStarted = false;
 let currentUser = null;
-
+let verificationStarted = false;
+let lastError = "";
 
 // ==========================================
-// ERROR DISPLAY
+// DISPLAY ERROR
 // ==========================================
 
 function displayError(message) {
+  lastError = message;
 
   icon.textContent = "❌";
-
   heading.textContent = "Payment not verified";
 
   description.textContent =
-  "EarnSave could not confirm your payment.";
+    "EarnSave has not yet confirmed your payment.";
 
   statusBox.textContent = message;
 
   retryButton.classList.add("show");
-
   dashboardButton.classList.add("show");
 }
 
-
 // ==========================================
-// SUCCESS DISPLAY
+// DISPLAY SUCCESS
 // ==========================================
 
 function displaySuccess(result) {
-
   icon.textContent = "✅";
 
-  // IMPORTANT:
-  // The backend sends "test", not "testMode".
+  retryButton.classList.remove("show");
+  dashboardButton.classList.add("show");
 
   if (result.test === true) {
-
     heading.textContent = "Test Payment Verified";
 
     description.textContent =
-    "Flutterwave confirmed your test transaction.";
+      "Flutterwave confirmed your test transaction.";
 
     statusBox.textContent =
-    "Your test transaction was verified successfully. TEST MODE does not activate your account or credit withdrawable earnings. Your account remains unchanged.";
-
-  } else {
-
-    heading.textContent = "Payment Verified";
-
-    description.textContent =
-    "Your transaction has been verified by EarnSave.";
-
-    statusBox.textContent =
-    "Your payment was verified and your plan activation was processed. Return to your dashboard to check your account.";
-
+      "Your test transaction was verified. TEST MODE does not activate your account or credit withdrawable earnings.";
+    return;
   }
 
-  retryButton.classList.remove("show");
+  heading.textContent = "Payment Verified";
 
-  dashboardButton.classList.add("show");
+  description.textContent =
+    "Your transaction has been verified by EarnSave.";
+
+  statusBox.textContent =
+    result.message ||
+    "Your payment was verified. Please return to your dashboard to check your plan.";
 }
-
 
 // ==========================================
 // VERIFY PAYMENT
@@ -274,40 +210,64 @@ async function verifyPayment() {
   verificationStarted = true;
 
   retryButton.classList.remove("show");
-
   dashboardButton.classList.remove("show");
 
   try {
 
-    if (!transactionId || !txRef) {
-
-      throw new Error(
-        "Payment transaction details are missing. Please contact support if you completed payment."
-      );
-
-    }
-
-    if (!currentUser) {
-
-      throw new Error(
-        "Please log in using the same EarnSave account that started this payment."
-      );
-
-    }
-
     icon.textContent = "⏳";
-
     heading.textContent = "Checking your payment";
 
     description.textContent =
-    "EarnSave is securely checking your transaction.";
+      "EarnSave is securely checking your transaction.";
 
     statusBox.textContent =
-    "Connecting to the payment verification server...";
+      "Preparing payment verification...";
 
+    // Check transaction details.
+
+    if (!transactionId || !txRef) {
+
+      throw new Error(
+        "Flutterwave did not return all required transaction details. " +
+        "Transaction ID: " + (transactionId || "Missing") +
+        ". Transaction reference: " + (txRef || "Missing") +
+        ". Please contact EarnSave support."
+      );
+    }
+
+    // Check payment status returned by Flutterwave.
+
+    if (
+      paymentStatus !== "unknown" &&
+      paymentStatus.toLowerCase() !== "successful" &&
+      paymentStatus.toLowerCase() !== "completed"
+    ) {
+      throw new Error(
+        "Flutterwave returned this payment status: " +
+        paymentStatus +
+        ". Please check your Flutterwave transaction."
+      );
+    }
+
+    // Check login.
+
+    if (!currentUser) {
+      throw new Error(
+        "You are not logged in. Please log in with the same EarnSave account that started this payment, then return here and retry."
+      );
+    }
+
+    statusBox.textContent =
+      "Getting your secure account token...";
 
     const idToken = await currentUser.getIdToken(true);
 
+    statusBox.textContent =
+      "Sending transaction to EarnSave verification server...";
+
+    console.log("[EARNSAVE] Starting payment verification.");
+    console.log("[EARNSAVE] Transaction ID received:", transactionId);
+    console.log("[EARNSAVE] Transaction reference received:", txRef);
 
     const response = await fetch(
       BACKEND_URL + "/verify-payment",
@@ -326,32 +286,30 @@ async function verifyPayment() {
       }
     );
 
-
     const result = await response.json().catch(() => ({}));
 
+    console.log(
+      "[EARNSAVE] Verification server response:",
+      response.status,
+      result
+    );
 
     if (!response.ok || !result.success) {
-
       throw new Error(
         result.message ||
-        "The server could not verify your payment."
+        "The verification server could not confirm this payment. HTTP " +
+        response.status
       );
-
     }
-
 
     displaySuccess(result);
 
   } catch (error) {
 
-    console.error(
-      "EarnSave verification error:",
-      error
-    );
+    console.error("[EARNSAVE] Verification error:", error);
 
     displayError(
-      error.message ||
-      "Verification failed. Please try again."
+      error.message || "Payment verification failed. Please try again."
     );
 
   } finally {
@@ -359,23 +317,28 @@ async function verifyPayment() {
     verificationStarted = false;
 
   }
-
 }
-
 
 // ==========================================
 // BUTTONS
 // ==========================================
 
-dashboardButton.addEventListener("click", function() {
+retryButton.addEventListener("click", function() {
 
-  window.location.href = "dashboard.html";
+  if (!currentUser) {
+    displayError(
+      "Please log in using the same EarnSave account that started this payment."
+    );
+    return;
+  }
+
+  verifyPayment();
 
 });
 
-
-retryButton.addEventListener("click", verifyPayment);
-
+dashboardButton.addEventListener("click", function() {
+  window.location.href = "dashboard.html";
+});
 
 // ==========================================
 // FIREBASE LOGIN CHECK
@@ -388,11 +351,10 @@ auth.onAuthStateChanged(function(user) {
   if (!user) {
 
     displayError(
-      "You are not logged in. Please log in using the same account that started this payment, then try verification again."
+      "You are not logged in. Log in using the same EarnSave account that started this payment. Then return to this page and retry verification."
     );
 
     return;
-
   }
 
   verifyPayment();
@@ -400,6 +362,5 @@ auth.onAuthStateChanged(function(user) {
 });
 
 </script>
-
 </body>
 </html>
