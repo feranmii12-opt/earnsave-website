@@ -101,7 +101,7 @@ nav a.active{color:var(--cyan)}
 <div class="card hero">
   <div class="label">Total Affiliate Earnings</div>
   <div class="amount" id="bonus">₦0.00</div>
-  <div class="muted">Your credited referral bonus</div>
+  <div class="muted">Your lifetime referral earnings</div>
 </div>
 
 <div class="stats">
@@ -265,8 +265,16 @@ async function loadReferralPage(user){
 
     const data=userSnap.data();
 
+    // Lifetime earnings are separate from the withdrawable wallet.
+    // Fallback displays the current wallet amount until the lifetime
+    // field is initialized by the backend.
+    const lifetimeEarnings =
+      data.lifetimeReferralEarnings ??
+      data.referralEarnings ??
+      0;
+
     document.getElementById("bonus").textContent=
-      naira(data.referralEarnings || 0);
+      naira(lifetimeEarnings);
 
     const code=data.referralCode || "";
 
